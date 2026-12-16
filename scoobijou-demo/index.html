@@ -1,0 +1,96 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ScooBijou — Démo Commandes WhatsApp IA</title>
+<meta name="description" content="Démo gratuite préparée pour ScooBijou : catalogue, commandes WhatsApp, réponses IA, facture automatique et suivi de commande.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0d0b08;color:#f5efe4}
+a{color:#e8c476}.wrap{max-width:980px;margin:auto;padding:16px}
+header{text-align:center;padding:28px 12px 8px}.logo{font-size:42px}.brand{font-size:34px;letter-spacing:2px;font-weight:800}.brand span{color:#e8c476}
+.sub{color:#cfc4ae}.demo{display:inline-block;background:#e8c476;color:#191307;font-weight:700;border-radius:999px;padding:5px 14px;font-size:13px}
+.lang{position:sticky;top:0;background:#0d0b08ee;padding:10px;text-align:center;z-index:5}.lang button,.chip,.btn{border:1px solid #e8c476;background:transparent;color:#f5efe4;border-radius:999px;padding:8px 14px;margin:3px;cursor:pointer;font-size:14px}
+.lang button.on,.chip.on,.btn{background:#e8c476;color:#191307;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:16px 0}
+.card{background:#1a160f;border:1px solid #3a2f1c;border-radius:16px;padding:16px}.icon{font-size:44px;text-align:center;padding:14px;background:radial-gradient(circle,#3a2c12,#171208);border-radius:12px}
+.cat{color:#e8c476;font-size:12px;text-transform:uppercase;letter-spacing:1px}.price{font-size:20px;font-weight:800}.old{text-decoration:line-through;color:#9b8f76;font-size:14px}
+section{background:#15110b;border:1px solid #3a2f1c;border-radius:18px;padding:18px;margin:18px 0}h2{margin-top:0;color:#e8c476}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.step{background:#1e190f;border-radius:14px;padding:14px}
+.chat{background:#0b141a;border-radius:16px;padding:14px;max-height:420px;overflow:auto}.msg{max-width:82%;padding:10px 13px;border-radius:14px;margin:8px 0;line-height:1.45;white-space:pre-line}
+.bot{background:#1f2c34}.me{background:#005c4b;margin-left:auto}.row{display:flex;gap:8px;margin-top:10px}
+input{flex:1;padding:12px;border-radius:999px;border:1px solid #3a2f1c;background:#1a160f;color:#fff;font-size:16px}
+.invoice{background:#fff;color:#222;border-radius:14px;padding:18px;display:none}.invoice table{width:100%;border-collapse:collapse}.invoice td{padding:6px;border-bottom:1px solid #eee}
+.track{display:none}.bar{display:flex;justify-content:space-between;text-align:center;font-size:12px;margin-top:14px}.dot{width:34px;height:34px;border-radius:50%;background:#3a2f1c;display:grid;place-items:center;margin:auto}.dot.on{background:#25d366;color:#062b18;font-weight:800}
+footer{text-align:center;color:#9b8f76;padding:24px;font-size:13px}[dir=rtl] .me{margin-left:0;margin-right:auto}
+</style></head><body>
+<div class="lang"><button onclick="setLang('fr')" id="l-fr" class="on">🇫🇷 FR</button><button onclick="setLang('en')" id="l-en">🇬🇧 EN</button><button onclick="setLang('ar')" id="l-ar">🇸🇦 عربي</button></div>
+<div class="wrap">
+<header><div class="logo">💎</div><div class="brand">Scoo<span>Bijou</span></div>
+<p class="sub" data-i="tag">Bijoux Or 18K • Argent 925 • Acier inoxydable • Fantaisie — Casablanca, livraison partout au Maroc</p>
+<span class="demo" data-i="demo">✨ Démo gratuite préparée pour ScooBijou</span></header>
+
+<section><h2 data-i="how">Comment ça marche pour vos clientes ?</h2><div class="steps">
+<div class="step">💬 <b data-i="s1t">1. Commande WhatsApp</b><p data-i="s1">La cliente choisit un bijou et commande en 1 minute, sans attendre.</p></div>
+<div class="step">🤖 <b data-i="s2t">2. Réponses IA 24/7</b><p data-i="s2">Prix, livraison, paiement, échange : réponse immédiate, même la nuit.</p></div>
+<div class="step">🧾 <b data-i="s3t">3. Facture automatique</b><p data-i="s3">Chaque commande génère sa facture avec numéro, date et total.</p></div>
+<div class="step">📦 <b data-i="s4t">4. Suivi de commande</b><p data-i="s4">Confirmée → préparée → expédiée → livrée. Vous confirmez, le système suit.</p></div>
+</div></section>
+
+<h2 style="color:#e8c476" data-i="cat">Catalogue démo</h2>
+<p class="sub" data-i="note">Modèles et prix relevés sur scoobijou.com (démo — à confirmer avec votre stock réel).</p>
+<div id="chips"></div><div class="grid" id="grid"></div>
+
+<section><h2 data-i="chat">🤖 Essayez l'assistant ScooBijou</h2>
+<div><button class="chip" onclick="ask('prix')" data-i="q1">💰 Les prix ?</button><button class="chip" onclick="ask('livraison')" data-i="q2">🚚 Livraison ?</button><button class="chip" onclick="ask('paiement')" data-i="q3">💵 Paiement ?</button><button class="chip" onclick="ask('echange')" data-i="q4">🔄 Échange ?</button><button class="chip" onclick="ask('prenom')" data-i="q5">✨ Collier prénom ?</button></div>
+<div class="chat" id="chat"></div>
+<div class="row"><input id="inp" placeholder="Écrivez votre question…" onkeydown="if(event.key==='Enter')send()"><button class="btn" onclick="send()">➤</button></div>
+</section>
+
+<section class="invoice" id="invoice"></section>
+<section class="track" id="track"><h2 data-i="track">📦 Suivi de votre commande</h2><div class="bar" id="bar"></div>
+<p style="text-align:center"><button class="btn" onclick="advance()" data-i="adv">Simuler l'étape suivante →</button></p></section>
+
+<footer><span data-i="foot">Démo préparée par Issam — ZedKa Automation • Commandes WhatsApp, facture automatique et réponses IA pour boutiques</span><br>
+<a href="https://issamzedka.github.io/issam-services/">Portfolio &amp; démos</a></footer>
+</div>
+<script>
+const P=[
+{n:"Collier Infini Or 18K Perles",c:"Or 18K",p:1390,i:"📿"},{n:"Boucles d'Oreilles Aventurine Or 18K",c:"Or 18K",p:790,i:"💎"},
+{n:"Bague Cocktail Art Déco — Argent 925",c:"Argent 925",p:399,i:"💍"},{n:"Bague Homme Onyx — Argent 925",c:"Argent 925",p:379,i:"💍"},
+{n:"Collier Ailes d'Ange — Argent 925 Rhodié",c:"Argent 925",p:289,i:"🪽"},{n:"Bracelet Halo Baguette — Argent 925",c:"Argent 925",p:210,i:"✨"},
+{n:"Bague 4 Stones XP — Acier",c:"Acier inoxydable",p:149,o:250,i:"💍"},{n:"Bracelet Astra Doré — Acier",c:"Acier inoxydable",p:129,o:200,i:"⌚"},
+{n:"Bracelet Blue Trèfle — Acier",c:"Acier inoxydable",p:129,i:"🍀"},{n:"Chaîne Shella",c:"Fantaisie",p:99,o:189,i:"⛓️"},
+{n:"Collier 3 Émeraudes",c:"Fantaisie",p:79,o:150,i:"💚"},{n:"Boucles d'Oreilles Chevalière",c:"Fantaisie",p:29,o:100,i:"👂"}];
+const T={fr:{tag:"Bijoux Or 18K • Argent 925 • Acier inoxydable • Fantaisie — Casablanca, livraison partout au Maroc",demo:"✨ Démo gratuite préparée pour ScooBijou",how:"Comment ça marche pour vos clientes ?",s1t:"1. Commande WhatsApp",s1:"La cliente choisit un bijou et commande en 1 minute, sans attendre.",s2t:"2. Réponses IA 24/7",s2:"Prix, livraison, paiement, échange : réponse immédiate, même la nuit.",s3t:"3. Facture automatique",s3:"Chaque commande génère sa facture avec numéro, date et total.",s4t:"4. Suivi de commande",s4:"Confirmée → préparée → expédiée → livrée. Vous confirmez, le système suit.",cat:"Catalogue démo",note:"Modèles et prix relevés sur scoobijou.com (démo — à confirmer avec votre stock réel).",chat:"🤖 Essayez l'assistant ScooBijou",q1:"💰 Les prix ?",q2:"🚚 Livraison ?",q3:"💵 Paiement ?",q4:"🔄 Échange ?",q5:"✨ Collier prénom ?",track:"📦 Suivi de votre commande",adv:"Simuler l'étape suivante →",foot:"Démo préparée par Issam — ZedKa Automation • Commandes WhatsApp, facture automatique et réponses IA pour boutiques",order:"Commander sur WhatsApp",all:"Tout"},
+en:{tag:"18K Gold • 925 Silver • Stainless steel • Fashion jewellery — Casablanca, delivery across Morocco",demo:"✨ Free demo prepared for ScooBijou",how:"How does it work for your customers?",s1t:"1. WhatsApp order",s1:"The customer picks a jewel and orders in 1 minute, no waiting.",s2t:"2. AI answers 24/7",s2:"Price, delivery, payment, exchange: instant answers, even at night.",s3t:"3. Automatic invoice",s3:"Every order generates its invoice with number, date and total.",s4t:"4. Order tracking",s4:"Confirmed → prepared → shipped → delivered. You confirm, the system tracks.",cat:"Demo catalogue",note:"Models and prices from scoobijou.com (demo — to confirm with your real stock).",chat:"🤖 Try the ScooBijou assistant",q1:"💰 Prices?",q2:"🚚 Delivery?",q3:"💵 Payment?",q4:"🔄 Exchange?",q5:"✨ Name necklace?",track:"📦 Track your order",adv:"Simulate next step →",foot:"Demo by Issam — ZedKa Automation • WhatsApp orders, automatic invoices and AI answers for boutiques",order:"Order on WhatsApp",all:"All"},
+ar:{tag:"ذهب 18 قيراط • فضة 925 • فولاذ مقاوم • مجوهرات عصرية — الدار البيضاء، توصيل لجميع المغرب",demo:"✨ عرض تجريبي مجاني مُعدّ لـ ScooBijou",how:"كيف يعمل لزبوناتك؟",s1t:"1. طلب عبر واتساب",s1:"الزبونة تختار المجوهرة وتطلب في دقيقة واحدة دون انتظار.",s2t:"2. ردود ذكاء اصطناعي 24/7",s2:"الثمن، التوصيل، الأداء، التبديل: رد فوري حتى في الليل.",s3t:"3. فاتورة تلقائية",s3:"كل طلب يُنشئ فاتورته برقم وتاريخ والمجموع.",s4t:"4. تتبع الطلب",s4:"مؤكد ← مُحضّر ← مُرسل ← مُسلّم. أنت تؤكدين والنظام يتتبع.",cat:"كتالوج تجريبي",note:"الموديلات والأثمنة من scoobijou.com (تجريبي — للتأكيد مع مخزونك الحقيقي).",chat:"🤖 جرّبي مساعد ScooBijou",q1:"💰 الأثمنة؟",q2:"🚚 التوصيل؟",q3:"💵 الأداء؟",q4:"🔄 التبديل؟",q5:"✨ قلادة بالاسم؟",track:"📦 تتبع طلبك",adv:"محاكاة الخطوة التالية ←",foot:"عرض من عصام — ZedKa Automation • طلبات واتساب وفاتورة تلقائية وردود ذكاء اصطناعي للبوتيكات",order:"اطلبي عبر واتساب",all:"الكل"}};
+let lang='fr',filter='Tout',stage=0,order=null,awaiting=null;
+const cats=['Tout',...new Set(P.map(x=>x.c))];
+function render(){document.getElementById('chips').innerHTML=cats.map(c=>`<button class="chip ${filter===c?'on':''}" onclick="filter='${c}';render()">${c==='Tout'?T[lang].all:c}</button>`).join('');
+document.getElementById('grid').innerHTML=P.filter(x=>filter==='Tout'||x.c===filter).map(x=>`<div class="card"><div class="icon">${x.i}</div><div class="cat">${x.c}</div><h3>${x.n}</h3><div class="price">${x.p} MAD ${x.o?`<span class="old">${x.o} MAD</span>`:''}</div><button class="btn" onclick="startOrder('${x.n.replace(/'/g,"\\'")}',${x.p})">💬 ${T[lang].order}</button></div>`).join('')}
+function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+['fr','en','ar'].forEach(x=>document.getElementById('l-'+x).classList.toggle('on',x===l));
+document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T[l][e.dataset.i]);render()}
+function add(t,me){const c=document.getElementById('chat');c.innerHTML+=`<div class="msg ${me?'me':'bot'}">${t}</div>`;c.scrollTop=c.scrollHeight}
+const A={prix:"Nos prix commencent à 29 MAD (fantaisie), l'Argent 925 dès 210 MAD et l'Or 18K dès 790 MAD. Dites-moi votre budget, je vous propose les plus beaux modèles ✨",
+livraison:"Nous livrons partout au Maroc depuis Casablanca 🚚 Délai : 1 à 3 jours selon votre ville. Le livreur vous appelle pour convenir de l'heure.",
+paiement:"Paiement à la livraison (COD) ou par virement bancaire 💵 Vous payez quand vous recevez votre bijou.",
+echange:"Échange possible sous 7 jours après réception (article non porté, emballage d'origine) 🔄 Contactez-nous sur WhatsApp pour l'organiser.",
+prenom:"Oui ✨ Nous personnalisons les colliers prénom en argent ou acier. Écrivez-nous le prénom souhaité avant de commander."};
+function ask(k){add(document.querySelector(`[onclick="ask('${k}')"]`).textContent,1);setTimeout(()=>add(A[k]),350)}
+function startOrder(n,p){order={n,p};awaiting='name';add(`Je veux commander : ${n} — ${p} MAD`,1);
+setTimeout(()=>add(`Excellent choix ✨ ${n} : ${p} MAD, paiement à la livraison.\nPour confirmer, votre nom complet ?`),350);
+document.getElementById('chat').scrollIntoView({behavior:'smooth'})}
+function send(){const i=document.getElementById('inp'),v=i.value.trim();if(!v)return;i.value='';add(v,1);
+if(awaiting==='name'){order.name=v;awaiting='city';setTimeout(()=>add(`Merci ${v} 🙏 Votre ville de livraison ?`),350);return}
+if(awaiting==='city'){order.city=v;awaiting=null;confirmOrder();return}
+const s=v.toLowerCase();let k=/prix|combien|thaman|ثمن/.test(s)?'prix':/livr|délai|delai|توصيل/.test(s)?'livraison':/pay|paiement|cod|أداء/.test(s)?'paiement':/échange|echange|retour|تبديل/.test(s)?'echange':/prénom|prenom|personnal|اسم/.test(s)?'prenom':null;
+setTimeout(()=>add(k?A[k]:"Je peux vous aider sur les prix, la livraison, le paiement, l'échange et les colliers prénom ✨ Ou choisissez un bijou ci-dessus pour commander."),350)}
+function confirmOrder(){const id='SB-'+Math.floor(1000+Math.random()*9000),d=new Date().toLocaleDateString('fr-FR');
+order.id=id;add(`✅ Commande ${id} confirmée !\n${order.n} — ${order.p} MAD\n${order.name} • ${order.city}\nPaiement à la livraison, délai 1 à 3 jours. Votre facture est ci-dessous 🧾`);
+const inv=document.getElementById('invoice');inv.style.display='block';
+inv.innerHTML=`<h3>🧾 Facture ScooBijou — ${id}</h3><table><tr><td>Date</td><td>${d}</td></tr><tr><td>Cliente</td><td>${order.name} — ${order.city}</td></tr><tr><td>Article</td><td>${order.n}</td></tr><tr><td>Livraison</td><td>Selon ville (1 à 3 jours)</td></tr><tr><td><b>Total à la livraison</b></td><td><b>${order.p} MAD</b></td></tr></table><p style="color:#666;font-size:13px">Facture générée automatiquement par le système — démo.</p>`;
+stage=0;document.getElementById('track').style.display='block';drawTrack();inv.scrollIntoView({behavior:'smooth'})}
+function drawTrack(){const st=['✅ Confirmée','🎁 Préparée','🚚 Expédiée','🏠 Livrée'];
+document.getElementById('bar').innerHTML=st.map((s,i)=>`<div><div class="dot ${i<=stage?'on':''}">${i+1}</div>${s}</div>`).join('')}
+function advance(){if(stage<3){stage++;drawTrack();add(`📦 Commande ${order?order.id:''} : ${['confirmée','préparée 🎁','expédiée 🚚','livrée 🏠 Merci !'][stage]}`)}}
+add("Bonjour et bienvenue chez ScooBijou 💎 Je réponds instantanément à vos questions et je prends vos commandes. Que cherchez-vous aujourd'hui ?");
+render();
+</script></body></html>
