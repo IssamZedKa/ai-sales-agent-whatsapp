@@ -52,9 +52,28 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;b
 .stat span{color:#b9cec1;font-size:13px}
 .out{white-space:pre-wrap;background:#06120d;border-radius:12px;padding:16px;line-height:1.6;min-height:90px;overflow-wrap:anywhere}
 .total{font-size:20px;font-weight:900;color:#35d07f}
-[dir=rtl] .msg.me{align-self:flex-start}[dir=rtl] .msg.bot{align-self:flex-end}
+.phone[dir=rtl] .msg.me{align-self:flex-start}.phone[dir=rtl] .msg.bot{align-self:flex-end}
+</style><style>
+/* i18n flag switcher */
+.langbar{display:flex;justify-content:flex-end;flex-wrap:wrap;max-width:100%;margin:0 0 14px}
+.lang{display:inline-flex;flex-wrap:wrap;justify-content:center;max-width:100%;gap:2px;border:1px solid #1e4630;border-radius:999px;padding:3px;background:rgba(10,29,19,.92)}
+.lang button{appearance:none;border:0;background:transparent;color:#a9c4b2;font:inherit;font-weight:800;font-size:.9rem;padding:7px 12px;margin:0;white-space:nowrap;border-radius:999px;cursor:pointer;line-height:1.2;width:auto}
+.lang button:hover{color:var(--accent,var(--green,#35d07f))}
+.lang button[aria-pressed="true"]{background:var(--accent,var(--green,#35d07f));color:#04140a}
+.lang button:focus-visible{outline:2px solid #f4c95d;outline-offset:2px}
+[dir="rtl"] body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+[dir="rtl"] .eyebrow,[dir="rtl"] .kpi .k,[dir="rtl"] label{letter-spacing:0}
+th,td{text-align:start}
+td:last-child{text-align:end}
+[dir="rtl"] .match{float:left}
+[dir="rtl"] .tl{padding:0 4px 18px 0}
+[dir="rtl"] .tl:before{left:auto;right:13px}
+[dir="rtl"] ul.reasons{padding-left:0;padding-right:18px}
+[dir="rtl"] input[type="number"],[dir="rtl"] input[type="date"]{direction:ltr;text-align:left}
+[dir="rtl"] .logo,[dir="rtl"] .price,[dir="rtl"] .total,[dir="rtl"] .kpi .v,[dir="rtl"] .stat b{direction:ltr;unicode-bidi:embed}
+@media(max-width:540px){.lang button{padding:6px 8px;font-size:.85rem}.langbar{justify-content:center}}
 </style></head><body>
-<header><div class="wrap"><span class="badge">AI AUTOMATION • LIVE DEMO</span>
+<header><div class="wrap"><div class="langbar"><div class="lang" role="group" aria-label="Language"><button type="button" data-sitelang="en" aria-pressed="true" aria-label="English" title="English"><span aria-hidden="true">🇬🇧</span> English</button><button type="button" data-sitelang="fr" aria-pressed="false" aria-label="Français" title="Français"><span aria-hidden="true">🇫🇷</span> Français</button><button type="button" data-sitelang="ar" aria-pressed="false" aria-label="العربية" title="العربية"><span aria-hidden="true">🇸🇦</span> العربية</button></div></div><span class="badge">AI AUTOMATION • LIVE DEMO</span>
 <h1>AI Sales Agent for WhatsApp</h1>
 <p>An AI agent that answers customers on WhatsApp in English, Arabic and Darija, recommends the right product, builds the cart and completes the cash-on-delivery order — then hands off to a human when needed.</p>
 <div class="langs" id="langs">
@@ -238,4 +257,143 @@ var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).repla
 var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
 a.download='whatsapp-sales-orders.csv';a.click();URL.revokeObjectURL(a.href)};
 renderCatalog();renderCart();renderDash();renderQuick();msg(T.en.hello);
-</script></body></html>
+window.__zedkaRerender=function(){renderCatalog();renderCart();renderDash();};
+</script>
+<script>
+(function(){
+var I18N={"fr": {"AI AUTOMATION • LIVE DEMO": "AUTOMATISATION IA • DÉMO EN DIRECT", "AI Sales Agent for WhatsApp": "Agent commercial IA pour WhatsApp", "An AI agent that answers customers on WhatsApp in English, Arabic and Darija, recommends the right product, builds the cart and completes the cash-on-delivery order — then hands off to a human when needed.": "Un agent IA qui répond à vos clients sur WhatsApp en anglais, en arabe et en darija, recommande le bon produit, compose le panier et finalise la commande en paiement à la livraison — puis passe le relais à un humain quand il le faut.", "💬 Customer chats": "💬 Le client discute", "🎯 Intent + recommend": "🎯 Intention + recommandation", "🛒 Cart built": "🛒 Panier composé", "💵 COD order": "💵 Commande COD", "🤝 Human handoff": "🤝 Relais humain", "WhatsApp chat simulation": "Simulation de discussion WhatsApp", "online • AI agent": "en ligne • agent IA", "human agent joined": "un conseiller humain a rejoint la discussion", "Type a message…": "Écrivez un message…", "Send": "Envoyer", "🤝 Hand off to human": "🤝 Passer à un humain", "↺ New conversation": "↺ Nouvelle conversation", "Product catalog": "Catalogue produits", "Cart": "Panier", "Delivery:": "Livraison :", "(free over 500 MAD) • Total:": "(gratuite dès 500 MAD) • Total :", "Cash on delivery checkout": "Commande en paiement à la livraison", "Full name": "Nom complet", "City": "Ville", "Address": "Adresse", "Phone (WhatsApp)": "Téléphone (WhatsApp)", "Street, building, apartment": "Rue, immeuble, appartement", "✅ Confirm COD order": "✅ Confirmer la commande COD", "No order yet. Add a product, then confirm — the agent sends the confirmation in chat.": "Pas encore de commande. Ajoutez un produit, puis confirmez — l'agent envoie la confirmation dans la discussion.", "Sales dashboard": "Tableau de bord des ventes", "Conversations": "Conversations", "COD orders": "Commandes COD", "Revenue": "Chiffre d'affaires", "Chat → order": "Discussion → commande", "Avg order value": "Panier moyen", "Human handoffs": "Relais humains", "Order": "Commande", "Customer": "Client", "Items": "Articles", "Total": "Total", "Status": "Statut", "No orders yet": "Aucune commande pour le moment", "📋 Copy summary": "📋 Copier le résumé", "⬇ Download orders CSV": "⬇ Télécharger les commandes (CSV)", "Demo note: simulated chat with sample catalog. In production the agent connects to the WhatsApp Business API / Shopify, checks real stock, creates the order in your store and notifies your team. Human approval stays available for refunds, complaints and special requests.": "Note de démo : discussion simulée avec un catalogue d'exemple. En production, l'agent se connecte à l'API WhatsApp Business / Shopify, vérifie le stock réel, crée la commande dans votre boutique et prévient votre équipe. La validation humaine reste possible pour les remboursements, les réclamations et les demandes spéciales.", "🛒 Add": "🛒 Ajouter", "💬 Ask": "💬 Demander", "Cart is empty.": "Le panier est vide.", "Product": "Produit", "Qty": "Qté", "Line": "Ligne", "COD — to confirm": "COD — à confirmer", "⚠ Cart is empty — add a product first.": "⚠ Le panier est vide — ajoutez d'abord un produit.", "⚠ Please complete name, city, address and a valid phone number.": "⚠ Veuillez indiquer le nom, la ville, l'adresse et un numéro de téléphone valide.", "✅ Summary copied.": "✅ Résumé copié.", "Gold Ring 18K": "Bague en or 18 carats", "خاتم ذهب 18 قيراط": "Bague en or 18 carats", "Silver Ring": "Bague en argent", "خاتم فضة": "Bague en argent", "Gold Necklace 21K": "Collier en or 21 carats", "قلادة ذهب 21 قيراط": "Collier en or 21 carats", "Gold Bracelet": "Bracelet en or", "سوار ذهب": "Bracelet en or", "Crystal Earrings": "Boucles d'oreilles en cristal", "أقراط كريستال": "Boucles d'oreilles en cristal", "Gift Box + Card": "Coffret cadeau + carte", "علبة هدية + بطاقة": "Coffret cadeau + carte", "18K gold, certified, gift box included": "Or 18 carats certifié, coffret cadeau inclus", "925 silver, everyday wear": "Argent 925, à porter tous les jours", "21K gold pendant necklace": "Collier pendentif en or 21 carats", "Light gold bracelet, adjustable": "Bracelet en or léger, réglable", "Crystal earrings, hypoallergenic": "Boucles d'oreilles en cristal, hypoallergéniques", "Premium gift box with message card": "Coffret cadeau premium avec carte message"}, "ar": {"AI AUTOMATION • LIVE DEMO": "الأنظمة الذكية • عرض حي", "AI Sales Agent for WhatsApp": "وكيل مبيعات ذكي على واتساب", "An AI agent that answers customers on WhatsApp in English, Arabic and Darija, recommends the right product, builds the cart and completes the cash-on-delivery order — then hands off to a human when needed.": "وكيل ذكي يرد على عملائك في واتساب بالإنجليزية والعربية والدارجة، ويقترح المنتج المناسب، ويكوّن سلة التسوق، ويُتمّ طلب الدفع عند الاستلام — ثم يحوّل المحادثة إلى إنسان عند الحاجة.", "💬 Customer chats": "💬 العميل يراسل", "🎯 Intent + recommend": "🎯 فهم القصد + الاقتراح", "🛒 Cart built": "🛒 تكوين السلة", "💵 COD order": "💵 طلب الدفع عند الاستلام", "🤝 Human handoff": "🤝 التحويل إلى إنسان", "WhatsApp chat simulation": "محاكاة محادثة واتساب", "online • AI agent": "متصل • وكيل ذكي", "human agent joined": "انضم موظف بشري إلى المحادثة", "Type a message…": "اكتب رسالة…", "Send": "إرسال", "🤝 Hand off to human": "🤝 التحويل إلى إنسان", "↺ New conversation": "↺ محادثة جديدة", "Product catalog": "كتالوج المنتجات", "Cart": "سلة التسوق", "Delivery:": "التوصيل:", "(free over 500 MAD) • Total:": "(مجاني للطلبات فوق 500 درهم) • المجموع:", "Cash on delivery checkout": "إتمام الطلب بالدفع عند الاستلام", "Full name": "الاسم الكامل", "City": "المدينة", "Address": "العنوان", "Phone (WhatsApp)": "الهاتف (واتساب)", "Street, building, apartment": "الشارع، المبنى، الشقة", "✅ Confirm COD order": "✅ تأكيد طلب الدفع عند الاستلام", "No order yet. Add a product, then confirm — the agent sends the confirmation in chat.": "لا طلب بعد. أضف منتجاً ثم أكّد — سيرسل الوكيل التأكيد في المحادثة.", "Sales dashboard": "لوحة متابعة المبيعات", "Conversations": "المحادثات", "COD orders": "طلبات الدفع عند الاستلام", "Revenue": "الإيرادات", "Chat → order": "محادثة ← طلب", "Avg order value": "متوسط قيمة الطلب", "Human handoffs": "التحويلات إلى إنسان", "Order": "الطلب", "Customer": "العميل", "Items": "المنتجات", "Total": "المجموع", "Status": "الحالة", "No orders yet": "لا طلبات بعد", "📋 Copy summary": "📋 نسخ الملخص", "⬇ Download orders CSV": "⬇ تنزيل الطلبات (CSV)", "Demo note: simulated chat with sample catalog. In production the agent connects to the WhatsApp Business API / Shopify, checks real stock, creates the order in your store and notifies your team. Human approval stays available for refunds, complaints and special requests.": "ملاحظة العرض: محادثة محاكاة بكتالوج تجريبي. في بيئة العمل الحقيقية يتصل الوكيل بواجهة WhatsApp Business / Shopify، ويتحقق من المخزون الحقيقي، وينشئ الطلب في متجرك، ويُعلم فريقك. وتبقى الموافقة البشرية متاحة للمبالغ المستردة والشكاوى والطلبات الخاصة.", "🛒 Add": "🛒 أضف", "💬 Ask": "💬 اسأل", "Cart is empty.": "سلة التسوق فارغة.", "Product": "المنتج", "Qty": "الكمية", "Line": "المجموع الفرعي", "COD — to confirm": "الدفع عند الاستلام — بانتظار التأكيد", "⚠ Cart is empty — add a product first.": "⚠ سلة التسوق فارغة — أضف منتجاً أولاً.", "⚠ Please complete name, city, address and a valid phone number.": "⚠ المرجو إدخال الاسم والمدينة والعنوان ورقم هاتف صحيح.", "✅ Summary copied.": "✅ تم نسخ الملخص.", "Gold Ring 18K": "خاتم ذهب 18 قيراط", "Silver Ring": "خاتم فضة", "Gold Necklace 21K": "قلادة ذهب 21 قيراط", "Gold Bracelet": "سوار ذهب", "Crystal Earrings": "أقراط كريستال", "Gift Box + Card": "علبة هدية + بطاقة", "18K gold, certified, gift box included": "ذهب 18 قيراط معتمد، مع علبة هدية", "925 silver, everyday wear": "فضة 925، للاستعمال اليومي", "21K gold pendant necklace": "قلادة بتعليقة من ذهب 21 قيراط", "Light gold bracelet, adjustable": "سوار ذهب خفيف، قابل للتعديل", "Crystal earrings, hypoallergenic": "أقراط كريستال لا تسبب الحساسية", "Premium gift box with message card": "علبة هدية فاخرة مع بطاقة رسالة"}},PATTERNS=[["^(\\d+) MAD$", "$1 MAD", "$1 درهم"], ["^✅ (\\S+) • (.+)\\n(.+)\\nTotal cash on delivery: (\\d+) MAD \\(delivery (\\d+) MAD\\)\\nStatus: (.+)$", "✅ $1 • $2\n$3\nTotal à payer à la livraison : $4 MAD (livraison $5 MAD)\nStatut : $6", "✅ $1 • $2\n$3\nالمبلغ الإجمالي عند الاستلام: $4 درهم (التوصيل $5 درهم)\nالحالة: $6"]],SUBS=[["Gold Ring 18K", "Bague en or 18 carats", "خاتم ذهب 18 قيراط"], ["Silver Ring", "Bague en argent", "خاتم فضة"], ["Gold Necklace 21K", "Collier en or 21 carats", "قلادة ذهب 21 قيراط"], ["Gold Bracelet", "Bracelet en or", "سوار ذهب"], ["Crystal Earrings", "Boucles d'oreilles en cristal", "أقراط كريستال"], ["Gift Box + Card", "Coffret cadeau + carte", "علبة هدية + بطاقة"], ["COD — to confirm", "COD — à confirmer", "الدفع عند الاستلام — بانتظار التأكيد"], ["AI Sales Agent WhatsApp — summary", "Agent commercial IA WhatsApp — résumé", "وكيل المبيعات الذكي على واتساب — ملخص"], ["Conversations:", "Conversations :", "المحادثات:"], ["COD orders:", "Commandes COD :", "طلبات الدفع عند الاستلام:"], ["Revenue:", "Chiffre d'affaires :", "الإيرادات:"], ["Chat to order:", "Discussion → commande :", "محادثة ← طلب:"], ["Human handoffs:", "Relais humains :", "التحويلات إلى إنسان:"]],META={"en": {"title": "AI Sales Agent for WhatsApp — AI Automation Demo", "desc": "AI sales agent for WhatsApp that answers in English, Arabic and Darija, recommends products, builds the cart and completes cash-on-delivery orders with human handoff.", "ogTitle": "AI Sales Agent for WhatsApp", "ogDesc": "Answers, recommends, sells and completes COD orders on WhatsApp — EN / AR / Darija, with human handoff.", "langLabel": "Site language"}, "fr": {"title": "Agent commercial IA pour WhatsApp — Démo d'automatisation IA", "desc": "Agent commercial IA pour WhatsApp qui répond en anglais, en arabe et en darija, recommande des produits, compose le panier et finalise les commandes en paiement à la livraison, avec relais humain.", "ogTitle": "Agent commercial IA pour WhatsApp", "ogDesc": "Il répond, recommande, vend et finalise les commandes COD sur WhatsApp — EN / AR / darija, avec relais humain.", "langLabel": "Langue du site"}, "ar": {"title": "وكيل مبيعات ذكي على واتساب — عرض الأنظمة الذكية", "desc": "وكيل مبيعات ذكي على واتساب يرد بالإنجليزية والعربية والدارجة، ويقترح المنتجات، ويكوّن سلة التسوق، ويُتمّ طلبات الدفع عند الاستلام مع إمكانية التحويل إلى إنسان.", "ogTitle": "وكيل مبيعات ذكي على واتساب", "ogDesc": "يرد ويقترح ويبيع ويُتمّ طلبات الدفع عند الاستلام على واتساب — بالإنجليزية والعربية والدارجة، مع التحويل إلى إنسان.", "langLabel": "لغة الموقع"}},EXCLUDE=["#chat", "#quick", "#langs"],PLACEHOLDERS={};
+var cur='en',origMap=new WeakMap(),setMap=new WeakMap(),attrOrig=new WeakMap(),attrEls=[];
+function dict(l){return I18N[l]||{}}
+function sub(l,s){return dict(l)[s]||s}
+function translate(l,key){
+  if(l==='en')return key;
+  var d=dict(l);
+  if(d[key])return d[key];
+  for(var i=0;i<PATTERNS.length;i++){
+    var p=PATTERNS[i],m=key.match(new RegExp(p[0]));
+    if(m){
+      var tpl=(l==='fr'?p[1]:p[2]);
+      var out=tpl.replace(/([@$])(\d)/g,function(_,kind,n){
+        var v=m[+n]||'';
+        return kind==='@'?sub(l,v):v;
+      });
+      return applySubs(l,out);
+    }
+  }
+  return applySubs(l,key);
+}
+function applySubs(l,s){
+  if(l==='en')return s;
+  var out=s;
+  SUBS.forEach(function(pair){var from=pair[0],to=(l==='fr'?pair[1]:pair[2]);if(to&&out.indexOf(from)>-1)out=out.split(from).join(to);});
+  return out;
+}
+function excluded(el){
+  if(!el)return true;
+  if(el.closest('script,style,.lang'))return true;
+  for(var i=0;i<EXCLUDE.length;i++){if(el.closest(EXCLUDE[i]))return true;}
+  return false;
+}
+function applyNode(n){
+  var p=n.parentElement;
+  if(!p||excluded(p))return;
+  var raw=n.nodeValue;
+  if(!raw||!raw.trim())return;
+  var orig;
+  if(origMap.has(n)&&(raw===origMap.get(n)||raw===setMap.get(n))){orig=origMap.get(n);}
+  else{orig=raw;origMap.set(n,orig);}
+  var key=orig.trim().replace(/\s+/g,' ');
+  var lead=orig.match(/^\s*/)[0],tail=orig.match(/\s*$/)[0];
+  var val=lead+translate(cur,key)+tail;
+  if(n.nodeValue!==val)n.nodeValue=val;
+  setMap.set(n,val);
+}
+function applyAttrs(root){
+  var els=(root&&root.querySelectorAll)?root.querySelectorAll('[placeholder],[aria-label],[alt],[title]'):[];
+  var list=[].slice.call(els);
+  if(root&&root.getAttribute&&(root.getAttribute('placeholder')||root.getAttribute('aria-label')||root.getAttribute('alt')))list.push(root);
+  list.forEach(function(el){
+    if(el.closest&&el.closest('.lang'))return;
+    ['placeholder','aria-label','alt','title'].forEach(function(a){
+      var v=el.getAttribute&&el.getAttribute(a);
+      if(!v||!v.trim())return;
+      var store=attrOrig.get(el);
+      if(!store){store={};attrOrig.set(el,store);attrEls.push(el);}
+      if(!(a in store)||(v!==store[a]&&v!==store[a+'__set']))store[a]=v;
+      var nv=translate(cur,store[a].trim().replace(/\s+/g,' '));
+      el.setAttribute(a,nv);store[a+'__set']=nv;
+    });
+  });
+}
+function applyAll(){
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  var nodes=[];
+  while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(applyNode);
+  applyAttrs(document.body);
+  Object.keys(PLACEHOLDERS).forEach(function(id){
+    var el=document.getElementById(id);if(!el)return;
+    var en=PLACEHOLDERS[id];
+    var variants=[en,translate('fr',en),translate('ar',en)];
+    if(variants.indexOf(el.textContent.trim())>-1)el.textContent=translate(cur,en);
+  });
+}
+var observer=new MutationObserver(function(muts){
+  observer.disconnect();
+  muts.forEach(function(m){
+    if(m.type==='characterData')applyNode(m.target);
+    m.addedNodes&&m.addedNodes.forEach(function(n){
+      if(n.nodeType===3)applyNode(n);
+      else if(n.nodeType===1){
+        var w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);
+        while(w.nextNode())applyNode(w.currentNode);
+        applyAttrs(n);
+      }
+    });
+  });
+  observe();
+});
+function observe(){observer.observe(document.body,{childList:true,subtree:true,characterData:true});}
+var origTitle=document.title;
+var metaEls={};
+['description','og:title','og:description'].forEach(function(name){
+  var el=document.querySelector('meta[name="'+name+'"],meta[property="'+name+'"]');
+  if(el)metaEls[name]={el:el,orig:el.getAttribute('content')};
+});
+function setLang(l,push){
+  if(['en','fr','ar'].indexOf(l)<0)l='en';
+  cur=l;
+  document.documentElement.lang=l;
+  document.documentElement.dir=(l==='ar')?'rtl':'ltr';
+  observer.disconnect();
+  applyAll();
+  if(typeof window.__zedkaRerender==='function'){try{window.__zedkaRerender();}catch(e){}applyAll();}
+  try{window.dispatchEvent(new Event('resize'));}catch(e){}
+  applyAll();
+  var m=META[l];
+  if(m){
+    document.title=m.title||origTitle;
+    if(metaEls['description']&&m.desc)metaEls['description'].el.setAttribute('content',m.desc);
+    if(metaEls['og:title']&&m.ogTitle)metaEls['og:title'].el.setAttribute('content',m.ogTitle);
+    if(metaEls['og:description']&&m.ogDesc)metaEls['og:description'].el.setAttribute('content',m.ogDesc);
+    var sw=document.querySelector('.lang');if(sw&&m.langLabel)sw.setAttribute('aria-label',m.langLabel);
+  }
+  document.querySelectorAll('.lang button[data-sitelang]').forEach(function(b){
+    b.setAttribute('aria-pressed',b.dataset.sitelang===l?'true':'false');
+  });
+  try{localStorage.setItem('zedkaLang',l);}catch(e){}
+  if(push){try{var u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u);}catch(e){}}
+  observe();
+}
+document.querySelectorAll('option').forEach(function(o){
+  if(!o.hasAttribute('value'))o.setAttribute('value',o.textContent.trim());
+});
+document.querySelectorAll('.lang button[data-sitelang]').forEach(function(b){
+  b.addEventListener('click',function(){setLang(b.dataset.sitelang,true);});
+});
+var start='en';
+try{var q=new URLSearchParams(location.search).get('lang');start=q||localStorage.getItem('zedkaLang')||'en';}catch(e){}
+setLang(start,false);
+})();
+</script>
+</body></html>
