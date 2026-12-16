@@ -1,0 +1,238 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Sales Agent for WhatsApp — AI Automation Demo</title>
+<meta name="description" content="AI sales agent for WhatsApp that answers in English, Arabic and Darija, recommends products, builds the cart and completes cash-on-delivery orders with human handoff.">
+<meta property="og:title" content="AI Sales Agent for WhatsApp">
+<meta property="og:description" content="Answers, recommends, sells and completes COD orders on WhatsApp — EN / AR / Darija, with human handoff.">
+<meta property="og:image" content="https://issamzedka.github.io/ai-sales-agent-whatsapp/cover.jpg">
+<style>
+*{box-sizing:border-box}html,body{overflow-x:hidden;max-width:100%}
+body{margin:0;font-family:Inter,Arial,sans-serif;background:#071410;color:#eef7f1}
+header{padding:28px 20px;background:linear-gradient(135deg,#071410,#0d2b1f)}
+h1{margin:0;font-size:clamp(28px,5vw,48px)}h2{margin-top:0}p{color:#b9cec1;line-height:1.6}
+.wrap{max-width:1180px;margin:auto;padding:20px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:#0c2118;border:1px solid #1e4634;border-radius:18px;padding:20px;margin-bottom:18px;min-width:0}
+label{display:block;margin:12px 0 6px;color:#cfe8d8;font-weight:600}
+input,select,textarea{width:100%;max-width:100%;min-width:0;padding:12px;border-radius:10px;border:1px solid #2a5a43;background:#06120d;color:#fff;font:inherit}
+button{background:#35d07f;color:#04120a;border:0;padding:12px 16px;border-radius:12px;font-weight:800;cursor:pointer;margin:8px 6px 0 0;font:inherit}
+button.alt{background:#173b2a;color:#dff5e8}button.small{padding:8px 11px;font-size:14px}
+.badge{display:inline-block;background:#35d07f;color:#04120a;padding:4px 10px;border-radius:999px;font-weight:800;font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.step{background:#102b1f;border-radius:12px;padding:14px;opacity:.45;overflow-wrap:anywhere}
+.step.on{opacity:1;outline:2px solid #35d07f}
+.langs button{margin-top:0}.langs button.on{outline:2px solid #fff}
+.phone{background:#0b141a;border:1px solid #1e4634;border-radius:20px;overflow:hidden}
+.phonehead{background:#1f2c34;padding:12px 16px;display:flex;gap:10px;align-items:center;min-width:0}
+.avatar{width:40px;height:40px;border-radius:50%;background:#35d07f;color:#04120a;display:grid;place-items:center;font-weight:900;flex:0 0 auto}
+.phonehead b{display:block}.phonehead span{color:#9fc7ae;font-size:13px}
+.chat{height:430px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px;background:#0b141a}
+.msg{max-width:82%;padding:10px 13px;border-radius:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.msg.bot{background:#1f2c34;align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:#005c4b;align-self:flex-end;border-bottom-right-radius:4px}
+.msg.sys{background:#102b1f;align-self:center;text-align:center;font-size:13px;color:#b9cec1}
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;background:#0b141a}
+.quick button{margin:0;padding:8px 12px;border-radius:999px;font-size:14px}
+.composer{display:flex;gap:8px;padding:12px;background:#1f2c34}
+.composer input{flex:1;border-radius:999px}.composer button{margin:0;border-radius:999px;flex:0 0 auto}
+.catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.catalog{grid-template-columns:minmax(0,1fr)}}
+.prod{background:#102b1f;border:1px solid #1e4634;border-radius:14px;padding:14px;min-width:0}
+.prod .emo{font-size:30px}.prod b{display:block;margin:6px 0 2px}.prod span{color:#b9cec1;font-size:14px;display:block;line-height:1.45}
+.prod .price{color:#35d07f;font-weight:900;font-size:18px;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;border-bottom:1px solid #1e4634;text-align:left;overflow-wrap:anywhere}
+.qty button{margin:0;padding:2px 9px;border-radius:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:#102b1f;padding:14px;border-radius:12px;min-width:0}.stat b{font-size:24px;display:block;overflow-wrap:anywhere}
+.stat span{color:#b9cec1;font-size:13px}
+.out{white-space:pre-wrap;background:#06120d;border-radius:12px;padding:16px;line-height:1.6;min-height:90px;overflow-wrap:anywhere}
+.total{font-size:20px;font-weight:900;color:#35d07f}
+[dir=rtl] .msg.me{align-self:flex-start}[dir=rtl] .msg.bot{align-self:flex-end}
+</style></head><body>
+<header><div class="wrap"><span class="badge">AI AUTOMATION • LIVE DEMO</span>
+<h1>AI Sales Agent for WhatsApp</h1>
+<p>An AI agent that answers customers on WhatsApp in English, Arabic and Darija, recommends the right product, builds the cart and completes the cash-on-delivery order — then hands off to a human when needed.</p>
+<div class="langs" id="langs">
+<button data-lang="en" class="on">English</button><button data-lang="ar" class="alt">العربية</button><button data-lang="darija" class="alt">Darija</button>
+</div></div></header>
+<main class="wrap">
+<div class="card"><div class="steps">
+<div class="step on" id="st0">💬 Customer chats</div><div class="step" id="st1">🎯 Intent + recommend</div>
+<div class="step" id="st2">🛒 Cart built</div><div class="step" id="st3">💵 COD order</div><div class="step" id="st4">🤝 Human handoff</div>
+</div></div>
+<div class="grid">
+<section class="card"><h2>WhatsApp chat simulation</h2>
+<div class="phone" id="phone">
+<div class="phonehead"><div class="avatar">Z</div><div><b>ZedKa Store</b><span id="presence">online • AI agent</span></div></div>
+<div class="chat" id="chat"></div>
+<div class="quick" id="quick"></div>
+<div class="composer"><input id="input" placeholder="Type a message…" autocomplete="off"><button id="send">Send</button></div>
+</div>
+<button class="alt" id="handoffBtn">🤝 Hand off to human</button>
+<button class="alt" id="resetBtn">↺ New conversation</button>
+</section>
+<div>
+<section class="card"><h2>Product catalog</h2><div class="catalog" id="catalog"></div></section>
+<section class="card"><h2>Cart</h2><div id="cartBox"></div>
+<p>Delivery: <b id="deliveryOut">30 MAD</b> (free over 500 MAD) &nbsp;•&nbsp; Total: <span class="total" id="totalOut">0 MAD</span></p>
+<h3>Cash on delivery checkout</h3>
+<label>Full name</label><input id="cName" placeholder="Sara Benali">
+<label>City</label><input id="cCity" placeholder="Casablanca">
+<label>Address</label><input id="cAddr" placeholder="Street, building, apartment">
+<label>Phone (WhatsApp)</label><input id="cPhone" placeholder="06 XX XX XX XX">
+<button id="orderBtn">✅ Confirm COD order</button>
+<div class="out" id="orderOut" style="margin-top:14px">No order yet. Add a product, then confirm — the agent sends the confirmation in chat.</div>
+</section>
+</div></div>
+<section class="card"><h2>Sales dashboard</h2>
+<div class="stats">
+<div class="stat"><b id="mConv">1</b><span>Conversations</span></div>
+<div class="stat"><b id="mOrders">0</b><span>COD orders</span></div>
+<div class="stat"><b id="mRevenue">0 MAD</b><span>Revenue</span></div>
+<div class="stat"><b id="mConvRate">0%</b><span>Chat → order</span></div>
+<div class="stat"><b id="mAov">0 MAD</b><span>Avg order value</span></div>
+<div class="stat"><b id="mHandoff">0</b><span>Human handoffs</span></div>
+</div>
+<div style="overflow-x:auto;margin-top:14px"><table><thead><tr><th>Order</th><th>Customer</th><th>City</th><th>Items</th><th>Total</th><th>Status</th></tr></thead>
+<tbody id="ordersBody"><tr><td colspan="6">No orders yet</td></tr></tbody></table></div>
+<button id="copyBtn">📋 Copy summary</button><button class="alt" id="csvBtn">⬇ Download orders CSV</button>
+<p id="copyMsg"></p>
+<p><small>Demo note: simulated chat with sample catalog. In production the agent connects to the WhatsApp Business API / Shopify, checks real stock, creates the order in your store and notifies your team. Human approval stays available for refunds, complaints and special requests.</small></p>
+</section>
+</main>
+<script>
+var PRODUCTS=[
+{id:'P1',emo:'💍',name:'Gold Ring 18K',ar:'خاتم ذهب 18 قيراط',price:899,tag:'gift wedding gold',desc:'18K gold, certified, gift box included'},
+{id:'P2',emo:'💍',name:'Silver Ring',ar:'خاتم فضة',price:149,tag:'cheap gift silver everyday',desc:'925 silver, everyday wear'},
+{id:'P3',emo:'📿',name:'Gold Necklace 21K',ar:'قلادة ذهب 21 قيراط',price:349,tag:'gift necklace gold wedding',desc:'21K gold pendant necklace'},
+{id:'P4',emo:'✨',name:'Gold Bracelet',ar:'سوار ذهب',price:249,tag:'bracelet gift gold',desc:'Light gold bracelet, adjustable'},
+{id:'P5',emo:'💎',name:'Crystal Earrings',ar:'أقراط كريستال',price:199,tag:'earrings gift cheap',desc:'Crystal earrings, hypoallergenic'},
+{id:'P6',emo:'🎁',name:'Gift Box + Card',ar:'علبة هدية + بطاقة',price:49,tag:'gift box cheap add',desc:'Premium gift box with message card'}];
+var T={
+en:{hello:"Hello 👋 Welcome to ZedKa Store. I can help you choose a product, check prices and complete your order here on WhatsApp. What are you looking for?",
+quick:['Show products','Gift under 300 MAD','Delivery price?','I want to order','Talk to a human'],
+rec:function(p){return "I recommend: "+p.emo+" "+p.name+" — "+p.price+" MAD\n"+p.desc+"\nTap Add in the catalog, or reply: add "+p.name;},
+added:function(p,q){return "Added ✅ "+p.name+" ×"+q+". Cart total: "+total()+" MAD (delivery "+delivery()+" MAD). Want anything else, or reply ORDER to finish?"},
+empty:"Your cart is empty. Reply with a product name or tap Add in the catalog.",
+delivery:"Delivery is 30 MAD anywhere in Morocco, free for orders over 500 MAD. Cash on delivery 💵 — you pay when you receive it.",
+price:function(p){return p.emo+" "+p.name+": "+p.price+" MAD — "+p.desc+". Reply: add "+p.name+" to put it in your cart."},
+catalog:"Here is our catalog 👇\n"+PRODUCTS.map(function(p){return p.emo+" "+p.name+" — "+p.price+" MAD"}).join("\n")+"\nReply with the product name and I will add it.",
+order:"Perfect ✅ Fill your name, city, address and phone in the checkout form, then tap Confirm COD order. You pay cash on delivery.",
+handoff:"Of course 🤝 I am connecting you to a human from our team. Your cart and conversation are saved — they will reply here shortly.",
+fallback:"I can help with products, prices, delivery and orders. Try: “gift under 300”, a product name, or tap a suggestion below.",
+confirmed:function(o){return "Order confirmed ✅ "+o.id+"\n"+o.items+"\nTotal to pay on delivery: "+o.total+" MAD\nDelivery to "+o.city+" in 24–48h. Thank you, "+o.name+"! 🎉"}},
+ar:{hello:"مرحباً 👋 أهلاً بك في متجر ZedKa. أستطيع مساعدتك في اختيار منتج، معرفة الأسعار وإتمام طلبك هنا على واتساب. ماذا تبحث عنه؟",
+quick:['عرض المنتجات','هدية بأقل من 300 درهم','ثمن التوصيل؟','أريد الطلب','التحدث مع إنسان'],
+rec:function(p){return "أقترح عليك: "+p.emo+" "+p.ar+" — "+p.price+" درهم\nاضغط «أضف» في الكتالوج أو اكتب اسم المنتج."},
+added:function(p,q){return "تمت الإضافة ✅ "+p.ar+" ×"+q+". المجموع: "+total()+" درهم (التوصيل "+delivery()+" درهم). هل تريد شيئاً آخر أم نكمل الطلب؟"},
+empty:"سلة التسوق فارغة. اكتب اسم منتج أو اضغط «أضف» في الكتالوج.",
+delivery:"التوصيل 30 درهم لجميع مدن المغرب، ومجاني للطلبات فوق 500 درهم. الدفع عند الاستلام 💵",
+price:function(p){return p.emo+" "+p.ar+": "+p.price+" درهم. اكتب اسم المنتج لإضافته إلى السلة."},
+catalog:"هذا هو الكتالوج 👇\n"+PRODUCTS.map(function(p){return p.emo+" "+p.ar+" — "+p.price+" درهم"}).join("\n"),
+order:"ممتاز ✅ املأ الاسم والمدينة والعنوان ورقم الهاتف في نموذج الطلب ثم اضغط تأكيد. الدفع عند الاستلام.",
+handoff:"بكل سرور 🤝 سأصلك بأحد أعضاء فريقنا. سلة التسوق والمحادثة محفوظة وسيرد عليك هنا قريباً.",
+fallback:"أستطيع مساعدتك في المنتجات والأسعار والتوصيل والطلب. جرّب: «هدية بأقل من 300» أو اسم منتج.",
+confirmed:function(o){return "تم تأكيد الطلب ✅ "+o.id+"\n"+o.items+"\nالمبلغ عند الاستلام: "+o.total+" درهم\nالتوصيل إلى "+o.city+" خلال 24–48 ساعة. شكراً "+o.name+"! 🎉"}},
+darija:{hello:"Salam 👋 Marhba bik f ZedKa Store. N9der n3awnek tkhtar produit, t3ref taman w tkammel commande dyalek hna f WhatsApp. Chno kat9elleb 3lih?",
+quick:['Werini produits','Cadeau b 9el men 300 MAD','Taman livraison?','Bghit ncommandi','Bghit ndwi m3a bnadem'],
+rec:function(p){return "Kan9tare7 3lik: "+p.emo+" "+p.name+" — "+p.price+" MAD\n"+p.desc+"\nKlik Add f catalog wla kteb smiyat produit."},
+added:function(p,q){return "Tzadet ✅ "+p.name+" ×"+q+". Total: "+total()+" MAD (livraison "+delivery()+" MAD). Bghiti chi haja okhra wla nkemlou commande?"},
+empty:"Panier khawi. Kteb smiyat produit wla klik Add f catalog.",
+delivery:"Livraison 30 MAD l ga3 modon lMaghrib, w gratuit ila commande fou9 500 MAD. Paiement à la livraison 💵",
+price:function(p){return p.emo+" "+p.name+": "+p.price+" MAD — "+p.desc+". Kteb smiytou bach nzidou l panier."},
+catalog:"Hada catalog 👇\n"+PRODUCTS.map(function(p){return p.emo+" "+p.name+" — "+p.price+" MAD"}).join("\n")+"\nKteb smiyat produit w ghadi nzidou lik.",
+order:"Mezyan ✅ 3ammer smiya, mdina, adresse w téléphone f formulaire, w klik Confirm COD order. Ghadi tkhelles cash mli twasslek sel3a.",
+handoff:"Bien sûr 🤝 Ghadi nwasslek m3a wa7ed men équipe dyalna. Panier w conversation msajjlin, ghadi yjawebek hna 9rib.",
+fallback:"N9der n3awnek f produits, taman, livraison w commande. Jerreb: “cadeau b 9el men 300” wla smiyat produit.",
+confirmed:function(o){return "Commande t2akdat ✅ "+o.id+"\n"+o.items+"\nTotal cash à la livraison: "+o.total+" MAD\nLivraison l "+o.city+" f 24–48h. Choukran "+o.name+"! 🎉"}}};
+var lang='en',cart={},orders=[],conversations=1,handoffs=0,seq=1043,human=false;
+function $(id){return document.getElementById(id)}
+function subtotal(){var s=0;for(var k in cart){s+=PRODUCTS.filter(function(p){return p.id===k})[0].price*cart[k]}return s}
+function delivery(){var s=subtotal();return s===0?0:(s>500?0:30)}
+function total(){return subtotal()+delivery()}
+function step(n){for(var i=0;i<5;i++)$('st'+i).classList.toggle('on',i<=n)}
+function msg(text,who){var d=document.createElement('div');d.className='msg '+(who||'bot');d.textContent=text;$('chat').appendChild(d);$('chat').scrollTop=$('chat').scrollHeight}
+function cartItemsText(){return Object.keys(cart).map(function(k){var p=PRODUCTS.filter(function(x){return x.id===k})[0];return p.name+' ×'+cart[k]}).join(', ')}
+function renderCatalog(){$('catalog').innerHTML=PRODUCTS.map(function(p){
+return '<div class="prod"><div class="emo">'+p.emo+'</div><b>'+(lang==='ar'?p.ar:p.name)+'</b><span>'+p.desc+'</span><div class="price">'+p.price+' MAD</div>'+
+'<button class="small" onclick="addToCart(\''+p.id+'\',true)">🛒 Add</button><button class="small alt" onclick="askProduct(\''+p.id+'\')">💬 Ask</button></div>'}).join('')}
+function renderCart(){var keys=Object.keys(cart);
+if(!keys.length){$('cartBox').innerHTML='<p>Cart is empty.</p>'}
+else{$('cartBox').innerHTML='<table><tr><th>Product</th><th>Qty</th><th>Line</th></tr>'+keys.map(function(k){
+var p=PRODUCTS.filter(function(x){return x.id===k})[0];
+return '<tr><td>'+p.emo+' '+(lang==='ar'?p.ar:p.name)+'</td><td class="qty"><button class="alt" onclick="chg(\''+k+'\',-1)">−</button> '+cart[k]+' <button class="alt" onclick="chg(\''+k+'\',1)">+</button></td><td>'+(p.price*cart[k])+' MAD</td></tr>'}).join('')+'</table>'}
+$('deliveryOut').textContent=delivery()+' MAD';$('totalOut').textContent=total()+' MAD'}
+function renderDash(){$('mConv').textContent=conversations;$('mOrders').textContent=orders.length;
+var rev=orders.reduce(function(s,o){return s+o.total},0);
+$('mRevenue').textContent=rev+' MAD';$('mConvRate').textContent=(conversations?Math.round(orders.length/conversations*100):0)+'%';
+$('mAov').textContent=(orders.length?Math.round(rev/orders.length):0)+' MAD';$('mHandoff').textContent=handoffs;
+$('ordersBody').innerHTML=orders.length?orders.map(function(o){return '<tr><td>'+o.id+'</td><td>'+o.name+'</td><td>'+o.city+'</td><td>'+o.items+'</td><td>'+o.total+' MAD</td><td>'+o.status+'</td></tr>'}).join(''):'<tr><td colspan="6">No orders yet</td></tr>'}
+function addToCart(id,announce){cart[id]=(cart[id]||0)+1;renderCart();step(2);
+if(announce){var p=PRODUCTS.filter(function(x){return x.id===id})[0];msg(T[lang].added(p,cart[id]))}}
+function chg(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];renderCart()}
+function askProduct(id){var p=PRODUCTS.filter(function(x){return x.id===id})[0];msg((lang==='ar'?p.ar:p.name)+' ?','me');step(1);setTimeout(function(){msg(T[lang].price(p))},350)}
+function recommend(budget,kw){var pool=PRODUCTS.filter(function(p){return (!budget||p.price<=budget)&&p.id!=='P6'});
+if(kw){var m=pool.filter(function(p){return p.tag.indexOf(kw)>-1});if(m.length)pool=m}
+pool.sort(function(a,b){return b.price-a.price});return pool[0]||PRODUCTS[5]}
+function findProduct(text){var t=text.toLowerCase(),best=null,bestScore=0;
+PRODUCTS.forEach(function(p){var s=0;
+if(t.indexOf(p.name.toLowerCase())>-1)s+=10;
+if(t.indexOf(p.ar)>-1)s+=10;
+p.name.toLowerCase().split(' ').forEach(function(w){if(w.length>3&&t.indexOf(w)>-1)s+=1});
+if(s>bestScore){bestScore=s;best=p}});
+return bestScore?best:null}
+function handoff(){if(human)return;human=true;handoffs++;step(4);$('presence').textContent='human agent joined';msg(T[lang].handoff);renderDash()}
+function reply(text){var t=text.toLowerCase(),L=T[lang];
+if(human){msg('🤝 Human agent: Thanks, I have your cart and conversation. How can I help?');return}
+if(/human|agent|person|bnadem|إنسان|موظف|شخص/.test(t)){handoff();return}
+var budget=(t.match(/(\d{2,4})/)||[])[1];budget=budget?parseInt(budget):null;
+if(/gift|cadeau|هدية|under|9el|أقل|cheap|rkhis|رخيص|recommend|9tare7|اقترح/.test(t)){step(1);
+var kw=/wedding|عرس/.test(t)?'wedding':(/necklace|قلادة/.test(t)?'necklace':(/earring|أقراط/.test(t)?'earrings':'gift'));
+msg(L.rec(recommend(budget,kw)));return}
+if(/deliver|livraison|توصيل|shipping|شحن/.test(t)){msg(L.delivery);return}
+if(/product|catalog|produit|منتج|werini|عرض|show/.test(t)){step(1);msg(L.catalog);return}
+if(/order|command|طلب|ncommandi|checkout|finish|kemmel|أريد الطلب/.test(t)){step(3);msg(Object.keys(cart).length?L.order:L.empty);return}
+var p=findProduct(t);
+if(p){if(/add|zid|أضف|bghit|أريد|buy|chri|اشتري/.test(t)||t.length<40){addToCart(p.id,true)}else{step(1);msg(L.price(p))}return}
+if(/price|taman|ثمن|سعر|بشحال|ch7al/.test(t)){msg(L.catalog);return}
+if(/salam|hello|hi|مرحب|bonjour/.test(t)){msg(L.hello);return}
+msg(L.fallback)}
+function sendUser(){var v=$('input').value.trim();if(!v)return;$('input').value='';msg(v,'me');
+setTimeout(function(){reply(v)},400)}
+function renderQuick(){$('quick').innerHTML='';T[lang].quick.forEach(function(q){
+var b=document.createElement('button');b.className='alt';b.textContent=q;
+b.onclick=function(){msg(q,'me');setTimeout(function(){reply(q)},350)};$('quick').appendChild(b)})}
+function setLang(l){lang=l;document.querySelectorAll('#langs button').forEach(function(b){
+b.classList.toggle('on',b.dataset.lang===l);b.classList.toggle('alt',b.dataset.lang!==l)});
+$('phone').dir=(l==='ar'?'rtl':'ltr');renderCatalog();renderCart();renderQuick();msg(T[l].hello)}
+document.querySelectorAll('#langs button').forEach(function(b){b.onclick=function(){setLang(b.dataset.lang)}});
+$('send').onclick=sendUser;$('input').addEventListener('keydown',function(e){if(e.key==='Enter')sendUser()});
+$('handoffBtn').onclick=function(){msg(T[lang].quick[4],'me');setTimeout(handoff,300)};
+$('resetBtn').onclick=function(){conversations++;cart={};human=false;$('presence').textContent='online • AI agent';
+$('chat').innerHTML='';step(0);renderCart();renderDash();msg(T[lang].hello)};
+$('orderBtn').onclick=function(){var name=$('cName').value.trim(),city=$('cCity').value.trim(),
+addr=$('cAddr').value.trim(),phone=$('cPhone').value.trim();
+if(!Object.keys(cart).length){$('orderOut').textContent='⚠ Cart is empty — add a product first.';msg(T[lang].empty);return}
+if(!name||!city||!addr||phone.replace(/\D/g,'').length<9){
+$('orderOut').textContent='⚠ Please complete name, city, address and a valid phone number.';return}
+var o={id:'WA-'+(seq++),name:name,city:city,items:cartItemsText(),total:total(),status:'COD — to confirm'};
+orders.push(o);step(3);
+$('orderOut').textContent='✅ '+o.id+' • '+o.items+'\n'+name+' — '+city+' — '+addr+' — '+phone+
+'\nTotal cash on delivery: '+o.total+' MAD (delivery '+delivery()+' MAD)\nStatus: '+o.status;
+msg(T[lang].confirmed(o));cart={};renderCart();renderDash()};
+function summary(){var rev=orders.reduce(function(s,o){return s+o.total},0);
+return 'AI Sales Agent WhatsApp — summary\nConversations: '+conversations+'\nCOD orders: '+orders.length+
+'\nRevenue: '+rev+' MAD\nChat to order: '+(conversations?Math.round(orders.length/conversations*100):0)+
+'%\nHuman handoffs: '+handoffs+'\n'+orders.map(function(o){return o.id+' | '+o.name+' | '+o.city+' | '+o.items+' | '+o.total+' MAD | '+o.status}).join('\n')}
+$('copyBtn').onclick=function(){var s=summary();
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(function(){$('copyMsg').textContent='✅ Summary copied.'})}
+else{$('copyMsg').textContent=s}};
+$('csvBtn').onclick=function(){var rows=[['Order','Customer','City','Items','Total MAD','Status']].concat(
+orders.map(function(o){return[o.id,o.name,o.city,o.items,o.total,o.status]}));
+var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(',')}).join('\n');
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+a.download='whatsapp-sales-orders.csv';a.click();URL.revokeObjectURL(a.href)};
+renderCatalog();renderCart();renderDash();renderQuick();msg(T.en.hello);
+</script></body></html>
