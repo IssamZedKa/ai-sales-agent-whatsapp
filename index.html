@@ -38,11 +38,14 @@ button.alt{background:#173b2a;color:#dff5e8}button.small{padding:8px 11px;font-s
 .composer input{flex:1;border-radius:999px}.composer button{margin:0;border-radius:999px;flex:0 0 auto}
 .catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(max-width:520px){.catalog{grid-template-columns:minmax(0,1fr)}}
-.prod{background:#102b1f;border:1px solid #1e4634;border-radius:14px;padding:14px;min-width:0}
-.prod .emo{font-size:30px}.prod b{display:block;margin:6px 0 2px}.prod span{color:#b9cec1;font-size:14px;display:block;line-height:1.45}
+.prod{background:linear-gradient(180deg,#102b1f,#0a1f16);border:1px solid #1e4634;border-radius:16px;padding:12px;min-width:0;overflow:hidden;transition:border-color .2s,transform .2s}
+.prod:hover{border-color:#35d07f;transform:translateY(-2px)}
+.prod .pimg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center;border-radius:12px;border:1px solid #2a5a43;background:#071410}
+.prod b{display:block;margin:10px 0 2px}.prod span{color:#b9cec1;font-size:14px;display:block;line-height:1.45}
 .prod .price{color:#35d07f;font-weight:900;font-size:18px;margin-top:6px}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;border-bottom:1px solid #1e4634;text-align:left;overflow-wrap:anywhere}
 .qty button{margin:0;padding:2px 9px;border-radius:8px}
+.cthumb{width:44px;height:44px;object-fit:cover;border-radius:9px;border:1px solid #2a5a43;vertical-align:middle;margin-inline-end:8px;background:#071410}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stat{background:#102b1f;padding:14px;border-radius:12px;min-width:0}.stat b{font-size:24px;display:block;overflow-wrap:anywhere}
@@ -104,12 +107,12 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;b
 </main>
 <script>
 var PRODUCTS=[
-{id:'P1',emo:'💍',name:'Gold Ring 18K',ar:'خاتم ذهب 18 قيراط',price:899,tag:'gift wedding gold',desc:'18K gold, certified, gift box included'},
-{id:'P2',emo:'💍',name:'Silver Ring',ar:'خاتم فضة',price:149,tag:'cheap gift silver everyday',desc:'925 silver, everyday wear'},
-{id:'P3',emo:'📿',name:'Gold Necklace 21K',ar:'قلادة ذهب 21 قيراط',price:349,tag:'gift necklace gold wedding',desc:'21K gold pendant necklace'},
-{id:'P4',emo:'✨',name:'Gold Bracelet',ar:'سوار ذهب',price:249,tag:'bracelet gift gold',desc:'Light gold bracelet, adjustable'},
-{id:'P5',emo:'💎',name:'Crystal Earrings',ar:'أقراط كريستال',price:199,tag:'earrings gift cheap',desc:'Crystal earrings, hypoallergenic'},
-{id:'P6',emo:'🎁',name:'Gift Box + Card',ar:'علبة هدية + بطاقة',price:49,tag:'gift box cheap add',desc:'Premium gift box with message card'}];
+{id:'P1',img:'images/gold-ring.jpg',emo:'💍',name:'Gold Ring 18K',ar:'خاتم ذهب 18 قيراط',price:899,tag:'gift wedding gold',desc:'18K gold, certified, gift box included'},
+{id:'P2',img:'images/silver-ring.jpg',emo:'💍',name:'Silver Ring',ar:'خاتم فضة',price:149,tag:'cheap gift silver everyday',desc:'925 silver, everyday wear'},
+{id:'P3',img:'images/gold-necklace.jpg',emo:'📿',name:'Gold Necklace 21K',ar:'قلادة ذهب 21 قيراط',price:349,tag:'gift necklace gold wedding',desc:'21K gold pendant necklace'},
+{id:'P4',img:'images/gold-bracelet.jpg',emo:'✨',name:'Gold Bracelet',ar:'سوار ذهب',price:249,tag:'bracelet gift gold',desc:'Light gold bracelet, adjustable'},
+{id:'P5',img:'images/crystal-earrings.jpg',emo:'💎',name:'Crystal Earrings',ar:'أقراط كريستال',price:199,tag:'earrings gift cheap',desc:'Crystal earrings, hypoallergenic'},
+{id:'P6',img:'images/gift-box.jpg',emo:'🎁',name:'Gift Box + Card',ar:'علبة هدية + بطاقة',price:49,tag:'gift box cheap add',desc:'Premium gift box with message card'}];
 var T={
 en:{hello:"Hello 👋 Welcome to ZedKa Store. I can help you choose a product, check prices and complete your order here on WhatsApp. What are you looking for?",
 quick:['Show products','Gift under 300 MAD','Delivery price?','I want to order','Talk to a human'],
@@ -156,13 +159,13 @@ function step(n){for(var i=0;i<5;i++)$('st'+i).classList.toggle('on',i<=n)}
 function msg(text,who){var d=document.createElement('div');d.className='msg '+(who||'bot');d.textContent=text;$('chat').appendChild(d);$('chat').scrollTop=$('chat').scrollHeight}
 function cartItemsText(){return Object.keys(cart).map(function(k){var p=PRODUCTS.filter(function(x){return x.id===k})[0];return p.name+' ×'+cart[k]}).join(', ')}
 function renderCatalog(){$('catalog').innerHTML=PRODUCTS.map(function(p){
-return '<div class="prod"><div class="emo">'+p.emo+'</div><b>'+(lang==='ar'?p.ar:p.name)+'</b><span>'+p.desc+'</span><div class="price">'+p.price+' MAD</div>'+
+return '<div class="prod"><img class="pimg" src="'+p.img+'" alt="'+p.name+'" loading="lazy" width="700" height="525"><b>'+(lang==='ar'?p.ar:p.name)+'</b><span>'+p.desc+'</span><div class="price">'+p.price+' MAD</div>'+
 '<button class="small" onclick="addToCart(\''+p.id+'\',true)">🛒 Add</button><button class="small alt" onclick="askProduct(\''+p.id+'\')">💬 Ask</button></div>'}).join('')}
 function renderCart(){var keys=Object.keys(cart);
 if(!keys.length){$('cartBox').innerHTML='<p>Cart is empty.</p>'}
 else{$('cartBox').innerHTML='<table><tr><th>Product</th><th>Qty</th><th>Line</th></tr>'+keys.map(function(k){
 var p=PRODUCTS.filter(function(x){return x.id===k})[0];
-return '<tr><td>'+p.emo+' '+(lang==='ar'?p.ar:p.name)+'</td><td class="qty"><button class="alt" onclick="chg(\''+k+'\',-1)">−</button> '+cart[k]+' <button class="alt" onclick="chg(\''+k+'\',1)">+</button></td><td>'+(p.price*cart[k])+' MAD</td></tr>'}).join('')+'</table>'}
+return '<tr><td><img class="cthumb" src="'+p.img+'" alt="'+p.name+'" loading="lazy">'+(lang==='ar'?p.ar:p.name)+'</td><td class="qty"><button class="alt" onclick="chg(\''+k+'\',-1)">−</button> '+cart[k]+' <button class="alt" onclick="chg(\''+k+'\',1)">+</button></td><td>'+(p.price*cart[k])+' MAD</td></tr>'}).join('')+'</table>'}
 $('deliveryOut').textContent=delivery()+' MAD';$('totalOut').textContent=total()+' MAD'}
 function renderDash(){$('mConv').textContent=conversations;$('mOrders').textContent=orders.length;
 var rev=orders.reduce(function(s,o){return s+o.total},0);
