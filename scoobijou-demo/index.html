@@ -19,7 +19,7 @@ input{flex:1;padding:12px;border-radius:999px;border:1px solid #3a2f1c;backgroun
 .invoice{background:#fff;color:#222;border-radius:14px;padding:18px;display:none}.invoice table{width:100%;border-collapse:collapse}.invoice td{padding:6px;border-bottom:1px solid #eee}
 .track{display:none}.bar{display:flex;justify-content:space-between;text-align:center;font-size:12px;margin-top:14px}.dot{width:34px;height:34px;border-radius:50%;background:#3a2f1c;display:grid;place-items:center;margin:auto}.dot.on{background:#25d366;color:#062b18;font-weight:800}
 footer{text-align:center;color:#9b8f76;padding:24px;font-size:13px}[dir=rtl] .me{margin-left:0;margin-right:auto}
-</style></head><body>
+@media/**/print{body>.wrap,.wrap>.invoice{display:block!important}.wrap>*{display:none!important}.invoice>button{display:none}}section{scroll-margin-top:80px}@media(max-width:640px){.dash{font-size:12px}.dash>tbody>tr>td,.dash>thead>tr>th{padding:3px;word-break:break-word}}</style></head><body>
 <div class="lang"><button onclick="setLang('fr')" id="l-fr" class="on">🇫🇷 FR</button><button onclick="setLang('en')" id="l-en">🇬🇧 EN</button><button onclick="setLang('ar')" id="l-ar">🇸🇦 عربي</button></div>
 <div class="wrap">
 <header><img class="logoimg" src="https://scoobijou.com/wp-content/uploads/2026/02/logo-scoobijou-without-bg.png" alt="ScooBijou"><div class="brand">Scoo<span>Bijou</span></div>
