@@ -172,6 +172,42 @@ footer b{color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);
   background:var(--ink);color:#fff;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;z-index:60;transition:transform .3s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
 .toast.show{transform:translate(-50%,0)}
+/* ---------- assistant chat (ChatGPT-style) ---------- */
+.chat-card{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);overflow:hidden}
+.chat-head{display:flex;align-items:center;gap:13px;padding:16px 20px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#fdfaf2,#f3ecdb)}
+.chat-ava{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--emerald),var(--brass));color:#fff;display:grid;place-items:center;font-size:20px}
+.chat-head b{font-family:"Playfair Display",serif;font-size:20px;display:block;line-height:1.15}
+.chat-head span{color:var(--muted);font-size:13.5px}
+.chat-head .online{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--emerald)}
+.chat-head .online i{width:9px;height:9px;border-radius:50%;background:var(--wa);display:block}
+.chat-log{height:460px;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;background:#fbf7ee;scroll-behavior:smooth}
+@media(max-width:640px){.chat-log{height:420px;padding:14px}}
+.msg{max-width:82%;padding:13px 16px;border-radius:20px;font-size:15.5px;line-height:1.55;overflow-wrap:break-word}
+.msg.user{align-self:flex-end;background:var(--emerald);color:#fff;border-bottom-right-radius:6px}
+.msg.ai{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px;box-shadow:0 4px 14px rgba(23,51,46,.06)}
+.msg.ai b{color:var(--emerald)}
+.msg .thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+@media(max-width:560px){.msg{max-width:94%}.msg .thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.msg .thumb{border:2px solid transparent;border-radius:12px;overflow:hidden;padding:0;background:#fff;line-height:0}
+.msg .thumb img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.msg .thumb[aria-pressed="true"]{border-color:var(--emerald)}
+.msg .thumb span{display:block;line-height:1.3;font-size:11px;font-weight:600;color:var(--muted);padding:5px 4px 6px;text-align:center}
+.msg .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.msg .acts button,.msg .acts a{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;font-weight:600;font-size:14px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+.msg .acts .primary{background:var(--emerald);border-color:var(--emerald);color:#fff}
+.typing{display:flex;gap:5px;align-items:center;padding:16px 18px}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--brass);animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes tp{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.typing i{animation:none}.chat-log{scroll-behavior:auto}}
+.chat-sugg{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 0;background:#fff}
+.chat-bar{display:flex;gap:10px;align-items:flex-end;padding:12px 16px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#fff}
+.chat-input{flex:1;border:1.5px solid var(--line);border-radius:24px;padding:13px 18px;font-size:16px;resize:none;max-height:120px;background:#fbf7ee;color:var(--ink);line-height:1.4}
+.chat-input:focus{outline:2px solid var(--gold);border-color:transparent;background:#fff}
+.chat-send{flex:0 0 50px;width:50px;height:50px;border-radius:50%;border:0;background:var(--emerald);color:#fff;font-size:21px;font-weight:700;display:grid;place-items:center;box-shadow:0 8px 20px rgba(20,82,74,.35)}
+.chat-send:disabled{opacity:.45;box-shadow:none}
+.chat-note{padding:0 20px 14px;background:#fff;color:var(--muted);font-size:12.5px;text-align:center}
+
 /* phone fit: grids must shrink below their labels' min-content */
 .studio,.hero,.faq{grid-template-columns:minmax(0,1fr)}
 @media(min-width:901px){.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
@@ -204,7 +240,7 @@ footer b{color:var(--ink)}
 <header class="site"><div class="wrap site-in">
   <div class="logo">DECO<span>CHOIX</span><small>PAPIER PEINT · TABLEAUX · STICKERS</small></div>
   <nav class="main" aria-label="Navigation">
-    <a href="#studio" class="on">Générateur IA</a><a href="#apercu">Aperçu pièce</a><a href="#faq">Questions</a>
+    <a href="#assistant" class="on">Assistant IA</a><a href="#studio">Studio</a><a href="#apercu">Aperçu pièce</a><a href="#faq">Questions</a>
   </nav>
   <a class="head-wa" href="https://wa.me/212661309059" target="_blank" rel="noopener">WhatsApp</a>
 </div></header>
@@ -214,13 +250,29 @@ footer b{color:var(--ink)}
     <div>
       <div class="kicker">Nouveau sur decochoix.ma</div>
       <h1>Votre papier peint,<br>créé <em>par vous</em>,<br>à votre goût.</h1>
-      <p class="lead">Décrivez votre idée, choisissez le style, les couleurs, la taille du motif et le fond — le générateur crée votre design, vous le voyez dans votre pièce, puis vous commandez sur WhatsApp. Imprimé prêt à poser, aux dimensions de votre mur.</p>
+      <p class="lead">Écrivez votre idée comme dans un chat — « des feuilles dorées sur fond vert, pour mon salon » — l'assistant IA vous répond et génère votre papier peint. Style, couleurs, taille du motif et fond se règlent aussi dans le studio, puis vous commandez sur WhatsApp.</p>
     </div>
     <div class="steps">
-      <div class="step"><div class="n">1</div><div><b>Décrivez &amp; personnalisez</b><span>Style, couleurs, taille du motif, couleur de fond, pièce.</span></div></div>
+      <div class="step"><div class="n">1</div><div><b>Écrivez à l'assistant IA</b><span>Décrivez votre envie en une phrase, comme sur ChatGPT.</span></div></div>
       <div class="step"><div class="n">2</div><div><b>Comparez 4 designs</b><span>Choisissez votre préféré et visualisez-le sur le mur, avant / après.</span></div></div>
       <div class="step"><div class="n">3</div><div><b>Commandez sur WhatsApp</b><span>Le design, les dimensions et la référence partent avec votre message.</span></div></div>
     </div>
+  </section>
+
+  <!-- ASSISTANT CHAT -->
+  <section class="chat-card" id="assistant" aria-label="Assistant IA Decochoix">
+    <div class="chat-head">
+      <div class="chat-ava" aria-hidden="true">✦</div>
+      <div><b>Assistant IA Decochoix</b><span>Décrivez votre papier peint, je le génère pour vous</span></div>
+      <div class="online"><i></i>En ligne</div>
+    </div>
+    <div class="chat-log" id="chatLog" aria-live="polite"></div>
+    <div class="chat-sugg chips" id="chatSugg"></div>
+    <form class="chat-bar" id="chatForm">
+      <textarea class="chat-input" id="chatInput" rows="1" placeholder="Écrivez ce que vous voulez…" aria-label="Décrivez votre papier peint"></textarea>
+      <button class="chat-send" id="chatSend" type="submit" aria-label="Envoyer">↑</button>
+    </form>
+    <div class="chat-note">Style, couleurs, taille du motif, fond et pièce : dites-le en une phrase, ou touchez une suggestion.</div>
   </section>
 
   <section class="studio" id="studio">
@@ -316,7 +368,7 @@ footer b{color:var(--ink)}
 
   <section class="owner">
     <h2>Pour Decochoix : ce que vous recevez</h2>
-    <p>Le client crée son papier peint directement sur votre site, sans quitter decochoix.ma. Vous, vous recevez une commande prête à produire — plus besoin d'échanger dix messages pour comprendre ce qu'il veut.</p>
+    <p>Le client écrit ce qu'il veut comme sur ChatGPT — « des feuilles dorées sur fond vert, pour mon salon » — l'assistant répond et génère son papier peint directement sur votre site, sans quitter decochoix.ma. Vous, vous recevez une commande prête à produire.</p>
     <div class="owner-grid">
       <div class="item"><div class="ic">💬</div><b>Commande WhatsApp complète</b><span>Visuel choisi, style, couleurs, taille du motif, dimensions du mur et référence du design, dans un seul message.</span></div>
       <div class="item"><div class="ic">🎛️</div><b>Coût maîtrisé</b><span>Nombre de générations gratuites par visiteur réglable (par ex. 5), ensuite le client passe sur WhatsApp. Aucune surprise.</span></div>
@@ -800,6 +852,228 @@ $("furniture").innerHTML=ROOMS.salon();
 $("wallPlain").style.clipPath="inset(0 100% 0 0)";
 $("baHandle").style.opacity="0";
 generate(false);
+</script>
+<script>
+"use strict";
+/* ---------- assistant chat : écrire -> réponse IA + designs générés ---------- */
+(function(){
+var log=$("chatLog"),input=$("chatInput"),form=$("chatForm"),sugg=$("chatSugg");
+var EXAMPLES=[
+ "Des feuilles dorées sur fond vert profond, pour mon salon",
+ "Zellige marocain bleu et or, grand motif",
+ "Étoiles et lunes lavande pour une chambre d'enfant",
+ "Arches terracotta abstraites, fond crème",
+ "Art déco noir et or pour un café",
+ "Tropical doux, petit motif, fond clair"];
+var REFINE=["Autre variation","Motif plus grand","Fond plus clair","Plus doré","Voir dans la chambre","C'est combien ?"];
+
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function has(t,words){return words.some(function(w){return t.indexOf(w)>-1})}
+function hasWord(t,w){return new RegExp("(^|[^a-z0-9])"+w+"([^a-z0-9]|$)").test(t)}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function scrollChat(){log.scrollTop=log.scrollHeight}
+function addMsg(html,who){
+  var m=document.createElement("div");m.className="msg "+who;m.innerHTML=html;
+  log.appendChild(m);scrollChat();return m;
+}
+function setSugg(list){
+  sugg.innerHTML=list.map(function(s){return '<button type="button" class="chip">'+esc(s)+"</button>"}).join("");
+}
+sugg.addEventListener("click",function(e){
+  var b=e.target.closest(".chip");if(b)send(b.textContent);
+});
+
+var STYLE_WORDS=[
+ ["zellige",["zellige","marocain","marocaine","mosaique","andalou"]],
+ ["artdeco",["art deco","eventail","gatsby","deco dore","annees 20"]],
+ ["tropical",["tropical","jungle","palmier","bananier","exotique"]],
+ ["enfants",["enfant","bebe","etoile","lune","nuage","kids","wlad","drari"]],
+ ["abstrait",["abstrait","arche","organique","boheme","boho"]],
+ ["geometrique",["geometrique","bauhaus","triangle","carre","losange"]],
+ ["minimaliste",["minimaliste","minimal","epure","simple","sobre","lignes fines"]],
+ ["botanique",["botanique","feuille","plante","branche","fleur","floral","nature","wra9","warda"]]
+];
+var PAL_WORDS=[
+ [1,["emeraude nuit","vert profond","vert fonce","fond vert"]],
+ [3,["bleu nuit","bleu marine","marine et or","nuit et or"]],
+ [0,["sauge"]],
+ [2,["terracotta"]],
+ [4,["rose poudre","rose pale"]],
+ [5,["sable","beige"]],
+ [6,["noir et blanc","noir blanc"]],
+ [7,["lavande"]]
+];
+var COLOR_WORDS=[
+ ["dore","#c49a4a"],["or","#c49a4a"],["gold","#c49a4a"],["emeraude","#14524a"],
+ ["turquoise","#2a9d8f"],["vert","#5c7a5e"],["khdar","#5c7a5e"],["bleu","#2c4470"],["zra9","#2c4470"],
+ ["rouge","#b03a2e"],["7mar","#b03a2e"],["rose","#c47f7f"],["orange","#b85c38"],
+ ["jaune","#d9a441"],["sfar","#d9a441"],["violet","#7a6aa8"],["mauve","#7a6aa8"],
+ ["marron","#7d5636"],["gris","#8a8a84"],["noir","#262626"],["k7al","#262626"],
+ ["creme","#f2ede3"],["blanc","#f4f4f2"],["byad","#f4f4f2"]
+];
+var ROOM_WORDS=[
+ ["chambre",["chambre","bedroom","bit n3as","enfant"]],
+ ["cafe",["cafe","restaurant","coffee","9ahwa"]],
+ ["bureau",["bureau","office","travail"]],
+ ["salon",["salon","sejour","living"]]
+];
+
+function parse(text){
+  var t=" "+norm(text)+" ",out={};
+  STYLE_WORDS.forEach(function(p){if(!out.style&&has(t,p[1]))out.style=p[0]});
+  PAL_WORDS.forEach(function(p){if(out.pal===undefined&&has(t,p[1]))out.pal=p[0]});
+  ROOM_WORDS.forEach(function(p){if(!out.room&&has(t,p[1]))out.room=p[0]});
+  if(has(t,["grand motif","grands motifs","motif plus grand","plus grand","kbir","large"]))out.size="grand";
+  else if(has(t,["petit motif","petits motifs","motif plus petit","plus petit","sghir","fin"]))out.size="petit";
+  else if(has(t,["motif moyen","taille moyenne"]))out.size="moyen";
+  /* fond <couleur> / background */
+  COLOR_WORDS.forEach(function(c){
+    if(hasWord(t,"fond "+c[0])||hasWord(t,"background "+c[0]))out.bg=c[1];
+  });
+  if(has(t,["fond clair","plus clair","fond blanc","background clair"]))out.bgLight=true;
+  if(has(t,["fond sombre","plus sombre","fond fonce","fond noir"]))out.bgDark=true;
+  /* couleurs citées (hors fond) */
+  out.colors=[];
+  COLOR_WORDS.forEach(function(c){
+    if(hasWord(t,c[0])&&out.colors.indexOf(c[1])<0&&c[1]!==out.bg)out.colors.push(c[1]);
+  });
+  out.gold=has(t,["plus dore","dore","gold"]);
+  out.again=has(t,["autre variation","autre design","autres designs","encore","regener","jdid","beddel","change"]);
+  out.price=has(t,["combien","prix","tarif","taman","ch7al","coute"]);
+  out.delivery=has(t,["livraison","delai","livrer","twsil","jours"]);
+  out.order=has(t,["commander","commande","acheter","whatsapp","ncommandi"]);
+  out.hello=has(t,["bonjour","salut","salam","hello","bonsoir"]);
+  out.design=!!(out.style||out.pal!==undefined||out.colors.length||out.bg||out.bgLight||out.bgDark
+    ||out.size||out.room||out.again||has(t,["papier","design","motif","genere","cree","bghit","brit","je veux","wallpaper"]));
+  return out;
+}
+
+function syncControls(){
+  [].forEach.call($("styleGrid").children,function(c){
+    c.setAttribute("aria-pressed",c.dataset.style===state.style?"true":"false")});
+  $("styleHint").textContent=STYLES.filter(function(s){return s.id===state.style})[0].hint;
+  [].forEach.call($("sizeSeg").children,function(c){
+    c.setAttribute("aria-pressed",c.dataset.size===state.size?"true":"false")});
+  [].forEach.call($("roomTabs").children,function(c){
+    c.setAttribute("aria-pressed",c.dataset.room===state.room?"true":"false")});
+  $("furniture").innerHTML=ROOMS[state.room]();
+  $("colBg").value=state.colors.bg;$("colMain").value=state.colors.main;$("colAccent").value=state.colors.accent;
+}
+
+function applyParsed(p,text){
+  var notes=[];
+  if(p.style){state.style=p.style;notes.push("style <b>"+styleName(p.style)+"</b>")}
+  if(p.pal!==undefined){setPalette(p.pal);notes.push("couleurs <b>"+PALETTES[p.pal].name+"</b>")}
+  else if(p.colors.length){
+    if(p.colors[0]==="#262626"&&p.colors[1]&&!p.bg){
+      /* « noir et or » : fond noir, motif doré */
+      state.colors.bg="#1c1c1c";state.colors.main=p.colors[1];state.colors.accent="#e8d5a8";
+    }else{
+      state.colors.main=p.colors[0];
+      if(p.colors[1])state.colors.accent=p.colors[1];
+    }
+    state.colors.soft=mix(state.colors.main,state.colors.bg,.5);
+    $("palHint").textContent="personnalisée";
+    notes.push("vos couleurs");
+  }
+  if(p.gold&&p.pal===undefined&&p.colors.indexOf("#c49a4a")<0){
+    state.colors.accent="#c49a4a";notes.push("détails <b>dorés</b>");
+  }
+  if(p.bg&&!(p.pal!==undefined&&/profond|fonce/.test(norm(text)))){
+    state.colors.bg=p.bg;notes.push("fond <b>"+p.bg+"</b>")}
+  if(p.bgLight){state.colors.bg=mix(state.colors.bg,"#ffffff",.55);notes.push("fond <b>plus clair</b>")}
+  if(p.bgDark){state.colors.bg=mix(state.colors.bg,"#0e3a34",.6);notes.push("fond <b>plus sombre</b>")}
+  if(p.size){state.size=p.size;notes.push("motif <b>"+p.size+"</b>")}
+  if(p.room){state.room=p.room;notes.push("aperçu <b>"+p.room+"</b>")}
+  $("idea").value=text;
+  state.seed=Math.floor(Math.random()*900000)+100000;
+  syncControls();generate(false);
+  return notes;
+}
+
+function aiDesignReply(notes){
+  var intro=notes.length
+    ? "Parfait, j'ai compris : "+notes.join(", ")+". Voici <b>4 designs</b> générés pour vous — touchez celui que vous préférez :"
+    : "Voici <b>4 nouvelles variations</b> — touchez celle que vous préférez, ou dites-moi un style et des couleurs (ex. : « zellige bleu et or ») :";
+  var thumbs=state.designs.map(function(d,i){
+    return '<button type="button" class="thumb" data-idx="'+i+'" aria-pressed="'+(i===state.selected)+'">'
+      +'<img src="'+d.canvas.toDataURL("image/png")+'" alt="'+esc(d.name)+'">'
+      +"<span>N°"+(i+1)+" · "+d.ref+"</span></button>";
+  }).join("");
+  var m=addMsg(intro+'<div class="thumbs">'+thumbs+'</div>'
+    +'<div class="acts"><button type="button" class="primary" data-act="room">Voir dans ma pièce</button>'
+    +'<a data-act="wa" href="'+$("waBtn").href+'" target="_blank" rel="noopener">Commander sur WhatsApp</a></div>',"ai");
+  m.addEventListener("click",function(e){
+    var th=e.target.closest(".thumb");
+    if(th){
+      var i=+th.dataset.idx;select(i);
+      [].forEach.call(m.querySelectorAll(".thumb"),function(x,j){
+        x.setAttribute("aria-pressed",j===i?"true":"false")});
+      var wa=m.querySelector('[data-act="wa"]');if(wa)wa.href=$("waBtn").href;
+      addMsg("Vous avez choisi le <b>N°"+(i+1)+"</b> ("+state.designs[i].ref+"). "
+        +"Je l'ai mis sur le mur de l'aperçu "+state.room+" ci-dessous — vous pouvez comparer avant / après, "
+        +"ajuster les dimensions, puis commander sur WhatsApp.","ai");
+      setSugg(REFINE);return;
+    }
+    if(e.target.closest('[data-act="room"]'))
+      $("apercu").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  setSugg(REFINE);
+}
+
+function reply(text){
+  var p=parse(text);
+  if(p.price&&!p.design){
+    addMsg("Le papier peint sur mesure commence <b>dès 250 dh</b> selon le modèle et les dimensions de votre mur. "
+      +"Dites-moi le style que vous aimez, je génère le design, et le prix exact vous sera confirmé sur WhatsApp avant production.","ai");
+    setSugg(EXAMPLES.slice(0,4));return;
+  }
+  if(p.delivery&&!p.design){
+    addMsg("Livraison offerte dès <b>800 dh</b> dans les villes desservies, paiement à la livraison. "
+      +"Le délai exact est confirmé sur WhatsApp avec votre commande.","ai");
+    setSugg(EXAMPLES.slice(0,4));return;
+  }
+  if(p.order&&!p.design){
+    addMsg("Avec plaisir ! Choisissez d'abord un design ci-dessus (ou décrivez-moi celui que vous voulez), "
+      +"puis touchez <b>« Commander sur WhatsApp »</b> : le visuel, la référence et vos dimensions partent automatiquement dans le message.","ai");
+    setSugg(EXAMPLES.slice(0,4));return;
+  }
+  if(p.hello&&!p.design){
+    addMsg("Bonjour et bienvenue chez <b>Decochoix</b> ! Dites-moi le papier peint de vos rêves — style, couleurs, pièce — "
+      +"et je le génère tout de suite. Par exemple : « feuilles dorées sur fond vert, pour mon salon ».","ai");
+    setSugg(EXAMPLES);return;
+  }
+  var notes=applyParsed(p,text);
+  aiDesignReply(notes);
+}
+
+var busy=false;
+function send(text){
+  text=(text||"").trim();if(!text||busy)return;
+  busy=true;$("chatSend").disabled=true;
+  addMsg(esc(text),"user");
+  var typing=addMsg("<i></i><i></i><i></i>","ai typing");
+  setTimeout(function(){
+    typing.remove();reply(text);
+    busy=false;$("chatSend").disabled=false;input.focus();
+  },950);
+}
+form.addEventListener("submit",function(e){
+  e.preventDefault();var v=input.value;input.value="";input.style.height="auto";send(v);
+});
+input.addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit()}
+});
+input.addEventListener("input",function(){
+  this.style.height="auto";this.style.height=Math.min(this.scrollHeight,120)+"px";
+});
+
+/* accueil */
+addMsg("Bonjour, je suis l'<b>assistant IA Decochoix</b> ✦ Écrivez-moi le papier peint que vous imaginez — "
+  +"style, couleurs, taille du motif, fond, pièce — et je vous génère <b>4 designs</b> ici même, dans la conversation. "
+  +"Vous pourrez ensuite le voir sur le mur de votre pièce et commander sur WhatsApp.","ai");
+setSugg(EXAMPLES);
+})();
 </script>
 </body>
 </html>
