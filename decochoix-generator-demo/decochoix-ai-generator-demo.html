@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Decochoix — Générateur IA de papier peint</title>
+<meta name="description" content="Créez votre papier peint sur mesure avec l'IA : choisissez le style, les couleurs, la taille du motif et le fond, visualisez-le dans votre pièce, puis commandez sur WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#17332e; --emerald:#14524a; --emerald2:#0e3a34; --brass:#b98a3e; --gold:#c49a4a;
+  --paper:#f7f2e9; --card:#fffdf8; --line:#e3d9c6; --muted:#6d7a72; --wa:#1faa55;
+  --accent-live:#c49a4a; --shadow:0 18px 44px rgba(23,51,46,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Jost",system-ui,sans-serif;color:var(--ink);background:var(--paper);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,textarea,select{font:inherit}
+button{min-height:40px;cursor:pointer}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.topbar{background:var(--emerald2);color:#e9dfc9;text-align:center;font-size:13px;letter-spacing:.04em;padding:8px 14px}
+.topbar b{color:#fff}
+header.site{background:rgba(247,242,233,.94);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40;backdrop-filter:blur(8px)}
+.site-in{display:flex;align-items:center;gap:26px;padding:14px 0}
+.logo{font-family:"Playfair Display",serif;font-size:27px;font-weight:700;letter-spacing:.06em;color:var(--ink);white-space:nowrap}
+.logo span{color:var(--brass)}
+.logo small{display:block;font-family:"Jost",sans-serif;font-size:9.5px;letter-spacing:.34em;color:var(--muted);font-weight:600;margin-top:-3px}
+nav.main{display:flex;gap:22px;margin-left:auto;font-size:15px;font-weight:500}
+nav.main a{color:var(--ink);text-decoration:none;padding:8px 2px}
+nav.main a.on{color:var(--emerald);border-bottom:2px solid var(--brass)}
+.head-wa{margin-left:6px;background:var(--emerald);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+@media(max-width:820px){nav.main{display:none}.head-wa{margin-left:auto;padding:9px 14px;font-size:14px}.logo{font-size:23px}}
+
+/* hero */
+.hero{padding:44px 0 8px;display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:end}
+.kicker{letter-spacing:.3em;font-size:12px;font-weight:700;color:var(--brass);text-transform:uppercase}
+.hero h1{font-size:clamp(38px,5.4vw,64px);line-height:1.04;font-weight:600;margin:12px 0 14px}
+.hero h1 em{color:var(--emerald)}
+.hero p.lead{font-size:18px;line-height:1.55;color:#43534c;margin:0;max-width:560px}
+.steps{display:grid;gap:10px}
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.step .n{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--emerald);color:#fff;display:grid;place-items:center;font-weight:700}
+.step b{display:block;font-size:16px}
+.step span{color:var(--muted);font-size:14.5px;line-height:1.4}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:30px}}
+
+/* studio */
+.studio{display:grid;grid-template-columns:400px 1fr;gap:26px;padding:30px 0 10px;align-items:start}
+@media(max-width:1020px){.studio{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:22px}
+.panel h2{font-size:24px;margin-bottom:4px}
+.panel .sub{color:var(--muted);font-size:14.5px;margin:0 0 6px;line-height:1.45}
+.ctl{margin-top:20px}
+.ctl>label,.ctl>.lab{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:15px;margin-bottom:10px}
+.ctl .hint{font-weight:400;color:var(--muted);font-size:13px}
+textarea#idea{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;resize:vertical;min-height:64px;font-size:15.5px;color:var(--ink)}
+textarea#idea:focus{outline:2px solid var(--gold);border-color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:500;color:var(--ink)}
+.chip:hover{border-color:var(--brass)}
+.grid-styles{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.style-btn{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px 4px 8px;text-align:center;font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.2}
+.style-btn .glyph{display:block;font-size:21px;line-height:1.25;color:var(--emerald)}
+.style-btn[aria-pressed="true"]{border-color:var(--emerald);background:#eef4ef;box-shadow:inset 0 0 0 1px var(--emerald)}
+.palettes{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.pal-btn{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:8px 6px 7px;font-size:11.5px;font-weight:600;color:var(--ink);line-height:1.25}
+.pal-btn .dots{display:flex;justify-content:center;margin-bottom:5px}
+.pal-btn .dots i{width:17px;height:17px;border-radius:50%;border:2px solid #fff;margin-left:-6px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.pal-btn .dots i:first-child{margin-left:0}
+.pal-btn[aria-pressed="true"]{border-color:var(--emerald);box-shadow:inset 0 0 0 1px var(--emerald)}
+.custom-colors{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:12px}
+.cc{border:1.5px solid var(--line);border-radius:14px;padding:8px 10px;background:#fff;display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;cursor:pointer;min-height:48px}
+.cc input[type=color]{width:34px;height:34px;border:0;padding:0;background:none;cursor:pointer;flex:0 0 34px}
+.cc small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+.seg{display:flex;background:#efe8d8;border-radius:999px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;border-radius:999px;padding:9px 6px;font-weight:600;font-size:14.5px;color:#5b6a62}
+.seg button[aria-pressed="true"]{background:var(--emerald);color:#fff;box-shadow:0 4px 12px rgba(20,82,74,.3)}
+input[type=range]{width:100%;accent-color:var(--emerald);height:36px;margin:0}
+.dims{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+.dims label{font-size:13px;font-weight:600;color:var(--muted);display:block}
+.dims input{width:100%;margin-top:5px;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-size:16px;background:#fff;color:var(--ink)}
+.surface{background:#eef4ef;border-radius:12px;padding:10px 14px;text-align:center}
+.surface b{font-size:19px;color:var(--emerald);display:block;line-height:1.1}
+.surface span{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.05em}
+.gen-btn{width:100%;margin-top:24px;border:0;border-radius:16px;padding:17px;font-size:18px;font-weight:700;color:#fff;
+  background:linear-gradient(135deg,var(--emerald),#1c6b5e 55%,var(--brass));box-shadow:0 14px 30px rgba(20,82,74,.35)}
+.gen-btn:active{transform:translateY(1px)}
+.gen-note{text-align:center;color:var(--muted);font-size:13px;margin:10px 0 0}
+
+/* results */
+.results{min-width:0}
+.res-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.res-head h2{font-size:27px}
+.res-head p{margin:0;color:var(--muted);font-size:14.5px}
+.designs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative}
+@media(max-width:640px){.designs{grid-template-columns:repeat(2,1fr)}}
+.design{border:2px solid transparent;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 8px 22px rgba(23,51,46,.1);padding:0;text-align:left;position:relative}
+.design canvas{display:block;width:100%;aspect-ratio:1;height:auto}
+.design .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px}
+.design .meta b{font-size:13.5px;line-height:1.25}
+.design .meta span{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.design[aria-pressed="true"]{border-color:var(--emerald);box-shadow:0 12px 28px rgba(20,82,74,.28)}
+.design .check{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:var(--emerald);color:#fff;display:none;place-items:center;font-size:15px;font-weight:700}
+.design[aria-pressed="true"] .check{display:grid}
+.designs.busy canvas{filter:blur(6px) saturate(1.2);opacity:.55}
+.gen-overlay{position:absolute;inset:0;display:none;place-items:center;z-index:3;text-align:center}
+.designs.busy .gen-overlay{display:grid}
+.gen-overlay .box{background:rgba(14,58,52,.92);color:#fff;border-radius:18px;padding:20px 26px;box-shadow:var(--shadow)}
+.gen-overlay .spin{width:38px;height:38px;margin:0 auto 10px;border-radius:50%;border:4px solid rgba(255,255,255,.25);border-top-color:var(--gold);animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.gen-overlay .spin{animation:none}html{scroll-behavior:auto}}
+
+/* room preview */
+.room-card{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.room-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px 12px}
+.room-head h3{font-size:22px}
+.room-head .ref{color:var(--muted);font-size:13.5px}
+.room-tabs{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.room-tabs button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;color:var(--ink)}
+.room-tabs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.room{position:relative;aspect-ratio:16/10;overflow:hidden;background:#e8e2d6}
+@media(max-width:640px){.room{aspect-ratio:4/3.4}}
+.wall{position:absolute;inset:0;background-repeat:repeat;transition:background-size .25s}
+.wall-plain{position:absolute;inset:0;background:linear-gradient(180deg,#efe9dc,#e4dcc9);z-index:2}
+.wall-plain::after{content:"Mur actuel";position:absolute;top:14px;left:16px;background:rgba(23,51,46,.75);color:#fff;font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px}
+.ba-handle{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.2);z-index:4;pointer-events:none}
+.ba-handle::after{content:"⇔";position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;color:var(--emerald);display:grid;place-items:center;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.floor{position:absolute;left:0;right:0;bottom:0;height:17%;z-index:3;
+  background:repeating-linear-gradient(90deg,rgba(90,60,30,.16) 0 2px,transparent 2px 92px),linear-gradient(180deg,#c9a877,#a87f4f);
+  box-shadow:0 -6px 14px rgba(0,0,0,.14)}
+.floor::before{content:"";position:absolute;top:-7px;left:0;right:0;height:7px;background:#f3ecdd;box-shadow:0 2px 4px rgba(0,0,0,.12)}
+.furniture{position:absolute;left:0;right:0;bottom:6%;height:64%;z-index:3;pointer-events:none}
+.furniture svg{width:100%;height:100%;display:block}
+.ba-row{display:flex;align-items:center;gap:14px;padding:6px 20px 2px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.ba-row input{flex:1}
+.order{padding:14px 20px 20px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+@media(max-width:760px){.order{grid-template-columns:1fr}}
+.order .sum{font-size:15px;line-height:1.55;color:#3d4f47}
+.order .sum b{color:var(--ink)}
+.order .price{font-family:"Playfair Display",serif;font-size:21px;color:var(--emerald)}
+.order-actions{display:flex;gap:10px;flex-wrap:wrap}
+.wa-btn{background:var(--wa);color:#fff;border:0;border-radius:14px;padding:15px 22px;font-size:16.5px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:9px;box-shadow:0 12px 26px rgba(31,170,85,.35)}
+.dl-btn{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 18px;font-size:15.5px;font-weight:600;color:var(--ink)}
+
+/* owner band + faq */
+.owner{margin:44px 0 0;background:var(--emerald2);color:#e7efe9;border-radius:26px;padding:34px}
+.owner h2{color:#fff;font-size:30px;margin-bottom:8px}
+.owner>p{margin:0 0 22px;color:#b9cec4;font-size:16px;line-height:1.55;max-width:760px}
+.owner-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.owner-grid{grid-template-columns:1fr}.owner{padding:24px}}
+.owner-grid .item{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:18px}
+.owner-grid .item .ic{font-size:24px;margin-bottom:8px}
+.owner-grid b{color:#fff;display:block;font-size:16.5px;margin-bottom:5px}
+.owner-grid span{color:#b9cec4;font-size:14.5px;line-height:1.5}
+.owner .fine{margin:20px 0 0;font-size:13.5px;color:#93aca0;line-height:1.55}
+.faq{padding:40px 0 8px;display:grid;grid-template-columns:.8fr 1.2fr;gap:30px}
+@media(max-width:860px){.faq{grid-template-columns:1fr}}
+.faq h2{font-size:30px}
+.faq .lead{color:var(--muted);line-height:1.55}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 18px;margin-bottom:10px}
+summary{font-weight:600;font-size:16px;padding:13px 0;cursor:pointer;min-height:40px}
+details p{margin:0 0 15px;color:#43534c;line-height:1.55;font-size:15px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:14px;line-height:1.6}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+footer b{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);
+  background:var(--ink);color:#fff;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;z-index:60;transition:transform .3s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+/* phone fit: grids must shrink below their labels' min-content */
+.studio,.hero,.faq{grid-template-columns:minmax(0,1fr)}
+@media(min-width:901px){.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
+@media(min-width:1021px){.studio{grid-template-columns:400px minmax(0,1fr)}}
+@media(min-width:861px){.faq{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+.panel,.results{min-width:0}
+.grid-styles,.palettes{grid-template-columns:repeat(4,minmax(0,1fr))}
+.style-btn,.pal-btn{min-width:0;overflow-wrap:break-word}
+.custom-colors{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cc{min-width:0;padding:8px}
+.dims{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+.dims input{min-width:0}
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  .panel{padding:18px 14px}
+  .logo small{letter-spacing:.18em}
+  .head-wa{flex:0 0 auto}
+  .style-btn{font-size:11.5px}
+  .pal-btn{font-size:10.5px}
+  .cc{font-size:12px;gap:6px}
+  .cc input[type=color]{width:28px;height:28px;flex-basis:28px}
+  .cc small{display:none}
+  .gen-btn{font-size:16.5px}
+  .owner{padding:22px 18px}
+}
+</style>
+</head>
+<body>
+<div class="topbar">Livraison offerte dès <b>800 dh</b> (villes desservies) · Paiement à la livraison · Casablanca — <b>0661 309059</b></div>
+<header class="site"><div class="wrap site-in">
+  <div class="logo">DECO<span>CHOIX</span><small>PAPIER PEINT · TABLEAUX · STICKERS</small></div>
+  <nav class="main" aria-label="Navigation">
+    <a href="#studio" class="on">Générateur IA</a><a href="#apercu">Aperçu pièce</a><a href="#faq">Questions</a>
+  </nav>
+  <a class="head-wa" href="https://wa.me/212661309059" target="_blank" rel="noopener">WhatsApp</a>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="kicker">Nouveau sur decochoix.ma</div>
+      <h1>Votre papier peint,<br>créé <em>par vous</em>,<br>à votre goût.</h1>
+      <p class="lead">Décrivez votre idée, choisissez le style, les couleurs, la taille du motif et le fond — le générateur crée votre design, vous le voyez dans votre pièce, puis vous commandez sur WhatsApp. Imprimé prêt à poser, aux dimensions de votre mur.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><b>Décrivez &amp; personnalisez</b><span>Style, couleurs, taille du motif, couleur de fond, pièce.</span></div></div>
+      <div class="step"><div class="n">2</div><div><b>Comparez 4 designs</b><span>Choisissez votre préféré et visualisez-le sur le mur, avant / après.</span></div></div>
+      <div class="step"><div class="n">3</div><div><b>Commandez sur WhatsApp</b><span>Le design, les dimensions et la référence partent avec votre message.</span></div></div>
+    </div>
+  </section>
+
+  <section class="studio" id="studio">
+    <!-- CONTROLS -->
+    <div class="panel" aria-label="Personnalisation">
+      <h2>Studio de création</h2>
+      <p class="sub">Chaque réglage met à jour les designs en direct. Le bouton Générer crée de nouvelles variations.</p>
+
+      <div class="ctl">
+        <label for="idea">Votre idée <span class="hint">en quelques mots</span></label>
+        <textarea id="idea" placeholder="Ex. : des feuilles dorées sur fond vert profond, ambiance salon élégant…">Feuilles élégantes, ambiance salon raffiné</textarea>
+        <div class="chips" id="ideaChips"></div>
+      </div>
+
+      <div class="ctl">
+        <span class="lab">Style <span class="hint" id="styleHint"></span></span>
+        <div class="grid-styles" id="styleGrid" role="group" aria-label="Style du motif"></div>
+      </div>
+
+      <div class="ctl">
+        <span class="lab">Couleurs <span class="hint" id="palHint"></span></span>
+        <div class="palettes" id="palGrid" role="group" aria-label="Palette de couleurs"></div>
+        <div class="custom-colors">
+          <label class="cc"><input type="color" id="colBg" value="#eef0e6"><span>Fond<small>background</small></span></label>
+          <label class="cc"><input type="color" id="colMain" value="#5c7a5e"><span>Motif<small>couleur principale</small></span></label>
+          <label class="cc"><input type="color" id="colAccent" value="#c49a4a"><span>Accent<small>détails dorés…</small></span></label>
+        </div>
+      </div>
+
+      <div class="ctl">
+        <span class="lab">Taille du motif</span>
+        <div class="seg" id="sizeSeg" role="group" aria-label="Taille du motif">
+          <button type="button" data-size="petit" aria-pressed="false">Petit</button>
+          <button type="button" data-size="moyen" aria-pressed="true">Moyen</button>
+          <button type="button" data-size="grand" aria-pressed="false">Grand</button>
+        </div>
+        <label for="scale" style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;color:var(--muted);margin-top:8px">
+          <span>Échelle sur le mur</span><span id="scaleVal">100 %</span></label>
+        <input type="range" id="scale" min="55" max="170" value="100" aria-label="Échelle du motif sur le mur">
+      </div>
+
+      <div class="ctl">
+        <span class="lab">Dimensions de votre mur</span>
+        <div class="dims">
+          <label>Largeur (m)<input type="number" id="dimW" value="3.2" min="0.5" max="30" step="0.1" inputmode="decimal"></label>
+          <label>Hauteur (m)<input type="number" id="dimH" value="2.5" min="0.5" max="10" step="0.1" inputmode="decimal"></label>
+          <div class="surface"><b id="surface">8,0 m²</b><span>SURFACE</span></div>
+        </div>
+      </div>
+
+      <button class="gen-btn" id="genBtn" type="button">✦ Générer 4 nouveaux designs</button>
+      <p class="gen-note" id="genCount">Designs illimités dans cette démo — en production, limite par visiteur maîtrisée par Decochoix.</p>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="results">
+      <div class="res-head">
+        <h2>Vos designs</h2>
+        <p id="resSub">Touchez un design pour le voir dans la pièce.</p>
+      </div>
+      <div class="designs" id="designs">
+        <div class="gen-overlay"><div class="box"><div class="spin"></div><div id="genStep">Analyse de votre idée…</div></div></div>
+      </div>
+
+      <div class="room-card" id="apercu">
+        <div class="room-head">
+          <div><h3 id="selName">Design sélectionné</h3><div class="ref" id="selRef"></div></div>
+          <div class="room-tabs" id="roomTabs" role="group" aria-label="Pièce de l'aperçu">
+            <button type="button" data-room="salon" aria-pressed="true">Salon</button>
+            <button type="button" data-room="chambre" aria-pressed="false">Chambre</button>
+            <button type="button" data-room="bureau" aria-pressed="false">Bureau</button>
+            <button type="button" data-room="cafe" aria-pressed="false">Café</button>
+          </div>
+        </div>
+        <div class="room" id="room">
+          <div class="wall" id="wall"></div>
+          <div class="wall-plain" id="wallPlain"></div>
+          <div class="floor"></div>
+          <div class="furniture" id="furniture"></div>
+          <div class="ba-handle" id="baHandle"></div>
+        </div>
+        <div class="ba-row"><span>Avant</span><input type="range" id="ba" min="0" max="100" value="100" aria-label="Comparer avant et après"><span>Après</span></div>
+        <div class="order">
+          <div class="sum" id="orderSum"></div>
+          <div class="order-actions">
+            <button class="dl-btn" id="dlBtn" type="button">⬇ Télécharger le design</button>
+            <a class="wa-btn" id="waBtn" href="#" target="_blank" rel="noopener">Commander sur WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="owner">
+    <h2>Pour Decochoix : ce que vous recevez</h2>
+    <p>Le client crée son papier peint directement sur votre site, sans quitter decochoix.ma. Vous, vous recevez une commande prête à produire — plus besoin d'échanger dix messages pour comprendre ce qu'il veut.</p>
+    <div class="owner-grid">
+      <div class="item"><div class="ic">💬</div><b>Commande WhatsApp complète</b><span>Visuel choisi, style, couleurs, taille du motif, dimensions du mur et référence du design, dans un seul message.</span></div>
+      <div class="item"><div class="ic">🎛️</div><b>Coût maîtrisé</b><span>Nombre de générations gratuites par visiteur réglable (par ex. 5), ensuite le client passe sur WhatsApp. Aucune surprise.</span></div>
+      <div class="item"><div class="ic">🧩</div><b>Intégré à votre site actuel</b><span>Une page « Générateur IA » ajoutée à decochoix.ma, aux couleurs de Decochoix. Votre catalogue et vos prix restent inchangés.</span></div>
+    </div>
+    <p class="fine">Démo de présentation : les motifs sont ici générés en direct dans le navigateur pour montrer le parcours client. En production, le studio est branché au modèle de génération d'images IA, avec des rendus photoréalistes et l'envoi automatique du visuel choisi sur votre WhatsApp.</p>
+  </section>
+
+  <section class="faq" id="faq">
+    <div><h2>Questions fréquentes</h2><p class="lead">Ce que vos clients demanderont avant de commander — et les réponses déjà prévues dans le parcours.</p></div>
+    <div>
+      <details open><summary>Le papier peint est-il imprimé à mes dimensions ?</summary><p>Oui. Vous indiquez la largeur et la hauteur de votre mur, le design est imprimé prêt à poser à ces dimensions. Le prix exact est confirmé sur WhatsApp avant production — papier peint dès 250 dh selon le modèle.</p></details>
+      <details><summary>Je peux changer les couleurs après génération ?</summary><p>Oui, autant de fois que vous voulez : fond, motif et accent se règlent en direct, et chaque design se régénère en nouvelles variations jusqu'à trouver le vôtre.</p></details>
+      <details><summary>Comment je commande le design que j'ai créé ?</summary><p>Un tap sur « Commander sur WhatsApp » : votre design, sa référence et vos dimensions partent automatiquement dans le message. Paiement à la livraison, livraison offerte dès 800 dh dans les villes desservies.</p></details>
+      <details><summary>Et si je préfère un modèle du catalogue ?</summary><p>Le catalogue Decochoix reste disponible comme aujourd'hui — tableaux dès 449 dh, papiers peints et stickers. Le générateur est un choix en plus pour les clients qui veulent du sur-mesure.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <div><b>DECOCHOIX</b> — Papier peint, tableaux &amp; stickers · Casablanca · 0661 309059 · @decochoix.ma</div>
+  <div>Démo du générateur IA réalisée par <b>ZedKa Automation</b> pour Decochoix.</div>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+
+/* ---------- data ---------- */
+var STYLES=[
+ {id:"botanique",name:"Botanique",glyph:"❦",hint:"feuilles & branches"},
+ {id:"zellige",name:"Zellige",glyph:"✦",hint:"marocain géométrique"},
+ {id:"artdeco",name:"Art déco",glyph:"❖",hint:"éventails dorés"},
+ {id:"tropical",name:"Tropical",glyph:"☘",hint:"grandes feuilles"},
+ {id:"abstrait",name:"Abstrait",glyph:"◐",hint:"formes douces"},
+ {id:"geometrique",name:"Géométrique",glyph:"◩",hint:"bauhaus moderne"},
+ {id:"enfants",name:"Enfants",glyph:"★",hint:"étoiles & lunes"},
+ {id:"minimaliste",name:"Minimaliste",glyph:"—",hint:"lignes fines"}
+];
+var PALETTES=[
+ {name:"Sauge & or",bg:"#eef0e6",main:"#5c7a5e",accent:"#c49a4a",soft:"#a8bfa5"},
+ {name:"Émeraude nuit",bg:"#0f3530",main:"#d9c08a",accent:"#7fb3a3",soft:"#1d524a"},
+ {name:"Terracotta",bg:"#f6e8dc",main:"#b85c38",accent:"#e0a458",soft:"#d99a76"},
+ {name:"Bleu nuit & or",bg:"#16233f",main:"#d9b96a",accent:"#7d9cc4",soft:"#2c4470"},
+ {name:"Rose poudré",bg:"#f7e9e6",main:"#c47f7f",accent:"#a86a4a",soft:"#e3b8b0"},
+ {name:"Sable",bg:"#f2ede3",main:"#8a7a5f",accent:"#b98a3e",soft:"#ddd2bd"},
+ {name:"Noir & blanc",bg:"#f4f4f2",main:"#262626",accent:"#9a9a94",soft:"#cfcfc9"},
+ {name:"Lavande",bg:"#ece8f5",main:"#7a6aa8",accent:"#d9a441",soft:"#bdb0dd"}
+];
+var IDEAS=[
+ {t:"Feuilles dorées, salon élégant",style:"botanique",pal:1},
+ {t:"Zellige marocain bleu et or",style:"zellige",pal:3},
+ {t:"Éventails art déco dorés",style:"artdeco",pal:1},
+ {t:"Jungle tropicale douce",style:"tropical",pal:0},
+ {t:"Étoiles et lunes pour enfant",style:"enfants",pal:7},
+ {t:"Arches terracotta abstraites",style:"abstrait",pal:2}
+];
+var state={style:"botanique",pal:0,colors:Object.assign({},PALETTES[0]),size:"moyen",scale:100,
+  room:"salon",seed:20261221,selected:0,designs:[],genTotal:0};
+var SIZE_TILE={petit:84,moyen:132,grand:205};
+var SIZE_DENSITY={petit:1.55,moyen:1,grand:0.68};
+
+/* ---------- rng + colour helpers ---------- */
+function rng(seed){var s=seed>>>0;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function hexRgb(h){h=h.replace("#","");if(h.length===3)h=h.split("").map(function(c){return c+c}).join("");
+  return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function mix(a,b,t){var A=hexRgb(a),B=hexRgb(b);
+  return"rgb("+A.map(function(v,i){return Math.round(v+(B[i]-v)*t)}).join(",")+")"}
+function alpha(h,t){var c=hexRgb(h);return"rgba("+c[0]+","+c[1]+","+c[2]+","+t+")"}
+
+/* ---------- motif drawing ---------- */
+function leaf(ctx,x,y,len,ang,color,vein){
+  ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.fillStyle=color;
+  ctx.beginPath();ctx.moveTo(0,0);
+  ctx.bezierCurveTo(len*.45,-len*.34,len*.9,-len*.18,len,0);
+  ctx.bezierCurveTo(len*.9,len*.2,len*.45,len*.34,0,0);ctx.fill();
+  if(vein){ctx.strokeStyle=vein;ctx.lineWidth=Math.max(1.2,len*.03);
+    ctx.beginPath();ctx.moveTo(len*.06,0);ctx.quadraticCurveTo(len*.5,len*.03,len*.94,0);ctx.stroke()}
+  ctx.restore();
+}
+function star(ctx,x,y,r,points,color,rot){
+  ctx.save();ctx.translate(x,y);ctx.rotate(rot||0);ctx.fillStyle=color;ctx.beginPath();
+  for(var i=0;i<points*2;i++){var rad=i%2?r*.48:r,a=Math.PI*i/points-Math.PI/2;
+    var px=Math.cos(a)*rad,py=Math.sin(a)*rad;i?ctx.lineTo(px,py):ctx.moveTo(px,py)}
+  ctx.closePath();ctx.fill();ctx.restore();
+}
+function wrapped(ctx,S,fn){for(var dx=-1;dx<=1;dx++)for(var dy=-1;dy<=1;dy++){
+  ctx.save();ctx.translate(dx*S,dy*S);fn();ctx.restore()}}
+
+var DRAW={
+botanique:function(ctx,S,c,r,d){
+  var n=Math.round(5*d);
+  for(var i=0;i<n;i++)for(var j=0;j<n;j++){
+    var x=(i+.5)*S/n+(r()-.5)*22,y=(j+.5)*S/n+(r()-.5)*22,len=S/n*(.62+r()*.3);
+    var base=r()*Math.PI*2,col=(i+j)%3===0?c.accent:c.main;
+    (function(x,y,len,base,col){wrapped(ctx,S,function(){
+      ctx.strokeStyle=alpha(col,.75);ctx.lineWidth=3;
+      ctx.beginPath();ctx.moveTo(x,y);
+      ctx.quadraticCurveTo(x+Math.cos(base)*len*.5,y+Math.sin(base)*len*.5-len*.14,
+        x+Math.cos(base)*len,y+Math.sin(base)*len);ctx.stroke();
+      for(var k=1;k<=4;k++){var t=k/4.6,lx=x+Math.cos(base)*len*t,ly=y+Math.sin(base)*len*t-len*.14*t;
+        leaf(ctx,lx,ly,len*.42*(1-t*.35),base-.75,k%2?col:c.soft,alpha(c.bg,.5));
+        leaf(ctx,lx,ly,len*.42*(1-t*.35),base+.75,k%2?c.soft:col,alpha(c.bg,.5));}
+      ctx.fillStyle=c.accent;ctx.beginPath();ctx.arc(x,y,4.5,0,7);ctx.fill();
+    })})(x,y,len,base,col);
+  }
+},
+tropical:function(ctx,S,c,r,d){
+  var n=Math.round(4*d);
+  for(var i=0;i<n;i++)for(var j=0;j<n;j++){
+    var x=(i+.5)*S/n+(r()-.5)*30,y=(j+.5)*S/n+(r()-.5)*30,len=S/n*(.85+r()*.35);
+    (function(x,y,len){wrapped(ctx,S,function(){
+      ctx.fillStyle=alpha(c.accent,.35);ctx.beginPath();ctx.arc(x+len*.3,y-len*.25,len*.3,0,7);ctx.fill();
+      for(var k=0;k<5;k++)leaf(ctx,x,y,len*(0.75+r()*.4),-2.4+k*.62+(r()-.5)*.2,
+        k%2?c.main:c.soft,alpha(c.bg,.45));
+      ctx.fillStyle=c.accent;ctx.beginPath();ctx.arc(x,y,5,0,7);ctx.fill();
+    })})(x,y,len);
+  }
+},
+zellige:function(ctx,S,c,r,d){
+  var n=Math.max(3,Math.round(5*d)),cell=S/n;
+  for(var i=0;i<n;i++)for(var j=0;j<n;j++){
+    var x=(i+.5)*cell,y=(j+.5)*cell;
+    ctx.strokeStyle=alpha(c.main,.35);ctx.lineWidth=1.6;
+    ctx.strokeRect(i*cell+3,j*cell+3,cell-6,cell-6);
+    star(ctx,x,y,cell*.4,8,(i+j)%2?c.main:c.accent,Math.PI/8);
+    star(ctx,x,y,cell*.2,8,c.bg,Math.PI/8);
+    ctx.fillStyle=(i+j)%2?c.accent:c.main;
+    ctx.beginPath();ctx.arc(x,y,cell*.07,0,7);ctx.fill();
+    [[0,0],[1,0],[0,1],[1,1]].forEach(function(p){
+      ctx.save();ctx.translate(i*cell+p[0]*cell,j*cell+p[1]*cell);ctx.rotate(Math.PI/4);
+      ctx.fillStyle=c.soft;var s=cell*.11;ctx.fillRect(-s/2,-s/2,s,s);ctx.restore();});
+  }
+},
+artdeco:function(ctx,S,c,r,d){
+  var n=Math.max(3,Math.round(4*d)),cell=S/n;
+  for(var j=0;j<n+1;j++)for(var i=0;i<n;i++){
+    var x=(i+(j%2?.5:0))*cell,y=j*cell*.78;
+    for(var k=4;k>=1;k--){
+      ctx.beginPath();ctx.arc(x,y,cell*.46*k/4,Math.PI,0);
+      ctx.fillStyle=k%2?alpha(c.main,.88):alpha(c.soft,.9);ctx.fill();
+      ctx.strokeStyle=c.accent;ctx.lineWidth=2.2;ctx.stroke();}
+    ctx.strokeStyle=c.accent;ctx.lineWidth=2.4;
+    for(var a=0;a<=6;a++){var ang=Math.PI+a*Math.PI/6;
+      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.cos(ang)*cell*.46,y+Math.sin(ang)*cell*.46);ctx.stroke();}
+    ctx.fillStyle=c.accent;ctx.beginPath();ctx.arc(x,y,4.5,0,7);ctx.fill();
+  }
+},
+abstrait:function(ctx,S,c,r,d){
+  var n=Math.round(9*d),cols=[c.main,c.soft,c.accent];
+  for(var i=0;i<n;i++){
+    var x=r()*S,y=r()*S,rad=S*(.1+r()*.17),col=cols[i%3],kind=i%3;
+    (function(x,y,rad,col,kind){wrapped(ctx,S,function(){
+      ctx.fillStyle=alpha(col,.82);
+      if(kind===0){ctx.beginPath();ctx.arc(x,y,rad,0,7);ctx.fill()}
+      else if(kind===1){ctx.beginPath();ctx.arc(x,y+rad*.4,rad,Math.PI,0);
+        ctx.lineTo(x+rad,y+rad*.95);ctx.lineTo(x-rad,y+rad*.95);ctx.closePath();ctx.fill()}
+      else{ctx.beginPath();ctx.moveTo(x-rad,y);
+        ctx.bezierCurveTo(x-rad*.3,y-rad*1.1,x+rad*.7,y-rad*.9,x+rad,y-rad*.1);
+        ctx.bezierCurveTo(x+rad*.5,y+rad*.8,x-rad*.6,y+rad*.9,x-rad,y);ctx.fill()}
+    })})(x,y,rad,col,kind);
+  }
+  ctx.strokeStyle=alpha(c.accent,.9);ctx.lineWidth=3;
+  for(var w=0;w<3;w++){ctx.beginPath();
+    for(var px=0;px<=S;px+=8){var py=S*(.22+w*.28)+Math.sin(px/S*Math.PI*4+w*2)*16;
+      px?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.stroke()}
+},
+geometrique:function(ctx,S,c,r,d){
+  var n=Math.max(4,Math.round(6*d)),cell=S/n,cols=[c.main,c.accent,c.soft];
+  for(var i=0;i<n;i++)for(var j=0;j<n;j++){
+    var x=i*cell,y=j*cell,col=cols[Math.floor(r()*3)],kind=Math.floor(r()*5);
+    ctx.fillStyle=col;
+    if(kind===0){ctx.beginPath();ctx.arc(x+cell/2,y+cell/2,cell*.36,0,7);ctx.fill()}
+    else if(kind===1){var rot=Math.floor(r()*4)*Math.PI/2;ctx.save();
+      ctx.translate(x+cell/2,y+cell/2);ctx.rotate(rot);
+      ctx.beginPath();ctx.arc(-cell/2,-cell/2,cell,0,Math.PI/2);ctx.lineTo(-cell/2,-cell/2);ctx.fill();ctx.restore()}
+    else if(kind===2){ctx.beginPath();ctx.moveTo(x+cell*.14,y+cell*.86);
+      ctx.lineTo(x+cell*.86,y+cell*.86);ctx.lineTo(x+cell*.5,y+cell*.14);ctx.closePath();ctx.fill()}
+    else if(kind===3){ctx.beginPath();ctx.arc(x+cell/2,y+cell*.86,cell*.36,Math.PI,0);ctx.closePath();ctx.fill()}
+    else{ctx.fillRect(x+cell*.18,y+cell*.18,cell*.64,cell*.16);
+      ctx.fillRect(x+cell*.18,y+cell*.44,cell*.64,cell*.16);
+      ctx.fillRect(x+cell*.18,y+cell*.7,cell*.64,cell*.16)}
+  }
+},
+enfants:function(ctx,S,c,r,d){
+  var n=Math.round(16*d);
+  for(var i=0;i<n;i++){
+    var x=r()*S,y=r()*S,kind=i%4,col=[c.main,c.accent,c.soft][i%3],s=S*(.035+r()*.035);
+    (function(x,y,kind,col,s){wrapped(ctx,S,function(){
+      if(kind===0)star(ctx,x,y,s*1.5,5,col,r()*.6);
+      else if(kind===1){ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,s*1.25,0,7);ctx.fill();
+        ctx.fillStyle=c.bg;ctx.beginPath();ctx.arc(x+s*.55,y-s*.4,s*1.05,0,7);ctx.fill()}
+      else if(kind===2){ctx.fillStyle=alpha(col,.85);
+        [[0,0,1],[.9,.15,.75],[-.9,.18,.7],[.35,-.4,.8]].forEach(function(p){
+          ctx.beginPath();ctx.arc(x+p[0]*s,y+p[1]*s,s*p[2],0,7);ctx.fill()})}
+      else{ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,s*.42,0,7);ctx.fill()}
+    })})(x,y,kind,col,s);
+  }
+},
+minimaliste:function(ctx,S,c,r,d){
+  var n=Math.max(6,Math.round(10*d)),cell=S/n;
+  ctx.strokeStyle=alpha(c.main,.55);ctx.lineWidth=1.6;
+  for(var i=0;i<=n;i++){ctx.beginPath();ctx.moveTo(i*cell,0);ctx.lineTo(i*cell,S);ctx.stroke()}
+  for(var a=0;a<Math.round(4*d);a++){
+    var x=(Math.floor(r()*n)+.5)*cell,y=r()*S,rad=cell*(1.1+r()*.7);
+    (function(x,y,rad){wrapped(ctx,S,function(){
+      ctx.strokeStyle=c.accent;ctx.lineWidth=3;
+      ctx.beginPath();ctx.arc(x,y,rad,Math.PI,0);ctx.stroke();
+      ctx.beginPath();ctx.arc(x,y,rad*.68,Math.PI,0);ctx.stroke();
+      ctx.fillStyle=c.main;ctx.beginPath();ctx.arc(x,y-rad*.32,5,0,7);ctx.fill();
+    })})(x,y,rad);
+  }
+  for(var p=0;p<Math.round(20*d);p++){ctx.fillStyle=alpha(c.main,.7);
+    ctx.beginPath();ctx.arc(r()*S,r()*S,2.6,0,7);ctx.fill()}
+}
+};
+
+function renderPattern(canvas,style,colors,seed,density,variant){
+  var S=canvas.width,ctx=canvas.getContext("2d"),r=rng(seed);
+  var c=Object.assign({},colors);
+  if(variant===1){var t=c.main;c.main=c.accent;c.accent=t}
+  if(variant===2){c.soft=mix(colors.main,colors.bg,.45)}
+  if(variant===3){c.bg=mix(colors.bg,colors.soft,.35)}
+  ctx.fillStyle=c.bg;ctx.fillRect(0,0,S,S);
+  /* subtle paper grain */
+  ctx.fillStyle="rgba(120,100,60,.05)";
+  for(var i=0;i<260;i++)ctx.fillRect(r()*S,r()*S,2,2);
+  DRAW[style](ctx,S,c,r,density*(0.9+variant*0.09));
+  return c;
+}
+</script>
+<script>
+"use strict";
+/* ---------- room furniture (flat illustration) ---------- */
+function plant(x,y,s){return '<g transform="translate('+x+','+y+') scale('+s+')">'
+ +'<path d="M-26 0 L26 0 L18 58 L-18 58 Z" fill="#9a6b45"/><rect x="-29" y="-8" width="58" height="12" rx="4" fill="#7d5636"/>'
+ +'<g stroke="#3f6b4f" stroke-width="5" fill="none" stroke-linecap="round">'
+ +'<path d="M0 -4 C-6 -52 -34 -74 -58 -84"/><path d="M0 -4 C0 -58 -8 -92 -22 -116"/>'
+ +'<path d="M0 -4 C8 -56 30 -84 54 -96"/><path d="M0 -4 C2 -44 16 -66 34 -78"/></g>'
+ +'<g fill="#4d7d5c"><ellipse cx="-60" cy="-86" rx="17" ry="8" transform="rotate(-32 -60 -86)"/>'
+ +'<ellipse cx="-24" cy="-120" rx="18" ry="8" transform="rotate(-64 -24 -120)"/>'
+ +'<ellipse cx="57" cy="-99" rx="18" ry="8" transform="rotate(28 57 -99)"/>'
+ +'<ellipse cx="37" cy="-80" rx="15" ry="7" transform="rotate(48 37 -80)"/></g></g>'}
+function lamp(x,y,s){return '<g transform="translate('+x+','+y+') scale('+s+')">'
+ +'<rect x="-3" y="-150" width="6" height="150" fill="#4a4238"/><ellipse cx="0" cy="2" rx="30" ry="7" fill="#4a4238"/>'
+ +'<path d="M-34 -150 L34 -150 L22 -206 L-22 -206 Z" fill="#f0e3c8"/>'
+ +'<ellipse cx="0" cy="-150" rx="34" ry="6" fill="#dcc79e"/></g>'}
+var ROOMS={
+salon:function(){return '<svg viewBox="0 0 900 430" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'
+ +'<ellipse cx="450" cy="404" rx="330" ry="26" fill="rgba(90,60,30,.28)"/>'
+ +'<ellipse cx="450" cy="398" rx="300" ry="24" fill="#e6dcc6"/><ellipse cx="450" cy="398" rx="252" ry="18" fill="#d9cbae"/>'
+ +lamp(118,398,1)+plant(792,342,1.05)
+ +'<g><rect x="215" y="196" width="470" height="128" rx="34" fill="#7d8b84"/>'
+ +'<rect x="240" y="214" width="196" height="96" rx="24" fill="#8b9a92"/><rect x="464" y="214" width="196" height="96" rx="24" fill="#8b9a92"/>'
+ +'<rect x="188" y="252" width="66" height="118" rx="28" fill="#6d7d75"/><rect x="646" y="252" width="66" height="118" rx="28" fill="#6d7d75"/>'
+ +'<rect x="238" y="306" width="424" height="52" rx="20" fill="#93a49b"/>'
+ +'<rect x="262" y="252" width="74" height="74" rx="16" fill="var(--accent-live)" transform="rotate(-6 299 289)"/>'
+ +'<rect x="566" y="252" width="74" height="74" rx="16" fill="#e9dfc9" transform="rotate(6 603 289)"/>'
+ +'<rect x="232" y="366" width="12" height="30" fill="#5a4632"/><rect x="656" y="366" width="12" height="30" fill="#5a4632"/></g>'
+ +'<g><ellipse cx="450" cy="392" rx="118" ry="13" fill="#8a6a48"/><rect x="442" y="392" width="16" height="18" fill="#6f5439"/>'
+ +'<rect x="408" y="366" width="52" height="9" rx="3" fill="#14524a"/><rect x="416" y="357" width="42" height="9" rx="3" fill="#b98a3e"/>'
+ +'<circle cx="498" cy="372" r="11" fill="#f3ecdd"/></g></svg>'},
+chambre:function(){return '<svg viewBox="0 0 900 430" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'
+ +'<ellipse cx="450" cy="406" rx="340" ry="24" fill="rgba(90,60,30,.25)"/>'
+ +'<rect x="252" y="66" width="396" height="238" rx="52" fill="#8a6a52"/>'
+ +'<rect x="276" y="90" width="348" height="190" rx="40" fill="#9a7a5f"/>'
+ +'<g stroke="#7d5f45" stroke-width="4"><path d="M363 96 V274 M450 92 V278 M537 96 V274"/></g>'
+ +lamp(150,392,.78)+lamp(750,392,.78)
+ +'<g><rect x="196" y="238" width="508" height="122" rx="22" fill="#f1ead9"/>'
+ +'<path d="M196 300 Q450 262 704 300 L704 360 L196 360 Z" fill="var(--accent-live)" opacity=".85"/>'
+ +'<rect x="196" y="338" width="508" height="24" rx="10" fill="#e2d6bd"/>'
+ +'<rect x="272" y="216" width="150" height="66" rx="22" fill="#fffaf0"/><rect x="478" y="216" width="150" height="66" rx="22" fill="#fffaf0"/>'
+ +'<rect x="404" y="244" width="92" height="48" rx="16" fill="#7d8b84"/></g>'
+ +plant(836,352,.8)+'</svg>'},
+bureau:function(){return '<svg viewBox="0 0 900 430" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'
+ +'<ellipse cx="450" cy="406" rx="320" ry="23" fill="rgba(90,60,30,.25)"/>'
+ +'<g><rect x="596" y="92" width="216" height="12" rx="5" fill="#7d5f45"/>'
+ +'<rect x="616" y="42" width="16" height="50" fill="#14524a"/><rect x="636" y="50" width="14" height="42" fill="#b98a3e"/>'
+ +'<rect x="654" y="38" width="17" height="54" fill="#8b9a92"/><rect x="716" y="58" width="44" height="34" rx="5" fill="#e9dfc9"/>'
+ +'<rect x="596" y="176" width="216" height="12" rx="5" fill="#7d5f45"/>'
+ +'<rect x="640" y="132" width="62" height="44" rx="6" fill="#f1ead9"/><circle cx="671" cy="154" r="13" fill="var(--accent-live)"/></g>'
+ +plant(112,344,1)
+ +'<g><rect x="238" y="252" width="452" height="18" rx="7" fill="#8a6a48"/>'
+ +'<rect x="262" y="270" width="14" height="128" fill="#6f5439"/><rect x="652" y="270" width="14" height="128" fill="#6f5439"/>'
+ +'<rect x="392" y="168" width="140" height="88" rx="9" fill="#2c3532"/><rect x="401" y="177" width="122" height="70" rx="5" fill="#cfe0d8"/>'
+ +'<path d="M401 232 L448 196 L482 222 L523 200 L523 247 L401 247 Z" fill="#7fb3a3"/>'
+ +'<rect x="378" y="254" width="168" height="9" rx="4" fill="#4a4238"/>'
+ +'<rect x="576" y="228" width="52" height="24" rx="4" fill="#f1ead9"/><circle cx="330" cy="238" r="13" fill="#b98a3e"/></g>'
+ +'<g><path d="M418 398 L418 330 Q418 306 446 306 L484 306 Q512 306 512 330 L512 398" fill="none" stroke="#4a4238" stroke-width="13"/>'
+ +'<rect x="402" y="292" width="126" height="26" rx="13" fill="#7d8b84"/>'
+ +'<rect x="420" y="206" width="90" height="92" rx="24" fill="#8b9a92"/></g></svg>'},
+cafe:function(){return '<svg viewBox="0 0 900 430" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'
+ +'<g stroke="#4a4238" stroke-width="4"><path d="M210 0 V74 M450 0 V54 M690 0 V74"/></g>'
+ +'<g fill="#2c3532"><path d="M172 112 L248 112 L226 72 L194 72 Z"/><path d="M412 92 L488 92 L466 52 L434 52 Z"/><path d="M652 112 L728 112 L706 72 L674 72 Z"/></g>'
+ +'<g fill="#f5d98b"><circle cx="210" cy="118" r="10"/><circle cx="450" cy="98" r="10"/><circle cx="690" cy="118" r="10"/></g>'
+ +'<ellipse cx="450" cy="408" rx="350" ry="22" fill="rgba(90,60,30,.25)"/>'
+ +plant(74,350,.9)+plant(838,350,.9)
+ +[268,632].map(function(x){return '<g>'
+   +'<path d="M'+(x-118)+' 398 L'+(x-118)+' 300 Q'+(x-118)+' 278 '+(x-94)+' 278 L'+(x-70)+' 278 L'+(x-70)+' 398" fill="none" stroke="#6f5439" stroke-width="12"/>'
+   +'<path d="M'+(x+118)+' 398 L'+(x+118)+' 300 Q'+(x+118)+' 278 '+(x+94)+' 278 L'+(x+70)+' 278 L'+(x+70)+' 398" fill="none" stroke="#6f5439" stroke-width="12"/>'
+   +'<ellipse cx="'+x+'" cy="272" rx="104" ry="17" fill="#f1ead9"/><ellipse cx="'+x+'" cy="266" rx="104" ry="17" fill="#fffaf0"/>'
+   +'<rect x="'+(x-7)+'" y="282" width="14" height="104" fill="#4a4238"/><ellipse cx="'+x+'" cy="392" rx="52" ry="9" fill="#4a4238"/>'
+   +'<circle cx="'+(x-34)+'" cy="252" r="12" fill="#b98a3e"/><rect x="'+(x+16)+'" y="238" width="30" height="22" rx="5" fill="var(--accent-live)"/></g>'}).join("")
+ +'</svg>'}
+};
+
+/* ---------- UI build ---------- */
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2600)}
+function styleName(id){return STYLES.filter(function(s){return s.id===id})[0].name}
+function fmt(n){return n.toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1})}
+
+$("styleGrid").innerHTML=STYLES.map(function(s){
+  return '<button type="button" class="style-btn" data-style="'+s.id+'" aria-pressed="'+(s.id===state.style)+'">'
+   +'<span class="glyph">'+s.glyph+'</span>'+s.name+'</button>'}).join("");
+$("palGrid").innerHTML=PALETTES.map(function(p,i){
+  return '<button type="button" class="pal-btn" data-pal="'+i+'" aria-pressed="'+(i===state.pal)+'">'
+   +'<span class="dots"><i style="background:'+p.bg+'"></i><i style="background:'+p.main+'"></i><i style="background:'+p.accent+'"></i></span>'
+   +p.name+'</button>'}).join("");
+$("ideaChips").innerHTML=IDEAS.map(function(d,i){
+  return '<button type="button" class="chip" data-idea="'+i+'">'+d.t+'</button>'}).join("");
+
+/* design cards */
+var designsEl=$("designs");
+for(var v=0;v<4;v++){
+  var b=document.createElement("button");
+  b.type="button";b.className="design";b.dataset.idx=v;b.setAttribute("aria-pressed",v===0?"true":"false");
+  b.innerHTML='<canvas width="560" height="560" aria-label="Design généré '+(v+1)+'"></canvas>'
+    +'<span class="check">✓</span><span class="meta"><b></b><span></span></span>';
+  designsEl.appendChild(b);
+}
+var cards=[].slice.call(designsEl.querySelectorAll(".design"));
+
+function designRef(seed,v){return "DC-AI-"+(seed%9000+1000)+"-"+(v+1)}
+
+function generate(animate){
+  var density=SIZE_DENSITY[state.size];
+  state.designs=[];
+  cards.forEach(function(card,v){
+    var seed=state.seed+v*7919;
+    var canvas=card.querySelector("canvas");
+    renderPattern(canvas,state.style,state.colors,seed,density,v);
+    var name=styleName(state.style)+" · "+PALETTES[state.pal].name+" — N°"+(v+1);
+    card.querySelector(".meta b").textContent=name;
+    card.querySelector(".meta span").textContent=designRef(state.seed,v);
+    state.designs.push({canvas:canvas,name:name,ref:designRef(state.seed,v),seed:seed,variant:v});
+  });
+  state.genTotal+=4;
+  $("genCount").textContent=state.genTotal+" designs générés dans cette démo — en production, limite par visiteur maîtrisée par Decochoix.";
+  select(state.selected);
+}
+function select(idx){
+  state.selected=idx;
+  cards.forEach(function(c,i){c.setAttribute("aria-pressed",i===idx?"true":"false")});
+  var d=state.designs[idx];if(!d)return;
+  $("wall").style.backgroundImage="url("+d.canvas.toDataURL("image/png")+")";
+  applyTile();
+  $("selName").textContent=d.name;
+  $("selRef").textContent="Référence "+d.ref+" · motif "+state.size+" · fond "+state.colors.bg;
+  document.documentElement.style.setProperty("--accent-live",state.colors.accent);
+  updateOrder();
+}
+function applyTile(){
+  var px=Math.round(SIZE_TILE[state.size]*state.scale/100);
+  $("wall").style.backgroundSize=px+"px "+px+"px";
+}
+function dims(){
+  var w=parseFloat($("dimW").value)||0,h=parseFloat($("dimH").value)||0;
+  return{w:w,h:h,s:w*h};
+}
+function updateOrder(){
+  var d=state.designs[state.selected],dm=dims();
+  $("surface").textContent=fmt(dm.s)+" m²";
+  if(!d)return;
+  var idea=$("idea").value.trim();
+  $("orderSum").innerHTML="Votre design <b>"+d.name+"</b> ("+d.ref+") pour un mur de <b>"
+    +fmt(dm.w)+" × "+fmt(dm.h)+" m</b> ("+fmt(dm.s)+" m²), motif <b>"+state.size+"</b>, aperçu <b>"
+    +state.room+"</b>.<br><span class='price'>Papier peint dès 250 dh</span> — prix exact confirmé sur WhatsApp selon les dimensions, imprimé prêt à poser.";
+  var msg="Bonjour Decochoix, je viens de créer mon papier peint sur votre générateur IA.\n\n"
+    +"• Design : "+d.name+"\n• Référence : "+d.ref
+    +"\n• Style : "+styleName(state.style)
+    +"\n• Couleurs : fond "+state.colors.bg+", motif "+state.colors.main+", accent "+state.colors.accent
+    +"\n• Taille du motif : "+state.size
+    +"\n• Mur : "+fmt(dm.w)+" × "+fmt(dm.h)+" m ("+fmt(dm.s)+" m²)"
+    +(idea?"\n• Mon idée : "+idea:"")
+    +"\n\nPouvez-vous me confirmer le prix et le délai ? Merci.";
+  $("waBtn").href="https://wa.me/212661309059?text="+encodeURIComponent(msg);
+}
+
+/* ---------- events ---------- */
+$("styleGrid").addEventListener("click",function(e){
+  var btn=e.target.closest("[data-style]");if(!btn)return;
+  state.style=btn.dataset.style;
+  [].forEach.call(this.children,function(c){c.setAttribute("aria-pressed",c===btn?"true":"false")});
+  $("styleHint").textContent=STYLES.filter(function(s){return s.id===state.style})[0].hint;
+  generate(false);
+});
+function setPalette(i){
+  state.pal=i;state.colors=Object.assign({},PALETTES[i]);
+  $("colBg").value=state.colors.bg;$("colMain").value=state.colors.main;$("colAccent").value=state.colors.accent;
+  $("palHint").textContent=PALETTES[i].name;
+  [].forEach.call($("palGrid").children,function(c,j){c.setAttribute("aria-pressed",j===i?"true":"false")});
+}
+$("palGrid").addEventListener("click",function(e){
+  var btn=e.target.closest("[data-pal]");if(!btn)return;
+  setPalette(+btn.dataset.pal);generate(false);
+});
+[["colBg","bg"],["colMain","main"],["colAccent","accent"]].forEach(function(pair){
+  $(pair[0]).addEventListener("input",function(){
+    state.colors[pair[1]]=this.value;
+    state.colors.soft=mix(state.colors.main,state.colors.bg,.5);
+    $("palHint").textContent="personnalisée";
+    generate(false);
+  });
+});
+$("sizeSeg").addEventListener("click",function(e){
+  var btn=e.target.closest("[data-size]");if(!btn)return;
+  state.size=btn.dataset.size;
+  [].forEach.call(this.children,function(c){c.setAttribute("aria-pressed",c===btn?"true":"false")});
+  generate(false);
+});
+$("scale").addEventListener("input",function(){
+  state.scale=+this.value;$("scaleVal").textContent=this.value+" %";applyTile();
+});
+$("roomTabs").addEventListener("click",function(e){
+  var btn=e.target.closest("[data-room]");if(!btn)return;
+  state.room=btn.dataset.room;
+  [].forEach.call(this.children,function(c){c.setAttribute("aria-pressed",c===btn?"true":"false")});
+  $("furniture").innerHTML=ROOMS[state.room]();
+  updateOrder();
+});
+$("ideaChips").addEventListener("click",function(e){
+  var btn=e.target.closest("[data-idea]");if(!btn)return;
+  var d=IDEAS[+btn.dataset.idea];
+  $("idea").value=d.t;state.style=d.style;
+  [].forEach.call($("styleGrid").children,function(c){
+    c.setAttribute("aria-pressed",c.dataset.style===d.style?"true":"false")});
+  setPalette(d.pal);state.seed=Math.floor(Math.random()*900000)+100000;
+  generateAnimated();
+});
+$("idea").addEventListener("input",updateOrder);
+["dimW","dimH"].forEach(function(id){$(id).addEventListener("input",updateOrder)});
+designsEl.addEventListener("click",function(e){
+  var card=e.target.closest(".design");if(!card)return;
+  select(+card.dataset.idx);
+  if(window.innerWidth<1020)$("apercu").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("ba").addEventListener("input",function(){
+  var v=+this.value;
+  $("wallPlain").style.clipPath="inset(0 "+v+"% 0 0)";
+  $("baHandle").style.left=(100-v)+"%";
+  $("baHandle").style.opacity=(v===0||v===100)?"0":"1";
+});
+$("dlBtn").addEventListener("click",function(){
+  var d=state.designs[state.selected];if(!d)return;
+  var big=document.createElement("canvas");big.width=1400;big.height=1400;
+  renderPattern(big,state.style,state.colors,d.seed,SIZE_DENSITY[state.size],d.variant);
+  var a=document.createElement("a");
+  a.href=big.toDataURL("image/png");a.download="decochoix-"+d.ref+".png";a.click();
+  toast("Design "+d.ref+" téléchargé — envoyez-le avec votre commande WhatsApp.");
+});
+var GEN_STEPS=["Analyse de votre idée…","Création des motifs…","Harmonisation des couleurs…","Préparation de l'aperçu pièce…"];
+function generateAnimated(){
+  designsEl.classList.add("busy");
+  var i=0;$("genStep").textContent=GEN_STEPS[0];
+  var iv=setInterval(function(){i=(i+1)%GEN_STEPS.length;$("genStep").textContent=GEN_STEPS[i]},280);
+  setTimeout(function(){
+    clearInterval(iv);designsEl.classList.remove("busy");generate(true);
+    toast("4 nouveaux designs créés — touchez-en un pour le voir dans la pièce.");
+  },1150);
+}
+$("genBtn").addEventListener("click",function(){
+  state.seed=Math.floor(Math.random()*900000)+100000;
+  generateAnimated();
+});
+
+/* ---------- init ---------- */
+$("styleHint").textContent="feuilles & branches";
+setPalette(0);
+$("furniture").innerHTML=ROOMS.salon();
+$("wallPlain").style.clipPath="inset(0 100% 0 0)";
+$("baHandle").style.opacity="0";
+generate(false);
+</script>
+</body>
+</html>
