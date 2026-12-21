@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decochoix — Démo IA | Tableaux, Papier Peint & Stickers</title>
+<meta name="description" content="Démo ZedKa Automation pour Decochoix.ma : assistant IA, visualisation pièce, panier, confirmation WhatsApp, facture et suivi.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#17302e;background:#f7f4ec}
+a{color:inherit}button{cursor:pointer;font:inherit}.wrap{max-width:1180px;margin:auto;padding:0 16px}
+header{position:sticky;top:0;z-index:50;background:#0d2f2c;color:#fff;box-shadow:0 2px 14px #0003}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 0;flex-wrap:wrap}.logo{font-weight:900;letter-spacing:.5px;font-size:22px}.logo b{color:#d9a441;background:#fff;padding:2px 7px;border-radius:4px}.logo span{font-weight:400}
+nav{display:flex;gap:14px;margin-left:auto;flex-wrap:wrap}nav a{text-decoration:none;font-size:14px;opacity:.92}
+.lang button,.cartbtn{background:#ffffff22;color:#fff;border:1px solid #ffffff55;border-radius:999px;padding:6px 11px}.lang button.on{background:#d9a441;color:#17302e;font-weight:800}
+.hero{background:linear-gradient(120deg,#0d2f2cee,#14665add),url('https://decochoix.ma/cdn/shop/products/hsgvqdb_290x290_crop_center.jpg?v=1625424760') center/cover;color:#fff;padding:56px 0 44px}
+.hero h1{font-size:clamp(30px,6vw,56px);line-height:1.05;margin:8px 0;max-width:760px}.hero p{font-size:18px;max-width:640px;line-height:1.5}
+.eyebrow{color:#f2c96b;font-weight:800;letter-spacing:2px;font-size:12px}.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{background:#d9a441;color:#17302e;border:0;border-radius:999px;padding:13px 20px;font-weight:900;text-decoration:none;display:inline-block}
+.btn.alt{background:#fff;color:#0d2f2c}.btn.teal{background:#0d6b60;color:#fff}.btn.ghost{background:transparent;border:2px solid #0d6b60;color:#0d6b60}
+section{padding:38px 0}h2{font-size:clamp(24px,4vw,36px);margin:0 0 8px}.sub{color:#5a6d68;margin:0 0 20px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 18px #0d2f2c14;display:flex;flex-direction:column}
+.card img{width:100%;height:210px;object-fit:cover;display:block}.card .in{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{font-size:11px;font-weight:800;letter-spacing:1px;color:#0d6b60}.price{font-size:20px;font-weight:900}.old{text-decoration:line-through;color:#999;font-size:14px;font-weight:400}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.filters button{border:2px solid #0d6b60;background:#fff;color:#0d6b60;border-radius:999px;padding:8px 15px;font-weight:800}.filters button.on{background:#0d6b60;color:#fff}
+.chatbox{background:#fff;border-radius:22px;box-shadow:0 8px 30px #0d2f2c1c;overflow:hidden;max-width:760px}
+.chathead{background:#075e54;color:#fff;padding:14px 16px;font-weight:900;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#msgs{height:320px;overflow:auto;padding:16px;background:#e7dfd3;display:flex;flex-direction:column;gap:9px}
+.msg{max-width:84%;padding:10px 13px;border-radius:14px;line-height:1.45;white-space:pre-line;word-wrap:break-word}
+.bot{background:#fff;align-self:flex-start;border-top-left-radius:2px}.me{background:#d9fdd3;align-self:flex-end;border-top-right-radius:2px}
+.quick{display:flex;gap:7px;flex-wrap:wrap;padding:10px;background:#f0ebe2}.quick button{border:1px solid #0d6b60;color:#0d6b60;background:#fff;border-radius:999px;padding:7px 12px;font-weight:700}
+.chatrow{display:flex;gap:8px;padding:10px;background:#fff}.chatrow input{flex:1;min-width:0;padding:12px;border:1px solid #ccc;border-radius:999px;font:inherit}
+.room{border-radius:22px;overflow:hidden;box-shadow:0 8px 30px #0d2f2c22;background:#ddd}
+.wall{height:340px;background-size:cover;background-position:center;position:relative;transition:.4s}
+.wall:before{content:"";position:absolute;inset:auto 0 0;height:70px;background:linear-gradient(#0000,#3a2c1f88)}
+.sofa{position:absolute;left:50%;transform:translateX(-50%);bottom:26px;width:min(430px,82%);height:105px;background:#264653;border-radius:26px 26px 14px 14px;box-shadow:inset 0 -28px #1b3542,0 10px 20px #0005}
+.sofa:before,.sofa:after{content:"";position:absolute;top:-38px;width:44%;height:62px;background:#2f5a6b;border-radius:18px}.sofa:before{left:3%}.sofa:after{right:3%}
+.styles{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.styles button{border:3px solid transparent;border-radius:14px;padding:0;overflow:hidden;background:#fff;font-weight:800}.styles img{width:92px;height:66px;object-fit:cover;display:block}.styles button.on{border-color:#d9a441}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}.stat{background:#0d2f2c;color:#fff;border-radius:18px;padding:20px}.stat b{font-size:32px;display:block;color:#f2c96b}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.step{background:#fff;border-radius:18px;padding:18px;line-height:1.5}.step b{color:#0d6b60}
+.drawer{position:fixed;inset:0;background:#0008;z-index:80;display:none}.drawer.open{display:block}
+.panel{position:absolute;right:0;top:0;height:100%;width:min(430px,94vw);background:#fff;padding:20px;overflow:auto}
+.line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eee}.qty button{width:30px;height:30px;border-radius:50%;border:1px solid #0d6b60;background:#fff;font-weight:900}
+input,select,textarea{width:100%;padding:12px;border:1px solid #bbb;border-radius:12px;margin:6px 0 12px;font:inherit}
+.modal{position:fixed;inset:0;background:#0009;z-index:90;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:18px 10px}.modal.open{display:flex}
+.sheet{background:#fff;border-radius:22px;max-width:620px;width:100%;padding:24px}.wa{background:#e7dfd3;border-radius:16px;padding:16px;line-height:1.55;white-space:pre-line}
+.invoice{border:2px dashed #d9a441;border-radius:16px;padding:16px;line-height:1.6;white-space:pre-line;background:#fffdf6}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(90px);background:#0d2f2c;color:#fff;padding:13px 20px;border-radius:999px;z-index:120;transition:.3s;max-width:92vw;text-align:center;font-weight:700}.toast.show{transform:translateX(-50%)}
+footer{background:#0d2f2c;color:#fff;padding:34px 0;line-height:1.7}.small{font-size:13px;color:#6b7d78}
+@media(max-width:640px){nav{display:none}.hero{padding:38px 0 30px}.grid{grid-template-columns:1fr 1fr;gap:10px}.card img{height:135px}.card .in{padding:10px}.btn{padding:12px 15px}#msgs{height:300px}.wall{height:270px}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="wrap bar"><div class="logo"><b>DECO</b><span>CHOIX</span>.ma</div>
+<nav><a href="#produits">Produits</a><a href="#ia">Assistant IA</a><a href="#piece">Visualisation</a><a href="#suivi">Suivi</a><a href="#dashboard">Dashboard</a></nav>
+<div class="lang"><button id="lfr" class="on" onclick="setLang('fr')">FR</button><button id="len" onclick="setLang('en')">EN</button><button id="lar" onclick="setLang('ar')">عربي</button></div>
+<button class="cartbtn" onclick="openCart()">🛒 <span data-i="cart">Panier</span> (<span id="count">0</span>)</button></div></header>
+
+<div class="hero"><div class="wrap"><div class="eyebrow">CASABLANCA • TABLEAUX • PAPIER PEINT • STICKERS</div>
+<h1 data-i="h1">Votre mur, transformé. Commandé en 2 minutes, confirmé sur WhatsApp.</h1>
+<p data-i="hp">Démo pro préparée pour Decochoix : assistant IA qui répond aux clients, visualisation du design dans une pièce, panier, confirmation WhatsApp, facture automatique et suivi de commande.</p>
+<div class="cta"><a class="btn" href="#ia" data-i="talk">💬 Parler à l'IA</a><a class="btn alt" href="#produits" data-i="shop">Voir les produits</a><a class="btn alt" href="#piece" data-i="room">Visualiser dans ma pièce</a></div>
+<p class="small" style="color:#d8ece8">Service client réel : 0661 309059 • Instagram @decochoix.ma • Livraison offerte dès 800 dh (villes desservies, selon conditions du site)</p></div></div>
+
+<section id="ia"><div class="wrap"><h2 data-i="aiT">🤖 Assistant IA Decochoix</h2><p class="sub" data-i="aiS">Il répond en français aux prix, dimensions, livraison et paiement — puis confirme la commande sur WhatsApp. Essayez :</p>
+<div class="chatbox"><div class="chathead"><span>Decochoix Assistant</span><span>● en ligne (démo)</span></div>
+<div id="msgs"></div>
+<div class="quick">
+<button onclick="quick('Quels sont les prix ?')">💰 Prix</button>
+<button onclick="quick('Quelles dimensions pour le papier peint ?')">📐 Dimensions</button>
+<button onclick="quick('Livraison et paiement ?')">🚚 Livraison</button>
+<button onclick="quick('Je veux un papier peint enfant')">🧒 Chambre enfant</button>
+<button onclick="quick('Je veux commander')">🛒 Commander</button>
+<button onclick="quick('Parler à un humain')">👤 Humain</button></div>
+<div class="chatrow"><input id="chatin" placeholder="Écrivez votre question…" onkeydown="if(event.key==='Enter')sendChat()"><button class="btn teal" onclick="sendChat()">Envoyer</button></div></div></div></section>
+
+<section id="produits" style="background:#fff"><div class="wrap"><h2 data-i="prodT">Produits réels du site</h2>
+<p class="sub">Prix et images repris de decochoix.ma le 21/12/2026. Papier peint prêt à poser aux dimensions de votre mur.</p>
+<div class="filters"><button class="on" onclick="filterP('all',this)">Tout</button><button onclick="filterP('enfant',this)">Chambre enfant</button><button onclick="filterP('nouvelle',this)">Nouvelle collection</button></div>
+<div class="grid" id="grid"></div></div></section>
+
+<section id="piece"><div class="wrap"><h2>🎨 Visualisation IA dans votre pièce</h2>
+<p class="sub"><b>Simulation démo :</b> choisissez un design, il s'applique au mur du salon. En production, le client envoie la photo de sa pièce et l'IA génère le rendu sur son vrai mur.</p>
+<div class="room"><div class="wall" id="wall"><div class="sofa"></div></div></div>
+<div class="styles" id="styles"></div>
+<p><button class="btn teal" onclick="toast('Démo : en production, le client envoie la photo de sa pièce ici 📸')">📸 Envoyer la photo de ma pièce (démo)</button>
+<button class="btn ghost" onclick="addCurrent()">Ajouter ce design au panier</button></p></div></section>
+
+<section style="background:#fff"><div class="wrap"><h2>Comment ça marche</h2><div class="steps">
+<div class="step"><b>1. Le client discute</b><br>L'IA répond prix, dimensions, livraison, 24h/24, en FR / EN / AR.</div>
+<div class="step"><b>2. Il visualise</b><br>Le design est prévisualisé dans sa pièce avant l'achat.</div>
+<div class="step"><b>3. Il commande</b><br>Panier + paiement à la livraison, confirmation WhatsApp automatique.</div>
+<div class="step"><b>4. Vous suivez</b><br>Facture générée, commande dans le dashboard, relance panier abandonné.</div></div>
+<p style="margin-top:18px"><button class="btn ghost" onclick="abandoned()">▶ Simuler une relance panier abandonné</button></p>
+<div class="wa" id="abandon" style="display:none"></div></div></section>
+
+<section id="suivi"><div class="wrap"><h2>📦 Suivi de commande</h2><p class="sub">Entrez le numéro reçu après une commande démo (ex. DC-1001).</p>
+<div style="display:flex;gap:8px;max-width:520px;flex-wrap:wrap"><input id="trackin" placeholder="DC-1001" style="flex:1;min-width:180px;margin:0"><button class="btn teal" onclick="track()">Suivre</button></div>
+<div id="trackout" style="margin-top:14px"></div></div></section>
+
+<section id="dashboard" style="background:#fff"><div class="wrap"><h2>📊 Dashboard propriétaire (démo)</h2><p class="sub">Chaque commande démo ci-dessus met ces chiffres à jour en direct.</p>
+<div class="stats"><div class="stat"><b id="stOrders">0</b>Commandes démo</div><div class="stat"><b id="stRev">0 dh</b>Chiffre d'affaires démo</div><div class="stat"><b id="stCart">0</b>Articles au panier</div><div class="stat"><b>24/7</b>Assistant IA</div></div></div></section>
+
+<footer><div class="wrap"><b>DECOCHOIX.ma</b> — Tableaux, papier peint & stickers à votre choix, Casablanca.<br>
+Service client : 0661 309059 • Instagram : @decochoix.ma<br>
+<span class="small" style="color:#bcd">Démo réalisée par ZedKa Automation. Produits/prix/images réels du site ; chat, visualisation, confirmation, facture et suivi sont des simulations. Aucune commande réelle n'est envoyée.</span></div></footer>
+
+<div class="drawer" id="drawer"><div class="panel"><h2>Votre panier</h2><div id="cartlines"></div>
+<div class="line"><b>Sous-total</b><b id="subtotal">0 dh</b></div><div class="line"><span>Livraison</span><b id="ship">—</b></div><div class="line"><b>Total</b><b id="total">0 dh</b></div>
+<p class="small">Livraison offerte dès 800 dh (villes desservies). Paiement à la livraison ou virement ; 50% d'avance au-delà de 2000 dh (conditions du site).</p>
+<button class="btn" style="width:100%" onclick="openCheckout()">Commander (démo)</button>
+<button class="btn ghost" style="width:100%;margin-top:10px" onclick="closeCart()">Continuer mes achats</button></div></div>
+
+<div class="modal" id="checkout"><div class="sheet"><h2>Finaliser la commande (démo)</h2>
+<label>Nom complet</label><input id="cname" placeholder="Ex. Sara Benali">
+<label>Téléphone WhatsApp</label><input id="cphone" placeholder="06 XX XX XX XX">
+<label>Ville</label><input id="ccity" placeholder="Casablanca">
+<label>Adresse</label><input id="caddr" placeholder="Rue, quartier…">
+<label>Paiement</label><select id="cpay"><option>Paiement à la livraison</option><option>Virement bancaire</option></select>
+<button class="btn" style="width:100%" onclick="placeOrder()">Confirmer la commande</button>
+<button class="btn ghost" style="width:100%;margin-top:10px" onclick="closeModal('checkout')">Retour</button></div></div>
+
+<div class="modal" id="done"><div class="sheet"><h2>✅ Commande confirmée (simulation)</h2>
+<h3>Message WhatsApp envoyé au client</h3><div class="wa" id="waout"></div>
+<h3>Facture automatique</h3><div class="invoice" id="invout"></div>
+<p><button class="btn teal" onclick="downloadInvoice()">⬇ Télécharger la facture</button>
+<button class="btn ghost" onclick="closeModal('done')">Fermer</button></p></div></div>
+
+<div class="toast" id="toast"></div>
+<script>
+const CDN='https://decochoix.ma/cdn/shop/products/';
+const P=[
+{id:'WK073',name:'Papier peint enfants WK073',cat:'enfant',price:250,img:CDN+'hsgvqdb_290x290_crop_center.jpg?v=1625424760'},
+{id:'WK041',name:'Papier peint enfants WK041',cat:'enfant',price:250,img:CDN+'qgjsdhj_290x290_crop_center.jpg?v=1625824814'},
+{id:'WK040',name:'Papier peint enfants WK040',cat:'enfant',price:250,img:CDN+'qsgvdbh_290x290_crop_center.jpg?v=1629284989'},
+{id:'WLN033',name:'Papier peint enfants WLN033',cat:'enfant',price:250,img:CDN+'dsfcfvjn_290x290_crop_center.jpg?v=1597701963'},
+{id:'WK071',name:'Papier peint enfants WK071',cat:'enfant',price:250,img:CDN+'qgshdvb_290x290_crop_center.jpg?v=1625424727'},
+{id:'WK068',name:'Papier peint enfants WK068',cat:'enfant',price:250,img:CDN+'csqdgvh_290x290_crop_center.jpg?v=1625424680'},
+{id:'NC059',name:'Papier peint NC059 — Nouvelle Collection',cat:'nouvelle',price:250,old:295,img:CDN+'qsdgvhb_290x290_crop_center.jpg?v=1625424224',note:'Image illustrative de la collection'},
+{id:'NC056',name:'Papier peint NC056 — Nouvelle Collection',cat:'nouvelle',price:250,old:295,img:CDN+'qsdgvb_290x290_crop_center.jpg?v=1625424026',note:'Image illustrative de la collection'}];
+let cart={},orders=[],current=P[0],lastInvoice='';
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('fr-FR')+' dh';
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2800)}
+function renderProducts(cat='all'){$('grid').innerHTML=P.filter(p=>cat==='all'||p.cat===cat).map(p=>
+`<div class="card"><img src="${p.img}" alt="${p.name}" loading="lazy"><div class="in"><span class="tag">${p.cat==='enfant'?'CHAMBRE ENFANT':'NOUVELLE COLLECTION'}</span><b>${p.name}</b><span class="price">${fmt(p.price)} ${p.old?`<span class="old">${fmt(p.old)}</span>`:''}</span><span class="small">Prêt à poser, aux dimensions de votre mur${p.note?' • '+p.note:''}</span><button class="btn teal" onclick="addCart('${p.id}')">Ajouter au panier</button><button class="btn ghost" onclick="preview('${p.id}')">Visualiser</button></div></div>`).join('')}
+function filterP(c,b){document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderProducts(c)}
+function addCart(id){cart[id]=(cart[id]||0)+1;sync();toast('Ajouté au panier ✅')}
+function chQty(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];sync()}
+function totals(){let n=0,s=0;for(const id in cart){const p=P.find(x=>x.id===id);n+=cart[id];s+=p.price*cart[id]}const ship=s===0?0:(s>=800?0:49);return{n,s,ship,t:s+ship}}
+function sync(){const t=totals();$('count').textContent=t.n;$('stCart').textContent=t.n;
+$('cartlines').innerHTML=t.n?Object.keys(cart).map(id=>{const p=P.find(x=>x.id===id);return `<div class="line"><span>${p.name}<br><b>${fmt(p.price*cart[id])}</b></span><span class="qty"><button onclick="chQty('${id}',-1)">−</button> ${cart[id]} <button onclick="chQty('${id}',1)">+</button></span></div>`}).join(''):'<p>Votre panier est vide.</p>';
+$('subtotal').textContent=fmt(t.s);$('ship').textContent=t.s===0?'—':(t.ship===0?'Offerte 🎉':fmt(t.ship)+' (démo)');$('total').textContent=fmt(t.t)}
+function openCart(){$('drawer').classList.add('open');sync()}function closeCart(){$('drawer').classList.remove('open')}
+$('drawer').addEventListener('click',e=>{if(e.target.id==='drawer')closeCart()});
+function openCheckout(){if(!totals().n)return toast('Ajoutez d’abord un produit 🛒');closeCart();$('checkout').classList.add('open')}
+function closeModal(id){$(id).classList.remove('open')}
+function placeOrder(){const name=$('cname').value.trim(),phone=$('cphone').value.trim(),city=$('ccity').value.trim();
+if(!name||phone.replace(/\D/g,'').length<9||!city)return toast('Remplissez nom, téléphone et ville ⚠️');
+const t=totals(),num='DC-'+(1001+orders.length);
+const lines=Object.keys(cart).map(id=>{const p=P.find(x=>x.id===id);return `• ${p.name} × ${cart[id]} — ${fmt(p.price*cart[id])}`}).join('\n');
+orders.push({num,name,city,total:t.t,status:'Confirmée ✅'});
+$('waout').textContent=`Bonjour ${name} 👋\nMerci pour votre commande chez Decochoix !\n\nCommande ${num}\n${lines}\nLivraison : ${t.ship===0?'offerte':fmt(t.ship)}\nTotal à payer : ${fmt(t.t)} (${$('cpay').value})\nVille : ${city}\n\nRépondez OUI pour confirmer, ou NON pour annuler.`;
+lastInvoice=`FACTURE ${num} — DECOCHOIX.ma\nClient : ${name} (${phone})\n${lines}\nSous-total : ${fmt(t.s)}\nLivraison : ${t.ship===0?'offerte':fmt(t.ship)}\nTOTAL : ${fmt(t.t)}\nPaiement : ${$('cpay').value}`;
+$('invout').textContent=lastInvoice;cart={};sync();closeModal('checkout');$('done').classList.add('open');
+$('stOrders').textContent=orders.length;$('stRev').textContent=fmt(orders.reduce((a,o)=>a+o.total,0));$('trackin').value=num}
+function downloadInvoice(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lastInvoice],{type:'text/plain'}));a.download='facture-decochoix.txt';a.click();toast('Facture téléchargée ⬇')}
+function track(){const v=$('trackin').value.trim().toUpperCase();const o=orders.find(x=>x.num===v);
+$('trackout').innerHTML=o?`<div class="step"><b>${o.num}</b> — ${o.name}, ${o.city}<br>Total : ${fmt(o.total)}<br>Statut : ${o.status}<br>➡ Préparation ➡ Expédiée ➡ Livrée</div>`
+:`<div class="step">Commande <b>${v||'—'}</b> introuvable dans cette démo. Passez d’abord une commande démo, puis suivez son numéro ici.</div>`}
+function abandoned(){const t=totals();const e=$('abandon');e.style.display='block';
+e.textContent=t.n?`💬 Relance WhatsApp automatique (simulation, envoyée après 1h) :\n« Bonjour 👋 Vous avez laissé ${t.n} article(s) dans votre panier Decochoix (${fmt(t.s)}). Votre design est toujours disponible — finalisez ici, livraison offerte dès 800 dh. Une question sur les dimensions ? Répondez à ce message. »`
+:`💬 Relance panier abandonné (simulation) : ajoutez un produit au panier, puis cliquez à nouveau pour voir le message WhatsApp personnalisé.`}
+function preview(id){current=P.find(p=>p.id===id);$('wall').style.backgroundImage=`url('${current.img}')`;
+document.querySelectorAll('.styles button').forEach(b=>b.classList.toggle('on',b.dataset.id===id));
+document.getElementById('piece').scrollIntoView({behavior:'smooth'});toast('Design appliqué au mur 🎨 (simulation)')}
+function addCurrent(){addCart(current.id);openCart()}
+$('styles').innerHTML=P.map(p=>`<button data-id="${p.id}" onclick="preview('${p.id}')"><img src="${p.img}" alt="${p.name}">${p.id}</button>`).join('');
+$('wall').style.backgroundImage=`url('${P[0].img}')`;
+function bot(t){const d=document.createElement('div');d.className='msg bot';d.textContent=t;$('msgs').appendChild(d);$('msgs').scrollTop=1e6}
+function me(t){const d=document.createElement('div');d.className='msg me';d.textContent=t;$('msgs').appendChild(d);$('msgs').scrollTop=1e6}
+function answer(q){q=q.toLowerCase();
+if(/prix|combien|tarif|dh/.test(q))return `Nos papiers peints sont à 250 dh (ex. NC059 : 250 dh au lieu de 295 dh). Les tableaux modernes commencent à 449 dh selon le format. Livraison offerte dès 800 dh dans les villes desservies. Quel style cherchez-vous ?`;
+if(/dimension|taille|mesure|mur/.test(q))return `Le papier peint est prêt à poser, imprimé aux dimensions de votre mur. Donnez-moi largeur × hauteur (ex. 3,2 m × 2,5 m) et je vous confirme le prix exact.`;
+if(/livraison|paiement|payer|délai|delai/.test(q))return `Paiement à la livraison ou par virement. Livraison offerte dès 800 dh (villes desservies) ; au-delà de 2000 dh, 50% d'avance pour valider. Un agent vous appelle pour confirmer et fixer la livraison.`;
+if(/enfant|bébé|bebe|fille|garçon|garcon/.test(q))return `Pour une chambre d'enfant, regardez WK073, WK041 ou WLN033 — 250 dh, prêts à poser aux dimensions du mur. Cliquez « Visualiser » sur un produit pour le voir dans une pièce. Je vous l'ajoute au panier ?`;
+if(/command|acheter|panier/.test(q))return `Avec plaisir ! Choisissez un produit ci-dessous, ajoutez-le au panier, puis « Commander ». Vous recevrez la confirmation sur WhatsApp et la facture automatiquement.`;
+if(/humain|personne|appel|téléphone|telephone/.test(q))return `Bien sûr, je vous transfère à l'équipe Decochoix : service client 0661 309059 (9h–18h). Votre conversation et votre panier sont transmis avec le contexte.`;
+if(/bonjour|salut|salam/.test(q))return `Bonjour et bienvenue chez Decochoix 👋 Tableaux, papier peint et stickers à Casablanca. Vous cherchez pour quelle pièce ?`;
+return `Je peux vous aider sur les prix (papier peint 250 dh), les dimensions, la livraison et la commande. Dites-moi la pièce et le style que vous aimez, et je vous propose des designs.`}
+function quick(q){me(q);setTimeout(()=>bot(answer(q)),350)}
+function sendChat(){const v=$('chatin').value.trim();if(!v)return;$('chatin').value='';quick(v)}
+bot(`Bonjour et bienvenue chez Decochoix 👋\nJe suis l'assistant IA. Prix, dimensions, livraison, commande — posez votre question, ou touchez un bouton ci-dessous.`);
+const I={fr:{cart:'Panier',h1:'Votre mur, transformé. Commandé en 2 minutes, confirmé sur WhatsApp.',hp:'Démo pro préparée pour Decochoix : assistant IA, visualisation, panier, confirmation WhatsApp, facture et suivi.',talk:"💬 Parler à l'IA",shop:'Voir les produits',room:'Visualiser dans ma pièce',aiT:'🤖 Assistant IA Decochoix',aiS:'Il répond aux prix, dimensions, livraison et paiement. Essayez :',prodT:'Produits réels du site'},
+en:{cart:'Cart',h1:'Your wall, transformed. Ordered in 2 minutes, confirmed on WhatsApp.',hp:'Pro demo for Decochoix: AI assistant, room visualisation, cart, WhatsApp confirmation, invoice and tracking.',talk:'💬 Talk to the AI',shop:'See products',room:'Visualise in my room',aiT:'🤖 Decochoix AI Assistant',aiS:'Answers prices, sizes, delivery and payment. Try it:',prodT:'Real products from the site'},
+ar:{cart:'السلة',h1:'حائطك يتحول. اطلب في دقيقتين، والتأكيد عبر واتساب.',hp:'عرض تجريبي احترافي لديكوشوا: مساعد ذكاء اصطناعي، تصور في الغرفة، سلة، تأكيد واتساب، فاتورة وتتبع.',talk:'💬 تحدث مع الذكاء الاصطناعي',shop:'شاهد المنتجات',room:'تصور في غرفتي',aiT:'🤖 مساعد ديكوشوا الذكي',aiS:'يجيب عن الأسعار والمقاسات والتوصيل والدفع. جرّب:',prodT:'منتجات حقيقية من الموقع'}};
+function setLang(l){document.querySelectorAll('[data-i]').forEach(e=>e.textContent=I[l][e.dataset.i]);
+['fr','en','ar'].forEach(x=>$('l'+x).classList.toggle('on',x===l));document.documentElement.lang=l;
+document.body.dir=l==='ar'?'rtl':'ltr';toast(l==='fr'?'Français':l==='en'?'English':'العربية')}
+renderProducts();sync();
+</script></body></html>
