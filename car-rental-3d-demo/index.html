@@ -73,7 +73,7 @@ h1 em{font-style:italic;font-weight:400;color:var(--gold)}
 .hero-media{pointer-events:none;position:relative;z-index:1;padding:clamp(34px,5vw,64px) clamp(14px,4vw,56px) 8px}
 .hero-frame{position:relative;width:min(92%,920px);margin-inline:auto;aspect-ratio:16/9.4;overflow:hidden;border-radius:4px;background:#efe8d8}
 .hero-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;pointer-events:none}
-#heroImg{animation:slowZoom 9s ease-in-out infinite alternate}
+#heroImg{animation:slowZoom 9s ease-in-out infinite alternate;translate:var(--px,0) var(--py,0)}
 #heroImgTop{opacity:0;clip-path:inset(0 0 0 100%);transform:scale(1.14)}
 #heroImgTop.reveal-img{opacity:1;clip-path:inset(0 0 0 0);transform:scale(1);transition:clip-path 1.05s cubic-bezier(.7,0,.2,1),transform 1.4s cubic-bezier(.2,.8,.25,1),opacity .3s}
 @keyframes slowZoom{from{transform:scale(1.01)}to{transform:scale(1.09) translate(-.8%,-.6%)}}
@@ -247,6 +247,28 @@ footer b{font-family:var(--serif);font-size:1.3rem;letter-spacing:.2em;color:var
 }
 @media(max-width:380px){.lang button{padding:4px 5px;font-size:.66rem}.logo{font-size:1rem}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}#heroImgTop{display:none}.brands-track{transform:none}}
+
+/* ===== V3 Crazy-3D (UI UX Pro Max: Parallax Storytelling, Playfair+Inter, ink/gold/ivory) ===== */
+.hero{min-height:100svh;display:flex;align-items:center}
+.hero-bg{position:absolute;inset:-12% 0;z-index:0;pointer-events:none;overflow:hidden}
+.hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.13;filter:saturate(.85) sepia(.18);transform:scale(1.18);will-change:transform}
+.hero-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(253,250,243,.55),rgba(250,247,240,.25) 45%,var(--ivory) 96%)}
+.hero-giant{position:absolute;z-index:0;top:4%;left:50%;transform:translateX(-50%);font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(6rem,24vw,22rem);line-height:.85;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px rgba(161,98,7,.28);white-space:nowrap;pointer-events:none;user-select:none}
+.hero-grid{position:relative;z-index:2;width:100%}
+.hero-card{box-shadow:0 80px 140px -40px rgba(60,45,15,.5),0 30px 60px -30px rgba(161,98,7,.35)}
+.stage{perspective:1100px}
+.watermark{will-change:transform}
+.brands-track{will-change:transform}
+html.gsap-on .brands-track{animation:none}
+html.gsap-on .reveal{opacity:1;transform:none;transition:none}
+html.gsap-on .hero-top>*{animation:none}
+html.gsap-on .hero-card,html.gsap-on .cat,html.gsap-on .card{animation:none}
+.card .ph img{will-change:transform,clip-path}
+.scroll-cue{display:flex;align-items:center;gap:12px;margin-top:38px;font-size:.7rem;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--mut)}
+.scroll-cue i{display:block;width:56px;height:1px;background:var(--gold);transform-origin:left;animation:cue 2.2s cubic-bezier(.7,0,.2,1) infinite}
+@keyframes cue{0%{transform:scaleX(0)}45%{transform:scaleX(1)}100%{transform:scaleX(0);transform-origin:right}}
+@media(max-width:640px){.hero{min-height:auto}.hero-giant{font-size:clamp(5rem,30vw,9rem);top:1%}.hero-bg img{opacity:.1}}
+@media(prefers-reduced-motion:reduce){.hero-bg img{transform:none}.scroll-cue i{animation:none}}
 </style></head>
 <body>
 <header><div class="wrap nav">
@@ -254,13 +276,13 @@ footer b{font-family:var(--serif);font-size:1.3rem;letter-spacing:.2em;color:var
 <nav class="links"><a href="#categories" data-i="n1">Catégories</a><a href="#fleet" data-i="n2">Nos voitures</a><a href="#booking" data-i="n3">Réservation</a><a href="#services">Services</a><a href="#faq">FAQ</a></nav>
 <div class="lang"><button data-lang="fr" class="on">🇫🇷 FR</button><button data-lang="en">🇬🇧 EN</button><button data-lang="ar">🇸🇦 عربي</button></div>
 </div></header>
-<div class="hero"><div class="wrap hero-grid">
+<div class="hero"><div class="hero-bg" aria-hidden="true"><img src="assets/dacia-duster-location-casablanca.webp" alt="" fetchpriority="low"></div><div class="hero-giant" aria-hidden="true">Atlas</div><div class="wrap hero-grid">
 <div class="hero-top"><p class="eyebrow" data-i="eyebrow">Location de voitures · Casablanca</p>
 <h1 data-i="h1">La route du Maroc, <em>sans attendre.</em></h1>
 <p class="lead" data-i="lead">Économique, citadine, SUV ou confort : 12 modèles récents, réservation en quelques minutes, livraison à Casablanca ou à l'aéroport Mohammed V.</p>
 <div class="hero-row"><div class="from"><span data-i="from">À partir de</span> <b>250 MAD</b><span data-i="from2">/ jour · livraison aéroport disponible</span></div>
 <div class="cta"><a class="btn" href="#booking" data-i="cta1">Réserver maintenant</a><a class="btn ghost" href="#fleet" data-i="cta2">Voir les 12 voitures</a></div></div>
-<div class="stats"><div><b data-count="12">0</b><span data-i="s1">modèles</span></div><div><b data-count="4">0</b><span data-i="s2">catégories</span></div><div><b data-count="24" data-suffix="/7">0/7</b><span data-i="s3">assistance</span></div></div></div>
+<div class="scroll-cue" aria-hidden="true"><i></i>Scroll</div><div class="stats"><div><b data-count="12">0</b><span data-i="s1">modèles</span></div><div><b data-count="4">0</b><span data-i="s2">catégories</span></div><div><b data-count="24" data-suffix="/7">0/7</b><span data-i="s3">assistance</span></div></div></div>
 <div class="stage"><div class="hero-card" id="heroCard" data-cat="suv">
 <div class="hero-count"><b id="heroNum">07</b> / 12</div>
 <div class="hero-cat-tag" id="heroCatTag">SUV</div>
@@ -372,6 +394,8 @@ footer b{font-family:var(--serif);font-size:1.3rem;letter-spacing:.2em;color:var
 <div class="stickybar" id="stickyBar"><div><b id="stickyName">Dacia Duster</b><small id="stickyPrice">450 MAD / jour</small></div><a class="btn" href="#booking" data-i="cta1">Réserver maintenant</a></div>
 <footer><div class="wrap"><b>ATLAS <span style="font-style:italic;color:var(--gold)">Drive</span></b><span>— <span data-i="foot">Location de voitures à Casablanca, aéroport Mohammed V et environs. Économique, citadine, SUV et confort.</span></span></div></footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 const CARS=[
 {id:'logan',name:'Dacia Logan',cat:'eco',price:250,img:'dacia-logan-location-casablanca',spec:'Essence · Manuelle · 5 places',alt:'Dacia Logan en location économique à Casablanca'},
@@ -528,11 +552,11 @@ const card=$('#heroCard');
 let dragX=null,dragY=null,dragMoved=false;
 const tilt={rx:0,ry:0,trx:0,try_:0,raf:0};
 function tiltLoop(){tilt.rx+=(tilt.trx-tilt.rx)*.12;tilt.ry+=(tilt.try_-tilt.ry)*.12;
- card.style.transform='rotateY('+tilt.ry.toFixed(2)+'deg) rotateX('+tilt.rx.toFixed(2)+'deg)';
+ card.style.transform='rotateY('+tilt.ry.toFixed(2)+'deg) rotateX('+tilt.rx.toFixed(2)+'deg) scale(1.015)';
  if(Math.abs(tilt.trx-tilt.rx)>.05||Math.abs(tilt.try_-tilt.ry)>.05)tilt.raf=requestAnimationFrame(tiltLoop);
  else{tilt.raf=0;if(!tilt.trx&&!tilt.try_)card.style.transform='';}}
 function tiltTo(rx,ry){if(reduced)return;tilt.trx=rx;tilt.try_=ry;if(!tilt.raf)tilt.raf=requestAnimationFrame(tiltLoop);}
-function heroParallax(x,y){card.style.setProperty('--px',(-x*10)+'px');card.style.setProperty('--py',(-y*7)+'px');
+function heroParallax(x,y){card.style.setProperty('--px',(-x*22)+'px');card.style.setProperty('--py',(-y*14)+'px');
  card.style.setProperty('--gx',((x+.5)*100)+'%');card.style.setProperty('--gy',((y+.5)*100)+'%');
  card.style.setProperty('--glare-o','.45');}
 card.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.hero-arrow,button,a'))return;dragX=e.clientX;dragY=e.clientY;dragMoved=false;pauseAuto(15000);try{card.setPointerCapture(e.pointerId)}catch(_){}});
@@ -541,10 +565,10 @@ card.addEventListener('pointermove',e=>{if(e.target.closest&&e.target.closest('.
  const y=Math.max(-.5,Math.min(.5,(e.clientY-r.top)/r.height-.5));
  if(e.pointerType==='touch'&&dragX!==null){
   const dx=e.clientX-dragX,dy=e.clientY-dragY;
-  tiltTo(Math.max(-4,Math.min(4,-dy*.04)),Math.max(-7,Math.min(7,dx*.07)));
+  tiltTo(Math.max(-8,Math.min(8,-dy*.07)),Math.max(-13,Math.min(13,dx*.11)));
   heroParallax(x,y);
   if(Math.abs(dx)>70){dragMoved=true;selectCar((cur+(dx<0?1:11))%12);dragX=e.clientX;dragY=e.clientY;}
- }else{tiltTo(-y*7,x*12);heroParallax(x,y);}});
+ }else{tiltTo(-y*11,x*17);heroParallax(x,y);}});
 function endDrag(){dragX=null;dragY=null;tiltTo(0,0);card.style.setProperty('--glare-o','0');
  card.style.setProperty('--px','0px');card.style.setProperty('--py','0px');}
 card.addEventListener('pointerup',endDrag);
@@ -586,12 +610,56 @@ if(restored&&CARS[restored.car]){recent=Array.isArray(restored.recent)?restored.
 resetAuto();
 document.querySelectorAll('details').forEach(d=>{d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('details[open]').forEach(o=>{if(o!==d)o.open=false})})});
 
-/* Count-up stats + hero parallax */
-(function(){const els=document.querySelectorAll('[data-count]');
- if(reduced){els.forEach(el=>el.textContent=el.dataset.count+(el.dataset.suffix||''));}
- else els.forEach(el=>{const target=+el.dataset.count,suf=el.dataset.suffix||'',t0=performance.now(),dur=1400;
-  (function tick(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=Math.round(target*e)+suf;if(k<1)requestAnimationFrame(tick)})(t0);});
- if(!reduced){const stage=document.querySelector('.stage');let ticking=false;
-  addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{const y=Math.min(scrollY,600);stage.style.transform='translateY('+(y*.045)+'px)';ticking=false})},{passive:true});}
+/* V3 GSAP: layered parallax, scroll reveals, fleet entrance, marquee, counters */
+(function(){
+ const els=document.querySelectorAll('[data-count]');
+ const setFinal=()=>els.forEach(el=>el.textContent=el.dataset.count+(el.dataset.suffix||''));
+ if(reduced||!window.gsap||!window.ScrollTrigger){setFinal();return;}
+ document.documentElement.classList.add('gsap-on');
+ gsap.registerPlugin(ScrollTrigger);
+ const mm=gsap.matchMedia();
+ /* Hero intro: huge type + lines stagger */
+ gsap.from('.hero-giant',{yPercent:24,opacity:0,duration:1.4,ease:'expo.out'});
+ gsap.from('.hero-top > *',{y:56,opacity:0,duration:1.05,stagger:.11,ease:'expo.out',delay:.1,clearProps:'opacity'});
+ gsap.from('.stage',{y:90,rotateX:7,opacity:0,duration:1.25,ease:'expo.out',delay:.35,clearProps:'opacity,rotateX'});
+ /* Layered parallax scrub: bg scales, giant+h1 move opposite, card drifts */
+ gsap.to('.hero-bg img',{scale:1.42,yPercent:10,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+ gsap.to('.hero-giant',{xPercent:-16,yPercent:34,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+ gsap.fromTo('.hero-top',{y:0},{y:-70,immediateRender:false,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+ gsap.fromTo('.stage',{y:0},{y:56,immediateRender:false,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+ gsap.to('.watermark',{xPercent:-7,ease:'none',scrollTrigger:{trigger:'.hero-card',start:'top bottom',end:'bottom top',scrub:1}});
+ /* Counters */
+ els.forEach(el=>{const o={v:0},t=+el.dataset.count,suf=el.dataset.suffix||'';
+  gsap.to(o,{v:t,duration:1.6,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 92%',once:true},
+   onUpdate:()=>el.textContent=Math.round(o.v)+suf,onComplete:()=>el.textContent=t+suf});});
+ /* Marquee infinite + scroll-velocity skew */
+ const track=document.querySelector('.brands-track');
+ if(track){const loop=gsap.to(track,{xPercent:-50,duration:26,ease:'none',repeat:-1});
+  track.parentElement.addEventListener('pointerenter',()=>loop.pause());
+  track.parentElement.addEventListener('pointerleave',()=>loop.play());
+  ScrollTrigger.create({onUpdate:self=>{const sk=gsap.utils.clamp(-7,7,self.getVelocity()/-260);
+   gsap.to(track,{skewX:sk,duration:.35,overwrite:'auto'});}});}
+ /* Section reveals stagger (headings, rows, panels, faq) */
+ gsap.utils.toArray('section .wrap').forEach(w=>{
+  const kids=w.querySelectorAll('.sec-head,.cat,.step,.panel,details,.places span,.cta-panel,.filters');
+  if(!kids.length)return;
+  gsap.from(kids,{y:64,opacity:0,duration:.95,stagger:.09,ease:'expo.out',clearProps:'opacity',
+   scrollTrigger:{trigger:w,start:'top 84%',once:true}});});
+ /* Fleet: horizontal-feel entrance + image clip reveal, re-runs on filter re-render when visible */
+ let fleetSeen=false;
+ function animateFleet(){
+  const cards=document.querySelectorAll('#fleetGrid .card');if(!cards.length)return;
+  gsap.fromTo(cards,{x:i=>i%2?150:-150,y:44,opacity:0,rotateY:i=>i%2?-13:13},
+   {x:0,y:0,opacity:1,rotateY:0,duration:1,stagger:.1,ease:'expo.out',overwrite:'auto',clearProps:'opacity,x,y,rotateY'});
+  gsap.fromTo('#fleetGrid .card .ph img',{clipPath:'inset(0 0 100% 0)',scale:1.28},
+   {clipPath:'inset(0 0 0% 0)',scale:1,duration:1.15,stagger:.1,ease:'expo.out',overwrite:'auto',clearProps:'clipPath,scale'});}
+ const fg=document.getElementById('fleetGrid');
+ if(fg){new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){fleetSeen=true;animateFleet();ob.disconnect();}},{threshold:.12}).observe(fg);
+  new MutationObserver(()=>{if(fleetSeen&&fg.getBoundingClientRect().top<innerHeight)animateFleet();}).observe(fg,{childList:true});}
+ /* Booking panel 3D entrance */
+ gsap.from('#booking .panel',{y:80,rotateX:6,opacity:0,duration:1.1,ease:'expo.out',clearProps:'opacity,rotateX',
+  scrollTrigger:{trigger:'#booking',start:'top 78%',once:true}});
+ mm.add('(max-width:640px)',()=>{gsap.set('.hero-top,.stage',{clearProps:'transform'});});
+ addEventListener('load',()=>ScrollTrigger.refresh());
 })();
 </script></body></html>
