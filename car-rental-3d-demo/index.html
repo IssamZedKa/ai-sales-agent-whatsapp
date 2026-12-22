@@ -12,7 +12,8 @@
 <meta property="og:image" content="https://issamzedka.github.io/ai-sales-agent-whatsapp/car-rental-3d-demo/assets/dacia-duster-location-casablanca.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="assets/dacia-duster-location-casablanca.webp">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoRental","name":"Atlas Drive — Location de voitures Casablanca","url":"https://issamzedka.github.io/ai-sales-agent-whatsapp/car-rental-3d-demo/","areaServed":["Casablanca","Aéroport Mohammed V","Aïn Sebaâ","Maârif","Mohammedia"],"priceRange":"250-700 MAD"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoRental","name":"Atlas Drive — Location de voitures Casablanca","url":"https://issamzedka.github.io/ai-sales-agent-whatsapp/car-rental-3d-demo/","areaServed":["Casablanca","Aéroport Mohammed V","Aïn Sebaâ","Maârif","Mohammedia"],"priceRange":"250-700 MAD"}
+</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quels documents faut-il pour louer une voiture à Casablanca ?","acceptedAnswer":{"@type":"Answer","text":"Permis de conduire valide et pièce d'identité ou passeport. Conditions et caution confirmées avant réservation."}},{"@type":"Question","name":"Livrez-vous à l'aéroport Mohammed V ?","acceptedAnswer":{"@type":"Answer","text":"Oui, livraison et reprise à l'aéroport Mohammed V de Casablanca organisées à l'avance."}},{"@type":"Question","name":"Quels modèles proposez-vous ?","acceptedAnswer":{"@type":"Answer","text":"Dacia Logan, Sandero Stepway, Renault Clio 5, Hyundai Accent, Citroën C3, Peugeot 208, Dacia Duster, Hyundai Tucson, Volkswagen Golf 7, Golf 8, T-Roc et Toyota Corolla."}}]}</script>
 <style>
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#070b09;color:#eef5f0;line-height:1.6;overflow-x:hidden}
@@ -186,6 +187,45 @@ summary{color:var(--ink)}summary:after{color:var(--acc)}
 .continue{background:#e9f6ee;border-color:#bfe3cf;color:var(--ink)}
 footer{background:#fff;border-top:1px solid var(--line);color:var(--mut)}
 @media(max-width:900px){.stickybar{background:rgba(255,253,248,.96);border-color:#bfe3cf;color:var(--ink);box-shadow:0 18px 42px rgba(20,50,35,.22)}.stickybar small{color:var(--mut)}}
+
+/* Animations visibles 2026-12-22 */
+@keyframes kenburns{0%{transform:scale(1.04) translate(0,0)}50%{transform:scale(1.14) translate(-1.6%,-1.2%)}100%{transform:scale(1.04) translate(0,0)}}
+@keyframes heroIn{from{opacity:0;transform:translateX(56px) translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:translateY(22px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes floatShadow{0%,100%{box-shadow:0 30px 60px rgba(20,50,35,.16)}50%{box-shadow:0 46px 84px rgba(20,50,35,.26)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes gradMove{from{background-position:0% 50%}to{background-position:200% 50%}}
+@keyframes shine{0%{left:-80%}55%,100%{left:130%}}
+@keyframes iconBounce{0%,100%{transform:translateY(0)}35%{transform:translateY(-7px) scale(1.12)}65%{transform:translateY(2px)}}
+.hero{position:relative}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#0e7a45,#b6f09c,#f2c14e,#0e7a45);background-size:200% 100%;animation:gradMove 5s linear infinite}
+.hero-grid>div:first-child>*{animation:fadeUp .8s cubic-bezier(.2,.8,.25,1) both}
+.hero-grid>div:first-child>*:nth-child(2){animation-delay:.1s}.hero-grid>div:first-child>*:nth-child(3){animation-delay:.2s}
+.hero-grid>div:first-child>*:nth-child(4){animation-delay:.32s}.hero-grid>div:first-child>*:nth-child(5){animation-delay:.44s}
+.hero-grid>div:first-child>*:nth-child(6){animation-delay:.56s}
+.hero-card{animation:heroIn .95s cubic-bezier(.2,.8,.25,1) both,floatShadow 5s ease-in-out 1s infinite;will-change:transform}
+#heroImg{animation:kenburns 14s ease-in-out infinite;transform-origin:center 68%;will-change:transform}
+.hero-info h2{transition:opacity .3s}
+.thumbs button{animation:popIn .65s cubic-bezier(.2,.8,.25,1) both;animation-delay:var(--d,0ms)}
+.thumbs button:hover{transform:translateY(-5px) scale(1.05);opacity:1}
+.thumbs img{transition:transform .5s}.thumbs button:hover img{transform:scale(1.14)}
+.card{animation:popIn .7s cubic-bezier(.2,.8,.25,1) both;animation-delay:var(--d,0ms)}
+.card .ph{overflow:hidden}.card img{transition:transform .65s cubic-bezier(.2,.8,.25,1)}
+.card:hover img,.card:active img{transform:scale(1.13) rotate(-.6deg)}
+.cat{animation:popIn .7s cubic-bezier(.2,.8,.25,1) both;animation-delay:var(--d,0ms)}
+.cat:hover{transform:translateY(-8px)}
+.cat .ic{display:inline-block;transition:transform .3s}
+.cat:hover .ic,.cat.on .ic{animation:iconBounce .7s ease}
+.btn{position:relative;overflow:hidden}
+.btn:after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.8s ease-in-out infinite;pointer-events:none}
+.btn.ghost:after{animation:none}.btn.ghost:hover:after{animation:shine 1s ease}
+.brands{overflow:hidden;background:#fff;border-bottom:1px solid var(--line);padding:15px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.brands-track{display:flex;gap:54px;width:max-content;animation:marquee 26s linear infinite}
+.brands:hover .brands-track{animation-play-state:paused}
+.brands span{font-weight:900;letter-spacing:2.5px;text-transform:uppercase;color:#7d9484;font-size:1rem;white-space:nowrap}
+.brands span b{color:var(--acc)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}.brands-track{transform:none}}
 </style></head>
 <body>
 <header><div class="wrap nav">
@@ -199,7 +239,7 @@ footer{background:#fff;border-top:1px solid var(--line);color:var(--mut)}
 <p class="lead" data-i="lead">Économique, citadine, SUV ou confort : 12 modèles récents, réservation en quelques minutes, livraison à Casablanca ou à l'aéroport Mohammed V.</p>
 <div class="from"><span data-i="from">À partir de</span> <b>250 MAD</b><span data-i="from2">/ jour · livraison aéroport disponible</span></div>
 <div class="cta"><a class="btn" href="#booking" data-i="cta1">Réserver maintenant</a><a class="btn ghost" href="#fleet" data-i="cta2">Voir les 12 voitures</a></div>
-<div class="stats"><div><b>12</b><span data-i="s1">modèles</span></div><div><b>4</b><span data-i="s2">catégories</span></div><div><b>24/7</b><span data-i="s3">assistance</span></div></div></div>
+<div class="stats"><div><b data-count="12">0</b><span data-i="s1">modèles</span></div><div><b data-count="4">0</b><span data-i="s2">catégories</span></div><div><b data-count="24" data-suffix="/7">0/7</b><span data-i="s3">assistance</span></div></div></div>
 <div class="stage"><div class="hero-card" id="heroCard">
 <img id="heroImg" src="assets/dacia-duster-location-casablanca.webp" srcset="assets/dacia-duster-location-casablanca-800.webp 800w, assets/dacia-duster-location-casablanca.webp 1600w" sizes="(max-width:900px) 100vw,640px" width="1600" height="1095" alt="Dacia Duster en location à Casablanca — SUV Atlas Drive" fetchpriority="high">
 <div class="hero-info"><div><h2 id="heroName">Dacia Duster</h2><p id="heroSpec">SUV · Diesel · Manuelle · 5 places</p></div>
@@ -208,6 +248,7 @@ footer{background:#fff;border-top:1px solid var(--line);color:var(--mut)}
 </div></div>
 
 <div class="trust"><div class="wrap"><span>✈️ <i data-i="tr1" style="font-style:normal">Livraison aéroport Mohammed V</i></span><span>⚡ <i data-i="tr2" style="font-style:normal">Confirmation rapide</i></span><span>🧾 <i data-i="tr3" style="font-style:normal">Prix transparents par jour</i></span><span>💬 <i data-i="tr4" style="font-style:normal">Support FR · EN · عربي</i></span></div></div>
+<div class="brands" aria-label="Marques disponibles"><div class="brands-track"><span>Dacia <b>•</b></span><span>Renault <b>•</b></span><span>Hyundai <b>•</b></span><span>Citroën <b>•</b></span><span>Peugeot <b>•</b></span><span>Volkswagen <b>•</b></span><span>Toyota <b>•</b></span><span>Dacia <b>•</b></span><span>Renault <b>•</b></span><span>Hyundai <b>•</b></span><span>Citroën <b>•</b></span><span>Peugeot <b>•</b></span><span>Volkswagen <b>•</b></span><span>Toyota <b>•</b></span></div></div>
 <section id="categories"><div class="wrap reveal">
 <div class="sec-head"><p class="eyebrow" data-i="ce">Catégories</p><h2 class="title" data-i="ct">Choisissez votre catégorie</h2><p class="sub" data-i="cs">Quatre catégories claires, trois modèles chacune — du budget serré au confort premium.</p></div>
 <div class="cats" id="cats"></div></div></section>
@@ -334,18 +375,18 @@ let recent=[];
 function saveState(){try{localStorage.setItem('atlasDrive',JSON.stringify({car:cur,start:$('#bStart').value,end:$('#bEnd').value,del:$('#bDel').value,pay:(document.querySelector('input[name=pay]:checked')||{}).value||'delivery',recent}))}catch(e){}}
 function renderRelated(){const c=CARS[cur],rel=CARS.map((x,i)=>({...x,i})).filter(x=>x.cat===c.cat&&x.i!==cur);
  $('#related').classList.add('show');$('#relatedTitle').textContent=T[lang].related+' · '+CATS[c.cat][lang];
- $('#relatedGrid').innerHTML=rel.map(x=>'<article class="card" tabindex="0" onclick="selectCar('+x.i+')"><div class="ph"><img loading="lazy" width="800" height="533" src="'+src(x,1)+'" alt="'+x.alt+'"></div><div class="bd"><span class="badge">'+CATS[x.cat][lang]+'</span><h3>'+x.name+'</h3><p class="spec">'+x.spec+'</p><div class="row"><div class="p">'+x.price+' MAD <small>'+T[lang].perday+'</small></div><button class="res" onclick="event.stopPropagation();bookCar('+x.i+')">'+T[lang].reserve+'</button></div></div></article>').join('');
+ $('#relatedGrid').innerHTML=rel.map((x,xi)=>'<article style="--d:'+(xi*90)+'ms" class="card" tabindex="0" onclick="selectCar('+x.i+')"><div class="ph"><img loading="lazy" width="800" height="533" src="'+src(x,1)+'" alt="'+x.alt+'"></div><div class="bd"><span class="badge">'+CATS[x.cat][lang]+'</span><h3>'+x.name+'</h3><p class="spec">'+x.spec+'</p><div class="row"><div class="p">'+x.price+' MAD <small>'+T[lang].perday+'</small></div><button class="res" onclick="event.stopPropagation();bookCar('+x.i+')">'+T[lang].reserve+'</button></div></div></article>').join('');
  $('#recent').innerHTML=recent.length?'<span class="spec">'+T[lang].recent+' :</span>'+recent.map(i=>'<button onclick="selectCar('+i+')">'+CARS[i].name+'</button>').join(''):'';}
 function selectCar(i){recent=[i,...recent.filter(x=>x!==i)].slice(0,4);setHero(i);$('#bCar').value=i;
  $('#stickyName').textContent=CARS[i].name;$('#stickyPrice').textContent=CARS[i].price+' MAD '+T[lang].perday;
  renderFleet();renderRelated();calc();saveState();}
-function renderThumbs(){$('#thumbs').innerHTML=CARS.map((c,i)=>'<button aria-label="'+c.name+'" onclick="selectCar('+i+');pauseAuto(15000)"><img loading="lazy" width="104" height="64" src="'+src(c,1)+'" alt="'+c.alt+'"></button>').join('');}
-function renderCats(){$('#cats').innerHTML=Object.keys(CATS).map(k=>{const n=CARS.filter(c=>c.cat===k).length;
- return '<button class="cat'+(filter===k?' on':'')+'" onclick="setFilter(\''+k+'\')"><div class="ic">'+CATS[k].ic+'</div><h3>'+CATS[k][lang]+'</h3><p>'+CATS[k].d[lang]+'</p><b>'+n+' '+T[lang].models+'</b></button>'}).join('');}
+function renderThumbs(){$('#thumbs').innerHTML=CARS.map((c,i)=>'<button style="--d:'+(i*70)+'ms" aria-label="'+c.name+'" onclick="selectCar('+i+');pauseAuto(15000)"><img loading="lazy" width="104" height="64" src="'+src(c,1)+'" alt="'+c.alt+'"></button>').join('');}
+function renderCats(){$('#cats').innerHTML=Object.keys(CATS).map((k,ki)=>{const n=CARS.filter(c=>c.cat===k).length;
+ return '<button style="--d:'+(ki*110)+'ms" class="cat'+(filter===k?' on':'')+'" onclick="setFilter(\''+k+'\')"><div class="ic">'+CATS[k].ic+'</div><h3>'+CATS[k][lang]+'</h3><p>'+CATS[k].d[lang]+'</p><b>'+n+' '+T[lang].models+'</b></button>'}).join('');}
 function renderFilters(){const ks=['all',...Object.keys(CATS)];
  $('#filters').innerHTML=ks.map(k=>'<button class="'+(filter===k?'on':'')+'" onclick="setFilter(\''+k+'\')">'+(k==='all'?T[lang].all+' (12)':CATS[k][lang]+' ('+CARS.filter(c=>c.cat===k).length+')')+'</button>').join('');}
 function renderFleet(){const list=CARS.map((c,i)=>({...c,i})).filter(c=>filter==='all'||c.cat===filter);
- $('#fleetGrid').innerHTML=list.map(c=>'<article class="card'+(c.i===cur?' sel':'')+'" tabindex="0" onclick="selectCar('+c.i+')" onkeydown="if(event.key===\'Enter\')selectCar('+c.i+')"><div class="ph"><img loading="lazy" width="800" height="533" src="'+src(c,1)+'" srcset="'+src(c,1)+' 800w, '+src(c)+' 1600w" sizes="(max-width:560px) 100vw,400px" alt="'+c.alt+'"></div><div class="bd"><span class="badge">'+CATS[c.cat][lang]+'</span><h3>'+c.name+'</h3><p class="spec">'+c.spec+'</p><div class="row"><div class="p">'+c.price+' MAD <small>'+T[lang].perday+'</small></div><button class="res" onclick="bookCar('+c.i+')">'+T[lang].reserve+'</button></div></div></article>').join('');}
+ $('#fleetGrid').innerHTML=list.map((c,ci)=>'<article style="--d:'+(ci*80)+'ms" class="card'+(c.i===cur?' sel':'')+'" tabindex="0" onclick="selectCar('+c.i+')" onkeydown="if(event.key===\'Enter\')selectCar('+c.i+')"><div class="ph"><img loading="lazy" width="800" height="533" src="'+src(c,1)+'" srcset="'+src(c,1)+' 800w, '+src(c)+' 1600w" sizes="(max-width:560px) 100vw,400px" alt="'+c.alt+'"></div><div class="bd"><span class="badge">'+CATS[c.cat][lang]+'</span><h3>'+c.name+'</h3><p class="spec">'+c.spec+'</p><div class="row"><div class="p">'+c.price+' MAD <small>'+T[lang].perday+'</small></div><button class="res" onclick="bookCar('+c.i+')">'+T[lang].reserve+'</button></div></div></article>').join('');}
 function setFilter(k){filter=k;renderCats();renderFilters();renderFleet();
  if(k!=='all')document.getElementById('fleet').scrollIntoView({behavior:'smooth'});}
 function bookCar(i){pauseAuto(20000);selectCar(i);document.getElementById('booking').scrollIntoView({behavior:reduced?'auto':'smooth'});}
@@ -416,4 +457,13 @@ if(restored&&CARS[restored.car]){recent=Array.isArray(restored.recent)?restored.
  selectCar(restored.car);}else selectCar(6);
 resetAuto();
 document.querySelectorAll('details').forEach(d=>{d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('details[open]').forEach(o=>{if(o!==d)o.open=false})})});
+
+/* Count-up stats + hero parallax */
+(function(){const els=document.querySelectorAll('[data-count]');
+ if(reduced){els.forEach(el=>el.textContent=el.dataset.count+(el.dataset.suffix||''));}
+ else els.forEach(el=>{const target=+el.dataset.count,suf=el.dataset.suffix||'',t0=performance.now(),dur=1400;
+  (function tick(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=Math.round(target*e)+suf;if(k<1)requestAnimationFrame(tick)})(t0);});
+ if(!reduced){const stage=document.querySelector('.stage');let ticking=false;
+  addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{const y=Math.min(scrollY,600);stage.style.transform='translateY('+(y*.045)+'px)';ticking=false})},{passive:true});}
+})();
 </script></body></html>
