@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas Drive — Location de voitures premium à Casablanca | Car Rental 3D Demo</title>
+<meta name="description" content="Démo premium de location de voitures à Casablanca : flotte Economy, SUV et Luxury, prix démo en MAD/jour, réservation interactive et livraison aéroport.">
+<meta name="keywords" content="location voiture Casablanca, car rental Casablanca, SUV Casablanca, voiture luxe Maroc, Atlas Drive">
+<meta property="og:title" content="Atlas Drive — Car Rental 3D Casablanca">
+<meta property="og:description" content="Premium interactive car rental demo with 3D hero, fleet filters and booking calculator.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#06110d">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#06110d;color:#f4fff8;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}
+.wrap{width:min(1180px,calc(100% - 32px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(6,17,13,.82);backdrop-filter:blur(16px);border-bottom:1px solid #ffffff1c}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;flex-wrap:wrap}
+.logo{font-weight:900;letter-spacing:.04em;font-size:22px}.logo span{color:#b7ff5c}
+.links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:#d8f5e3}
+.lang{display:flex;gap:6px}.lang button{border:1px solid #ffffff33;background:#ffffff10;color:#fff;border-radius:999px;padding:7px 10px;cursor:pointer}.lang button.active{background:#b7ff5c;color:#07130d;font-weight:800}
+.hero{position:relative;min-height:92svh;display:grid;align-items:center;overflow:hidden;background:radial-gradient(900px 500px at 80% 20%,#14532d88,transparent 60%),radial-gradient(700px 420px at 10% 80%,#0ea5e955,transparent 60%),linear-gradient(160deg,#06110d,#0a1f16 55%,#04100c)}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.heroGrid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;padding:64px 0}
+.eyebrow{color:#b7ff5c;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(42px,7vw,84px);line-height:.95;margin:14px 0}h1 em{color:#b7ff5c;font-style:normal}
+.lead{font-size:clamp(16px,2vw,20px);line-height:1.6;color:#dff7e8;max-width:620px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{border:0;border-radius:999px;padding:14px 22px;font-weight:900;cursor:pointer;background:#b7ff5c;color:#07130d;box-shadow:0 18px 40px #b7ff5c33}.btn.ghost{background:#ffffff12;color:#fff;border:1px solid #ffffff33;box-shadow:none}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.stat{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:18px;padding:14px 16px;min-width:128px}.stat b{font-size:24px;display:block}.stat small{color:#bfe9cf}
+.glass{background:linear-gradient(160deg,#ffffff1c,#ffffff08);border:1px solid #ffffff2b;border-radius:28px;padding:22px;backdrop-filter:blur(18px);box-shadow:0 30px 80px #0008}
+.glass h2{margin:0 0 6px}.muted{color:#c9ecd6;line-height:1.55}
+label{display:block;font-size:13px;font-weight:800;margin:14px 0 7px;color:#eafff1}
+input,select{width:100%;border:1px solid #ffffff2e;background:#07130dcc;color:#fff;border-radius:14px;padding:13px 14px;min-width:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.check{display:flex;gap:10px;align-items:center;margin-top:14px}.check input{width:auto}
+.summary{margin-top:16px;background:#b7ff5c14;border:1px solid #b7ff5c55;border-radius:18px;padding:16px;line-height:1.65}.summary b{color:#b7ff5c}
+section{padding:78px 0}.sectionHead{display:flex;justify-content:space-between;gap:20px;align-items:end;flex-wrap:wrap;margin-bottom:26px}
+h2.title{font-size:clamp(32px,5vw,54px);margin:8px 0;line-height:1.05}
+.filters{display:flex;gap:10px;flex-wrap:wrap}.filters button{border:1px solid #ffffff2e;background:#ffffff0d;color:#fff;padding:11px 16px;border-radius:999px;cursor:pointer;font-weight:800}.filters button.active{background:#b7ff5c;color:#07130d}
+.fleet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:linear-gradient(165deg,#10251b,#081711);border:1px solid #ffffff1d;border-radius:26px;overflow:hidden;transition:transform .35s,border-color .35s}.card:hover{transform:translateY(-6px);border-color:#b7ff5c88}
+.carArt{height:190px;display:grid;place-items:center;background:radial-gradient(420px 180px at 50% 20%,#ffffff2b,transparent),linear-gradient(150deg,#123524,#06110d)}
+.carArt svg{width:min(88%,340px);height:auto;filter:drop-shadow(0 24px 24px #000a)}
+.cardBody{padding:20px}.tag{display:inline-block;background:#b7ff5c1d;color:#b7ff5c;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:900}
+.card h3{margin:12px 0 6px;font-size:23px}.specs{color:#c9ecd6;line-height:1.6;font-size:14px}
+.price{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}.price b{font-size:24px}.price small{color:#bfe9cf}
+.reserve{border:0;background:#b7ff5c;color:#07130d;font-weight:900;border-radius:999px;padding:11px 16px;cursor:pointer}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.tile{background:#0c1d15;border:1px solid #ffffff1a;border-radius:24px;padding:24px}.tile .icon{font-size:34px}.tile p{color:#c9ecd6;line-height:1.65}
+details{background:#0c1d15;border:1px solid #ffffff1a;border-radius:18px;padding:18px 20px;margin:12px 0}summary{cursor:pointer;font-weight:900}details p{color:#c9ecd6;line-height:1.65}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
+footer{padding:34px 0;border-top:1px solid #ffffff1a;color:#bfe9cf}
+[dir=rtl] .links,[dir=rtl] .cta,[dir=rtl] .filters{flex-direction:row-reverse}
+@media(max-width:900px){.heroGrid,.fleet,.grid3{grid-template-columns:1fr}.hero{min-height:auto}.links{display:none}.row{grid-template-columns:1fr}.stat{flex:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoRental","name":"Atlas Drive Demo","areaServed":"Casablanca","description":"Premium car rental demo in Casablanca"}</script>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#top">ATLAS<span>DRIVE</span></a>
+<nav class="links">
+<a href="#fleet" data-fr="Flotte" data-en="Fleet" data-ar="الأسطول">Flotte</a>
+<a href="#booking" data-fr="Réservation" data-en="Booking" data-ar="الحجز">Réservation</a>
+<a href="#services" data-fr="Services" data-en="Services" data-ar="الخدمات">Services</a>
+<a href="#faq">FAQ</a>
+</nav>
+<div class="lang" aria-label="Language">
+<button type="button" data-lang="fr" class="active">🇫🇷 FR</button>
+<button type="button" data-lang="en">🇬🇧 EN</button>
+<button type="button" data-lang="ar">🇸🇦 عربي</button>
+</div>
+</div></header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+<canvas id="scene" aria-label="Interactive 3D car scene"></canvas>
+<div class="wrap heroGrid">
+<div>
+<div class="eyebrow" data-fr="Casablanca • Premium • 3D" data-en="Casablanca • Premium • 3D" data-ar="الدار البيضاء • فاخر • ثلاثي الأبعاد">Casablanca • Premium • 3D</div>
+<h1><span data-fr="Conduisez" data-en="Drive" data-ar="قد">Conduisez</span> <em data-fr="Casablanca" data-en="Casablanca" data-ar="الدار البيضاء">Casablanca</em><br><span data-fr="en premium." data-en="in premium style." data-ar="بأسلوب فاخر.">en premium.</span></h1>
+<p class="lead" data-fr="Location de voitures moderne avec flotte Economy, SUV et Luxury, livraison rapide et réservation claire. Prix démo en MAD/jour." data-en="Modern car rental with Economy, SUV and Luxury fleets, fast delivery and clear booking. Demo prices in MAD/day." data-ar="كراء سيارات عصري بأسطول اقتصادي وSUV وفاخر، توصيل سريع وحجز واضح. أثمنة تجريبية بالدرهم/اليوم.">Location de voitures moderne avec flotte Economy, SUV et Luxury, livraison rapide et réservation claire. Prix démo en MAD/jour.</p>
+<div class="cta">
+<a class="btn" href="#fleet" data-fr="Voir la flotte" data-en="View fleet" data-ar="شوف الأسطول">Voir la flotte</a>
+<a class="btn ghost" href="#booking" data-fr="Calculer ma location" data-en="Calculate my rental" data-ar="احسب الكراء">Calculer ma location</a>
+</div>
+<div class="stats">
+<div class="stat"><b>6+</b><small data-fr="modèles démo" data-en="demo models" data-ar="نماذج تجريبية">modèles démo</small></div>
+<div class="stat"><b>24/7</b><small data-fr="assistance" data-en="support" data-ar="مساعدة">assistance</small></div>
+<div class="stat"><b>MAD</b><small data-fr="prix / jour" data-en="price / day" data-ar="الثمن / اليوم">prix / jour</small></div>
+</div>
+</div>
+
+<div class="glass" id="booking">
+<h2 data-fr="Réservation démo" data-en="Demo booking" data-ar="حجز تجريبي">Réservation démo</h2>
+<p class="muted" data-fr="Choisissez une voiture et vos dates. Aucun paiement réel." data-en="Choose a car and dates. No real payment." data-ar="اختار سيارة والتواريخ. بدون أداء حقيقي.">Choisissez une voiture et vos dates. Aucun paiement réel.</p>
+<label for="carSelect" data-fr="Voiture" data-en="Car" data-ar="السيارة">Voiture</label>
+<select id="carSelect"></select>
+<div class="row">
+<div><label for="startDate" data-fr="Départ" data-en="Pickup" data-ar="الاستلام">Départ</label><input id="startDate" type="date"></div>
+<div><label for="endDate" data-fr="Retour" data-en="Return" data-ar="الإرجاع">Retour</label><input id="endDate" type="date"></div>
+</div>
+<label class="check"><input id="delivery" type="checkbox"> <span data-fr="Livraison aéroport / hôtel (+100 MAD démo)" data-en="Airport / hotel delivery (+100 MAD demo)" data-ar="توصيل المطار / الفندق (+100 درهم تجريبي)">Livraison aéroport / hôtel (+100 MAD démo)</span></label>
+<button class="btn" id="calcBtn" type="button" style="width:100%;margin-top:18px" data-fr="Calculer le total" data-en="Calculate total" data-ar="احسب المجموع">Calculer le total</button>
+<div class="summary" id="summary" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<section id="fleet"><div class="wrap">
+<div class="sectionHead reveal">
+<div><div class="eyebrow" data-fr="Notre flotte" data-en="Our fleet" data-ar="أسطولنا">Notre flotte</div>
+<h2 class="title" data-fr="Choisissez votre style" data-en="Choose your style" data-ar="اختار الأسلوب ديالك">Choisissez votre style</h2></div>
+<div class="filters" id="filters">
+<button type="button" data-filter="all" class="active" data-fr="Toutes" data-en="All" data-ar="الكل">Toutes</button>
+<button type="button" data-filter="Economy">Economy</button>
+<button type="button" data-filter="SUV">SUV</button>
+<button type="button" data-filter="Luxury">Luxury</button>
+</div></div>
+<div class="fleet" id="fleetGrid"></div>
+</div></section>
+
+<section id="services" style="background:#081711"><div class="wrap">
+<div class="eyebrow reveal" data-fr="Pourquoi nous" data-en="Why us" data-ar="علاش حنا">Pourquoi nous</div>
+<h2 class="title reveal" data-fr="Simple, rapide, premium" data-en="Simple, fast, premium" data-ar="بسيط، سريع، فاخر">Simple, rapide, premium</h2>
+<div class="grid3">
+<article class="tile reveal"><div class="icon">✈️</div><h3 data-fr="Livraison aéroport" data-en="Airport delivery" data-ar="توصيل المطار">Livraison aéroport</h3><p data-fr="Récupérez votre voiture à l’aéroport Mohammed V ou à votre hôtel à Casablanca." data-en="Pick up your car at Mohammed V Airport or your Casablanca hotel." data-ar="استلم سيارتك في مطار محمد الخامس أو فندقك في الدار البيضاء.">Récupérez votre voiture à l’aéroport Mohammed V ou à votre hôtel à Casablanca.</p></article>
+<article class="tile reveal"><div class="icon">🛡️</div><h3 data-fr="Assurance claire" data-en="Clear insurance" data-ar="تأمين واضح">Assurance claire</h3><p data-fr="Options d’assurance expliquées avant la réservation, sans surprises cachées." data-en="Insurance options explained before booking, with no hidden surprises." data-ar="خيارات التأمين مشروحة قبل الحجز، بدون مفاجآت مخفية.">Options d’assurance expliquées avant la réservation, sans surprises cachées.</p></article>
+<article class="tile reveal"><div class="icon">💬</div><h3 data-fr="Support rapide" data-en="Fast support" data-ar="دعم سريع">Support rapide</h3><p data-fr="Confirmation rapide et assistance pendant toute la durée de location." data-en="Fast confirmation and support throughout your rental." data-ar="تأكيد سريع ومساعدة طوال مدة الكراء.">Confirmation rapide et assistance pendant toute la durée de location.</p></article>
+</div></div></section>
+
+<section id="faq"><div class="wrap">
+<div class="eyebrow reveal">FAQ</div>
+<h2 class="title reveal" data-fr="Questions fréquentes" data-en="Frequent questions" data-ar="أسئلة شائعة">Questions fréquentes</h2>
+<details class="reveal"><summary data-fr="Les prix sont-ils réels ?" data-en="Are prices real?" data-ar="واش الأثمنة حقيقية؟">Les prix sont-ils réels ?</summary><p data-fr="Non, ce sont des prix démo en MAD/jour pour présenter le design et le calcul." data-en="No, these are demo MAD/day prices to present the design and calculator." data-ar="لا، هادو أثمنة تجريبية بالدرهم/اليوم لعرض التصميم والحساب.">Non, ce sont des prix démo en MAD/jour pour présenter le design et le calcul.</p></details>
+<details class="reveal"><summary data-fr="Puis-je réserver en ligne ?" data-en="Can I book online?" data-ar="واش نقدر نحجز أونلاين؟">Puis-je réserver en ligne ?</summary><p data-fr="Cette démo calcule le total seulement. La version client peut connecter WhatsApp, paiement et gestion des disponibilités." data-en="This demo only calculates the total. A client version can connect WhatsApp, payment and availability management." data-ar="هاد الديمو كيحسب المجموع فقط. نسخة العميل تقدر تربط واتساب والأداء وتدبير التوفر.">Cette démo calcule le total seulement. La version client peut connecter WhatsApp, paiement et gestion des disponibilités.</p></details>
+<details class="reveal"><summary data-fr="Quels documents faut-il ?" data-en="What documents are needed?" data-ar="شنو الوثائق المطلوبة؟">Quels documents faut-il ?</summary><p data-fr="En général : permis de conduire valide, pièce d’identité ou passeport, et caution selon la catégorie." data-en="Usually: valid driving licence, ID or passport, and a deposit depending on category." data-ar="عادة: رخصة سياقة صالحة، بطاقة هوية أو جواز سفر، وضمان حسب الفئة.">En général : permis de conduire valide, pièce d’identité ou passeport, et caution selon la catégorie.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap">Atlas Drive — <span data-fr="Démo premium de location de voitures à Casablanca. Prix démo uniquement." data-en="Premium car rental demo in Casablanca. Demo prices only." data-ar="ديمو فاخر لكراء السيارات في الدار البيضاء. أثمنة تجريبية فقط.">Démo premium de location de voitures à Casablanca. Prix démo uniquement.</span></div></footer>
+
+<script>
+const cars=[
+{name:"Dacia Logan",cat:"Economy",price:250,seats:5,bags:2,gear:"Manuelle",hue:145},
+{name:"Hyundai Accent",cat:"Economy",price:320,seats:5,bags:2,gear:"Automatique",hue:200},
+{name:"Dacia Duster",cat:"SUV",price:450,seats:5,bags:3,gear:"Manuelle",hue:32},
+{name:"Hyundai Tucson",cat:"SUV",price:650,seats:5,bags:4,gear:"Automatique",hue:265},
+{name:"Mercedes Classe C",cat:"Luxury",price:1200,seats:5,bags:3,gear:"Automatique",hue:210},
+{name:"Range Rover Evoque",cat:"Luxury",price:1600,seats:5,bags:4,gear:"Automatique",hue:350}
+];
+let lang="fr";
+const words={
+fr:{day:"jour",days:"jours",total:"Total démo",deposit:"Caution estimée",delivery:"Livraison",reserve:"Réserver",perDay:"MAD / jour",seats:"places",bags:"bagages",invalid:"Choisissez des dates valides : le retour doit être après le départ."},
+en:{day:"day",days:"days",total:"Demo total",deposit:"Estimated deposit",delivery:"Delivery",reserve:"Reserve",perDay:"MAD / day",seats:"seats",bags:"bags",invalid:"Choose valid dates: return must be after pickup."},
+ar:{day:"يوم",days:"أيام",total:"المجموع التجريبي",deposit:"الضمان التقديري",delivery:"التوصيل",reserve:"احجز",perDay:"درهم / اليوم",seats:"مقاعد",bags:"حقائب",invalid:"اختار تواريخ صحيحة: الإرجاع خاصو يكون بعد الاستلام."}
+};
+function carSVG(hue,suv){
+ const body=suv?"M18 118 L42 76 Q48 64 68 62 L112 58 Q142 34 188 34 L258 38 Q302 44 330 78 L356 92 Q382 100 384 118 L380 136 L344 136 A34 34 0 0 0 276 136 L126 136 A34 34 0 0 0 58 136 L22 136 Z":"M14 122 L58 92 Q96 82 132 78 Q168 46 224 48 Q286 52 326 86 L366 100 Q388 108 386 126 L380 138 L344 138 A34 34 0 0 0 276 138 L126 138 A34 34 0 0 0 58 138 L20 138 Z";
+ return `<svg viewBox="0 0 400 180" role="img" aria-label="Car illustration"><defs><linearGradient id="g${hue}" x1="0" x2="1"><stop offset="0" stop-color="hsl(${hue} 85% 62%)"/><stop offset="1" stop-color="hsl(${hue+45} 90% 42%)"/></linearGradient></defs><ellipse cx="200" cy="150" rx="170" ry="16" fill="#000" opacity=".45"/><path d="${body}" fill="url(#g${hue})"/><path d="M132 78 Q168 52 218 54 L218 78 Z M232 54 Q278 58 308 84 L232 84 Z" fill="#dff7ff" opacity=".88"/><circle cx="92" cy="138" r="30" fill="#07130d"/><circle cx="92" cy="138" r="15" fill="#d9f99d"/><circle cx="310" cy="138" r="30" fill="#07130d"/><circle cx="310" cy="138" r="15" fill="#d9f99d"/><rect x="354" y="104" width="28" height="9" rx="4" fill="#fef08a"/></svg>`;
+}
+function renderFleet(filter="all"){
+ const grid=document.getElementById("fleetGrid");
+ grid.innerHTML=cars.filter(c=>filter==="all"||c.cat===filter).map(c=>{
+  const i=cars.indexOf(c),w=words[lang];
+  return `<article class="card reveal visible"><div class="carArt">${carSVG(c.hue,c.cat!=="Economy")}</div><div class="cardBody"><span class="tag">${c.cat}</span><h3>${c.name}</h3><div class="specs">👥 ${c.seats} ${w.seats} • 🧳 ${c.bags} ${w.bags}<br>⚙️ ${c.gear} • ❄️ A/C</div><div class="price"><div><b>${c.price}</b> <small>${w.perDay}</small></div><button class="reserve" type="button" onclick="chooseCar(${i})">${w.reserve}</button></div></div></article>`;
+ }).join("");
+}
+function fillSelect(){
+ const s=document.getElementById("carSelect"),old=s.value;
+ s.innerHTML=cars.map((c,i)=>`<option value="${i}">${c.name} — ${c.price} MAD/${words[lang].day}</option>`).join("");
+ if(old)s.value=old;
+}
+function chooseCar(i){
+ document.getElementById("carSelect").value=String(i);
+ calculate();
+ document.getElementById("booking").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+}
+function calculate(){
+ const car=cars[Number(document.getElementById("carSelect").value||0)];
+ const start=new Date(document.getElementById("startDate").value+"T12:00:00");
+ const end=new Date(document.getElementById("endDate").value+"T12:00:00");
+ const days=Math.round((end-start)/86400000);
+ const box=document.getElementById("summary"),w=words[lang];
+ if(!car||!isFinite(days)||days<1){box.textContent=w.invalid;return;}
+ const delivery=document.getElementById("delivery").checked?100:0;
+ const total=car.price*days+delivery;
+ const deposit=Math.round(total*0.2);
+ box.innerHTML=`<b>${car.name}</b><br>${days} ${days===1?w.day:w.days} × ${car.price} MAD${delivery?`<br>${w.delivery}: 100 MAD`:""}<br>${w.total}: <b>${total.toLocaleString()} MAD</b><br>${w.deposit}: ${deposit.toLocaleString()} MAD`;
+}
+function setLang(next){
+ lang=next;
+ document.documentElement.lang=next;
+ document.documentElement.dir=next==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-fr]").forEach(el=>{el.textContent=el.dataset[next]||el.dataset.fr;});
+ document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("active",b.dataset.lang===next));
+ fillSelect();renderFleet(document.querySelector("#filters .active").dataset.filter);calculate();
+}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+document.querySelectorAll("#filters button").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll("#filters button").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderFleet(b.dataset.filter);
+}));
+["carSelect","startDate","endDate","delivery"].forEach(id=>document.getElementById(id).addEventListener("change",calculate));
+document.getElementById("calcBtn").addEventListener("click",calculate);
+(function initDates(){
+ const fmt=d=>d.toISOString().slice(0,10),now=new Date(),start=new Date(now.getTime()+86400000),end=new Date(now.getTime()+4*86400000);
+ const s=document.getElementById("startDate"),e=document.getElementById("endDate");
+ s.min=fmt(now);e.min=fmt(start);s.value=fmt(start);e.value=fmt(end);
+})();
+fillSelect();renderFleet();calculate();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("visible")}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+/* Interactive canvas 3D: rotating wireframe car, road grid and particles */
+(function(){
+ const canvas=document.getElementById("scene"),ctx=canvas.getContext("2d");
+ if(!ctx)return;
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let W=0,H=0,mx=.35,my=.15,t=0;
+ function resize(){const r=canvas.parentElement.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;canvas.width=W*d;canvas.height=H*d;ctx.setTransform(d,0,0,d,0,0);}
+ resize();addEventListener("resize",resize);
+ canvas.parentElement.addEventListener("pointermove",e=>{const r=canvas.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;});
+ const pts=[];
+ function box(cx,cy,cz,sx,sy,sz){const v=[];for(const x of[-1,1])for(const y of[-1,1])for(const z of[-1,1])v.push([cx+x*sx,cy+y*sy,cz+z*sz]);const e=[[0,1],[0,2],[0,4],[1,3],[1,5],[2,3],[2,6],[3,7],[4,5],[4,6],[5,7],[6,7]];return{v,e};}
+ const shapes=[box(0,0,0,2.5,.42,1),box(-.15,.62,0,1.35,.45,.86),box(1.65,.18,0,.75,.28,.92),box(-1.75,.15,0,.65,.3,.92)];
+ const particles=Array.from({length:90},(_,i)=>({x:(i*97%100)/100,y:(i*57%100)/100,s:1+(i%3)}));
+ function project(p,rot){
+  let[x,y,z]=p;const c=Math.cos(rot),s=Math.sin(rot);let X=x*c-z*s,Z=x*s+z*c;
+  const tilt=.42+my*.25,ct=Math.cos(tilt),st=Math.sin(tilt);let Y=y*ct-Z*st;Z=y*st+Z*ct;
+  const scale=Math.min(W,H)*.16/(1+Z*.08);
+  return[W*.68+X*scale,H*.58-Y*scale,Z];
+ }
+ function draw(){
+  ctx.clearRect(0,0,W,H);
+  particles.forEach((p,i)=>{ctx.fillStyle=i%5?"#b7ff5c55":"#7dd3fc88";ctx.beginPath();ctx.arc(p.x*W,(p.y*H+((t*12*(i%3+1))%H))%H,p.s,0,7);ctx.fill();});
+  ctx.strokeStyle="#b7ff5c33";ctx.lineWidth=1;
+  for(let i=-8;i<=8;i++){ctx.beginPath();ctx.moveTo(W*.68+i*38,H);ctx.lineTo(W*.68+i*10,H*.62);ctx.stroke();}
+  for(let i=0;i<9;i++){const y=H*.64+i*i*3.2;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+  const rot=reduced?.55:t*.35+mx*1.4;
+  shapes.forEach((shape,si)=>{
+   const projected=shape.v.map(p=>project(p,rot));
+   ctx.fillStyle=si===1?"#7dd3fc22":"#b7ff5c18";
+   ctx.beginPath();projected.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();
+   ctx.strokeStyle=si===1?"#7dd3fc":"#b7ff5c";ctx.lineWidth=2;
+   shape.e.forEach(([a,b])=>{ctx.beginPath();ctx.moveTo(projected[a][0],projected[a][1]);ctx.lineTo(projected[b][0],projected[b][1]);ctx.stroke();});
+  });
+  [[-1.55,-.55,1],[1.55,-.55,1],[-1.55,-.55,-1],[1.55,-.55,-1]].forEach(w=>{
+   const p=project(w,rot);ctx.strokeStyle="#f4fff8";ctx.lineWidth=5;ctx.beginPath();ctx.arc(p[0],p[1],Math.min(W,H)*.045,0,7);ctx.stroke();
+   ctx.strokeStyle="#b7ff5c";ctx.lineWidth=2;ctx.beginPath();ctx.arc(p[0],p[1],Math.min(W,H)*.02,0,7);ctx.stroke();
+  });
+  if(!reduced){t+=.016;requestAnimationFrame(draw);}
+ }
+ draw();
+})();
+</script>
+</body>
+</html>
