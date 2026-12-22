@@ -99,6 +99,34 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mut);font-siz
 details{overflow:hidden}details p{transition:opacity .35s}summary{list-style:none;display:flex;justify-content:space-between;gap:12px}summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--acc);font-size:1.3rem;line-height:1}details[open] summary:after{content:"–"}
 .stickybar{display:none}
 @media(max-width:900px){body{padding-bottom:86px}.stickybar{display:flex;position:fixed;inset:auto 12px 12px 12px;z-index:60;align-items:center;justify-content:space-between;gap:12px;background:rgba(10,18,13,.94);backdrop-filter:blur(14px);border:1px solid #2c5c3d;border-radius:20px;padding:12px 14px;box-shadow:0 18px 45px rgba(0,0,0,.65)}.stickybar b{display:block;line-height:1.15}.stickybar small{color:var(--mut)}.stickybar .btn{padding:12px 20px;white-space:nowrap}.related .fleet{grid-template-columns:1fr}.trust .wrap{justify-content:flex-start}}
+
+/* QA fixes 2026-12-22 */
+html,body{max-width:100%;overflow-x:clip}
+section[id],.hero[id]{scroll-margin-top:96px}
+.wrap{width:100%}
+.nav{flex-wrap:nowrap;min-width:0}
+.logo{flex:0 1 auto;min-width:0;white-space:nowrap;font-size:clamp(1rem,4.5vw,1.35rem)}
+.links{min-width:0}
+.lang{flex:0 0 auto;min-width:0}
+.lang button{padding:6px 9px;white-space:nowrap}
+.hero-card{aspect-ratio:16/10;background:radial-gradient(700px 380px at 70% 20%,#1d3a28,#070b09 72%);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.hero-card img{width:100%;height:100%;object-fit:contain;object-position:center 58%;pointer-events:none}
+.thumbs img{object-fit:contain;background:#0b130e}
+.card img{object-fit:contain;background:#0b130e}
+@media(max-width:900px){
+ .nav{gap:8px;padding:10px 0}
+ .links{display:none}
+ .lang{gap:4px}
+ .lang button{padding:5px 7px;font-size:.82rem}
+ .hero-card{aspect-ratio:4/3}
+ .hero-card img{height:100%;object-position:center 60%}
+ .hero-info{padding:44px 16px 14px}
+ .hero-info h2{font-size:1.35rem}
+ .price{padding:8px 11px;font-size:.92rem}
+ body{padding-bottom:96px}
+ footer{padding-bottom:110px}
+}
+@media(max-width:380px){.logo{font-size:.95rem}.lang button{padding:5px 6px;font-size:.78rem}.wrap{padding:0 14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 </style></head>
 <body>
@@ -253,7 +281,7 @@ function renderRelated(){const c=CARS[cur],rel=CARS.map((x,i)=>({...x,i})).filte
 function selectCar(i){recent=[i,...recent.filter(x=>x!==i)].slice(0,4);setHero(i);$('#bCar').value=i;
  $('#stickyName').textContent=CARS[i].name;$('#stickyPrice').textContent=CARS[i].price+' MAD '+T[lang].perday;
  renderFleet();renderRelated();calc();saveState();}
-function renderThumbs(){$('#thumbs').innerHTML=CARS.map((c,i)=>'<button aria-label="'+c.name+'" onclick="selectCar('+i+');resetAuto()"><img loading="lazy" width="104" height="64" src="'+src(c,1)+'" alt="'+c.alt+'"></button>').join('');}
+function renderThumbs(){$('#thumbs').innerHTML=CARS.map((c,i)=>'<button aria-label="'+c.name+'" onclick="selectCar('+i+');pauseAuto(15000)"><img loading="lazy" width="104" height="64" src="'+src(c,1)+'" alt="'+c.alt+'"></button>').join('');}
 function renderCats(){$('#cats').innerHTML=Object.keys(CATS).map(k=>{const n=CARS.filter(c=>c.cat===k).length;
  return '<button class="cat'+(filter===k?' on':'')+'" onclick="setFilter(\''+k+'\')"><div class="ic">'+CATS[k].ic+'</div><h3>'+CATS[k][lang]+'</h3><p>'+CATS[k].d[lang]+'</p><b>'+n+' '+T[lang].models+'</b></button>'}).join('');}
 function renderFilters(){const ks=['all',...Object.keys(CATS)];
@@ -262,7 +290,7 @@ function renderFleet(){const list=CARS.map((c,i)=>({...c,i})).filter(c=>filter==
  $('#fleetGrid').innerHTML=list.map(c=>'<article class="card'+(c.i===cur?' sel':'')+'" tabindex="0" onclick="selectCar('+c.i+')" onkeydown="if(event.key===\'Enter\')selectCar('+c.i+')"><div class="ph"><img loading="lazy" width="800" height="533" src="'+src(c,1)+'" srcset="'+src(c,1)+' 800w, '+src(c)+' 1600w" sizes="(max-width:560px) 100vw,400px" alt="'+c.alt+'"></div><div class="bd"><span class="badge">'+CATS[c.cat][lang]+'</span><h3>'+c.name+'</h3><p class="spec">'+c.spec+'</p><div class="row"><div class="p">'+c.price+' MAD <small>'+T[lang].perday+'</small></div><button class="res" onclick="bookCar('+c.i+')">'+T[lang].reserve+'</button></div></div></article>').join('');}
 function setFilter(k){filter=k;renderCats();renderFilters();renderFleet();
  if(k!=='all')document.getElementById('fleet').scrollIntoView({behavior:'smooth'});}
-function bookCar(i){selectCar(i);document.getElementById('booking').scrollIntoView({behavior:reduced?'auto':'smooth'});}
+function bookCar(i){pauseAuto(20000);selectCar(i);document.getElementById('booking').scrollIntoView({behavior:reduced?'auto':'smooth'});}
 function renderBooking(){$('#bCar').innerHTML=CARS.map((c,i)=>'<option value="'+i+'">'+c.name+' — '+c.price+' MAD'+T[lang].perday+'</option>').join('');$('#bCar').value=cur;}
 function payCalc(total,method){const acompte=method==='online'?Math.round(total*.2):0;
  return{acompte,reste:total-acompte,caution:Math.round(total*.2)};}
@@ -295,14 +323,27 @@ function setLang(l){lang=l;document.documentElement.lang=l;document.documentElem
  renderCats();renderFilters();renderBooking();selectCar(cur);}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{if(b.dataset.lang==='fr'&&lang!=='fr')location.reload();else setLang(b.dataset.lang)});
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let timer=null;function resetAuto(){clearInterval(timer);if(!reduced)timer=setInterval(()=>setHero((cur+1)%12),4200);}
+let timer=null,autoPaused=false;
+function stopAuto(){clearInterval(timer);timer=null;}
+function resetAuto(){stopAuto();if(!reduced&&!autoPaused)timer=setInterval(()=>selectCar((cur+1)%12),4200);}
+function pauseAuto(ms){autoPaused=true;stopAuto();clearTimeout(pauseAuto._t);pauseAuto._t=setTimeout(()=>{autoPaused=false;resetAuto();},ms||12000);}
 const card=$('#heroCard');
-card.addEventListener('pointermove',e=>{if(reduced)return;const r=card.getBoundingClientRect();
+let dragX=null,dragMoved=false;
+card.addEventListener('pointerdown',e=>{dragX=e.clientX;dragMoved=false;pauseAuto(15000);try{card.setPointerCapture(e.pointerId)}catch(_){}});
+card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();
  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
- card.style.transform='rotateY('+(x*14)+'deg) rotateX('+(-y*10)+'deg) scale(1.015)';});
-card.addEventListener('pointerleave',()=>card.style.transform='');
-card.addEventListener('pointerenter',()=>clearInterval(timer));
-card.addEventListener('pointerleave',resetAuto);
+ if(!reduced)card.style.transform='rotateY('+(x*16)+'deg) rotateX('+(-y*11)+'deg) scale(1.02)';
+ if(dragX!==null&&Math.abs(e.clientX-dragX)>48){dragMoved=true;
+  selectCar((cur+(e.clientX<dragX?1:11))%12);dragX=e.clientX;}});
+function endDrag(){dragX=null;card.style.transform='';}
+card.addEventListener('pointerup',endDrag);
+card.addEventListener('pointercancel',endDrag);
+card.addEventListener('pointerleave',()=>{card.style.transform='';});
+card.addEventListener('pointerenter',()=>pauseAuto(8000));
+document.querySelectorAll('#booking input,#booking select,#booking button').forEach(el=>{
+ el.addEventListener('focus',()=>pauseAuto(20000));
+ el.addEventListener('pointerdown',()=>pauseAuto(20000));});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAuto();else resetAuto();});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 renderThumbs();renderCats();renderFilters();renderFleet();renderBooking();
