@@ -11,6 +11,8 @@
 <meta property="og:url" content="https://issamzedka.github.io/ai-sales-agent-whatsapp/car-rental-3d-demo/">
 <meta property="og:image" content="https://issamzedka.github.io/ai-sales-agent-whatsapp/car-rental-3d-demo/assets/dacia-duster-location-casablanca.webp">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" media="(max-width:640px)" href="assets/dacia-duster-location-casablanca-800.webp">
 <link rel="preload" as="image" media="(min-width:641px)" href="assets/dacia-duster-location-casablanca.webp">
@@ -317,6 +319,19 @@ h1{font-size:2.9rem}h2.title{font-size:2.2rem}
 .summary,.payopt{padding:18px}.paywarn{border-radius:12px}
 input,select{padding:12px 2px}}
 @media(prefers-reduced-motion:reduce){.hero-bg img{transform:none}.scroll-cue i{animation:none}}
+
+/* TRUE 3D hero (Three.js canvas over photo fallback) */
+.hero-3d{position:absolute;inset:0;z-index:4;opacity:0;pointer-events:none;transition:opacity .8s ease;touch-action:pan-y;cursor:grab;-webkit-tap-highlight-color:transparent}
+.hero-3d.ready{opacity:1;pointer-events:auto}
+.hero-3d.dragging{cursor:grabbing}
+.hero-3d-canvas{display:block;width:100%;height:100%}
+.hero-frame.webgl-on>img{opacity:0!important;transition:opacity .8s ease}
+.hero-3d-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;pointer-events:none;white-space:nowrap;font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2);background:rgba(255,253,248,.88);border:1px solid var(--line);border-radius:999px;padding:6px 14px;box-shadow:0 10px 24px rgba(60,45,15,.14);opacity:0;transition:opacity .8s ease .3s}
+.hero-3d.ready .hero-3d-hint{opacity:1}
+.hero-3d-load{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid var(--line2);border-top-color:var(--gold);animation:spin3d .9s linear infinite;pointer-events:none}
+@keyframes spin3d{to{transform:rotate(360deg)}}
+@media(max-width:640px){.hero-3d-hint{bottom:10px;font-size:.62rem;padding:5px 11px}}
+@media(prefers-reduced-motion:reduce){.hero-3d,.hero-3d-hint{transition:none}.hero-3d-load{animation:none}}
 </style></head>
 <body>
 <header><div class="wrap nav">
@@ -340,6 +355,7 @@ input,select{padding:12px 2px}}
 <div class="hero-media"><div class="hero-frame">
 <img id="heroImg" src="assets/dacia-duster-location-casablanca-800.webp" srcset="assets/dacia-duster-location-casablanca-800.webp 800w" sizes="100vw" width="1600" height="1095" alt="Dacia Duster en location à Casablanca — SUV Atlas Drive" fetchpriority="high" decoding="async">
 <img id="heroImgTop" alt="" aria-hidden="true" decoding="async">
+<div class="hero-3d" id="hero3d" role="img" aria-label="Voiture en 3D interactive — glissez pour la tourner"><div class="hero-3d-load" id="hero3dLoad" aria-hidden="true"></div><div class="hero-3d-hint" data-i="d3hint">3D · Glissez pour tourner</div></div>
 </div></div>
 <div class="glare" aria-hidden="true"></div>
 <div class="hero-info"><div><h2 id="heroName">Dacia Duster</h2><p id="heroSpec">SUV · Diesel · Manuelle · 5 places</p></div>
@@ -468,8 +484,8 @@ const T={fr:{all:'Toutes',perday:'/ jour',reserve:'Réserver',models:'modèles',
 en:{all:'All',perday:'/ day',reserve:'Book',models:'models',days:'days',total:'Estimated total',deposit:'Estimated deposit (20%)',err:'Choose valid dates (return after pick-up).',related:'In the same category',recent:'Recently viewed',cont:'Continue your booking',contBtn:'Resume',dueNow:'Due now',dueDelivery:'Due at delivery',depositDue:'Online deposit (20%)',rest:'Balance at delivery',payDelivery:'Pay at delivery (cash/card at agency)',payOnline:'Online deposit + balance at delivery'},
 ar:{all:'الكل',perday:'/ يوم',reserve:'احجز',models:'موديلات',days:'أيام',total:'المجموع التقديري',deposit:'الضمان التقديري (20٪)',err:'اختر تواريخ صحيحة (العودة بعد الانطلاق).',related:'في نفس الفئة',recent:'شوهدت مؤخراً',cont:'تابع حجزك',contBtn:'استئناف',dueNow:'يُدفع الآن',dueDelivery:'يُدفع عند التسليم',depositDue:'عربون عبر الإنترنت (20٪)',rest:'الباقي عند التسليم',payDelivery:'الدفع عند التسليم (نقداً/بطاقة في الوكالة)',payOnline:'عربون عبر الإنترنت + الباقي عند التسليم'}};
 const I18N={
-en:{n1:'Categories',n2:'Our cars',n3:'Booking',eyebrow:'Car rental · Casablanca',h1:'Morocco\'s roads, <em>no waiting.</em>',lead:'Economy, city, SUV or comfort: 12 recent models, booking in minutes, delivery in Casablanca or Mohammed V Airport.',cta1:'Book now',cta2:'See the 12 cars',s1:'models',s2:'categories',s3:'assistance',perday:'/ day',ce:'Categories',ct:'Choose your category',cs:'Four clear categories, three models each — from tight budget to premium comfort.',fe:'Our fleet',ft:'12 rental cars in Casablanca',fs:'Morocco\'s most requested models: Dacia, Renault, Hyundai, Citroën, Peugeot, Volkswagen and Toyota.',dnote:'Demo prices, to confirm by dates and availability.',be:'Booking',bt:'Calculate your rental',bs:'Pick car, dates and delivery place. Total shows instantly, no commitment.',st1t:'Choose',st1:'Model, dates and delivery in Casablanca or at the airport.',st2t:'Confirm',st2:'Availability, documents and deposit confirmed before departure.',st3t:'Drive',st3:'Car delivered clean and ready, assistance throughout your trip.',bl1:'Car',bl2:'Pick-up date',bl3:'Return date',bl4:'Delivery',bd0:'Casablanca agency — free',bd1:'Mohammed V Airport — 100 MAD',bd2:'Home / hotel in Casablanca — 50 MAD',bb:'Calculate total',bnote:'Booking simulation: no real payment, final confirmation by the agency.',svt:'Everything planned for your trip',sv1t:'Mohammed V Airport',sv1:'Delivery and return at Casablanca airport, arranged around your flight.',sv2t:'Home & hotel',sv2:'Car delivered to your home, hotel or office, anywhere in Casablanca.',sv3t:'Driver (option)',sv3:'Professional driver on request for trips and events.',sv4t:'Insurance & assistance',sv4:'Insurance and assistance terms explained clearly before signing — no surprises.',sv5t:'Maintained cars',sv5:'Every car cleaned, checked and delivered ready to drive.',sv6t:'Fast support',sv6:'Fast replies in French, English and Arabic during your rental.',le:'Delivery areas',lt:'Car rental in Casablanca and around',ls:'Fast delivery across Casablanca districts and Mohammed V Airport.',we:'Why Atlas Drive',wt:'Simple, clear, no surprises',ws:'Daily prices shown, clear categories, flexible delivery and terms explained before signing. You know exactly what you pay.',cot:'Terms & documents',co1:'• Valid driving licence<br>• ID card or passport<br>• Deposit and minimum age confirmed by model<br>• Fuel: return at same level as pick-up',co2:'Demo terms, to confirm with the agency before booking.',faqt:'Frequently asked questions',q1:'What documents do I need to rent a car in Casablanca?',a1:'Valid driving licence and ID or passport. Terms and deposit confirmed before booking.',q2:'Do you deliver to Mohammed V Airport?',a2:'Yes, delivery and return at Mohammed V Airport arranged in advance around your flight.',q3:'Which car for a small budget?',a3:'The Economy category — Dacia Logan, Sandero Stepway and Hyundai Accent — best price/space for Morocco.',q4:'Can I rent an SUV for a family trip?',a4:'Yes: Dacia Duster, Hyundai Tucson and Volkswagen T-Roc offer space, comfort and ground clearance.',ctat:'Ready to hit the road?',ctas:'Choose your car and calculate your rental in under a minute.',from:'From',from2:'/ day · airport delivery available',tr1:'Mohammed V Airport delivery',tr2:'Fast confirmation',tr3:'Transparent daily prices',tr4:'Support FR · EN · Arabic',pg1:'1 · Car',pg2:'2 · Dates',pg3:'3 · Total',pg4:'4 · Payment',payt:'Payment',pay1t:'Pay at delivery',pay1:'Cash or card at the agency, when you get the keys. No prepayment.',pay2t:'Online deposit (20%)',pay2:'20% deposit to confirm, balance at delivery.',paywarn:'Demo — no real payment, do not enter a real card',paynote:'Deposit (caution): guarantee amount confirmed by the agency by model, separate from the rental price — it is not charged in this demo.',foot:'Car rental in Casablanca, Mohammed V Airport and around. Economy, city, SUV and comfort.'},
-ar:{n1:'الفئات',n2:'سياراتنا',n3:'الحجز',eyebrow:'كراء السيارات · الدار البيضاء',h1:'طرق المغرب، <em>بدون انتظار.</em>',lead:'اقتصادية، مدينة، دفع رباعي أو راحة: 12 موديلاً حديثاً، حجز في دقائق، توصيل في الدار البيضاء أو مطار محمد الخامس.',cta1:'احجز الآن',cta2:'شاهد 12 سيارة',s1:'موديلات',s2:'فئات',s3:'مساعدة',perday:'/ يوم',ce:'الفئات',ct:'اختر فئتك',cs:'أربع فئات واضحة، ثلاثة موديلات لكل فئة — من الميزانية الصغيرة إلى الراحة الفاخرة.',fe:'أسطولنا',ft:'12 سيارة للكراء في الدار البيضاء',fs:'الموديلات الأكثر طلباً في المغرب: داسيا، رونو، هيونداي، سيتروين، بيجو، فولكسفاغن وتويوتا.',dnote:'أثمنة تجريبية، تُؤكَّد حسب التواريخ والتوفر.',be:'الحجز',bt:'احسب كراءك',bs:'اختر السيارة والتواريخ ومكان التوصيل. يظهر المجموع فوراً، بدون التزام.',st1t:'اختر',st1:'الموديل والتواريخ والتوصيل في الدار البيضاء أو المطار.',st2t:'أكّد',st2:'التوفر والوثائق والضمان تُؤكَّد قبل الانطلاق.',st3t:'سُق',st3:'سيارة نظيفة جاهزة، ومساعدة طوال رحلتك.',bl1:'السيارة',bl2:'تاريخ الانطلاق',bl3:'تاريخ العودة',bl4:'التوصيل',bd0:'وكالة الدار البيضاء — مجاناً',bd1:'مطار محمد الخامس — 100 درهم',bd2:'المنزل / الفندق في الدار البيضاء — 50 درهم',bb:'احسب المجموع',bnote:'محاكاة حجز: بدون دفع حقيقي، التأكيد النهائي من الوكالة.',svt:'كل شيء مُعدّ لرحلتك',sv1t:'مطار محمد الخامس',sv1:'توصيل واستلام في مطار الدار البيضاء حسب رحلتك.',sv2t:'المنزل والفندق',sv2:'سيارتك تصل إلى منزلك أو فندقك أو مكتبك في الدار البيضاء.',sv3t:'سائق (اختياري)',sv3:'سائق محترف عند الطلب لتنقلاتك ومناسباتك.',sv4t:'التأمين والمساعدة',sv4:'شروط التأمين والمساعدة تُشرح بوضوح قبل التوقيع — بدون مفاجآت.',sv5t:'سيارات مُصانة',sv5:'كل سيارة منظفة ومفحوصة وجاهزة للقيادة.',sv6t:'دعم سريع',sv6:'ردود سريعة بالفرنسية والإنجليزية والعربية طوال الكراء.',le:'مناطق التوصيل',lt:'كراء السيارات في الدار البيضاء والنواحي',ls:'توصيل سريع في أحياء الدار البيضاء ومطار محمد الخامس.',we:'لماذا Atlas Drive',wt:'بسيط وواضح، بدون مفاجآت',ws:'أثمنة يومية معروضة، فئات واضحة، توصيل مرن وشروط مشروحة قبل التوقيع.',cot:'الشروط والوثائق',co1:'• رخصة سياقة صالحة<br>• بطاقة هوية أو جواز سفر<br>• الضمان والسن الأدنى حسب الموديل<br>• الوقود: الإرجاع بنفس المستوى',co2:'شروط تجريبية، تُؤكَّد مع الوكالة قبل الحجز.',faqt:'أسئلة شائعة',q1:'ما الوثائق اللازمة لكراء سيارة في الدار البيضاء؟',a1:'رخصة سياقة صالحة وبطاقة هوية أو جواز سفر. الشروط والضمان تُؤكَّد قبل الحجز.',q2:'هل توصلون إلى مطار محمد الخامس؟',a2:'نعم، التوصيل والاستلام في مطار محمد الخامس يُنظَّم مسبقاً حسب رحلتك.',q3:'ما السيارة المناسبة لميزانية صغيرة؟',a3:'الفئة الاقتصادية — داسيا لوغان وسانديرو ستيبواي وهيونداي أكسنت — أفضل ثمن/مساحة في المغرب.',q4:'هل يمكن كراء SUV لرحلة عائلية؟',a4:'نعم: داسيا داستر وهيونداي توسان وفولكسفاغن T-Roc توفر المساحة والراحة.',ctat:'جاهز للطريق؟',ctas:'اختر سيارتك واحسب كراءك في أقل من دقيقة.',from:'ابتداءً من',from2:'/ يوم · توصيل المطار متوفر',tr1:'توصيل مطار محمد الخامس',tr2:'تأكيد سريع',tr3:'أثمنة يومية شفافة',tr4:'دعم FR · EN · عربي',pg1:'1 · السيارة',pg2:'2 · التواريخ',pg3:'3 · المجموع',pg4:'4 · الدفع',payt:'الدفع',pay1t:'الدفع عند التسليم',pay1:'نقداً أو بالبطاقة في الوكالة عند استلام المفاتيح. بدون دفع مسبق.',pay2t:'عربون عبر الإنترنت (20٪)',pay2:'عربون 20٪ للتأكيد، والباقي عند التسليم.',paywarn:'تجربة — بدون دفع حقيقي، لا تُدخل بطاقة حقيقية',paynote:'الضمان: مبلغ تأمين تؤكده الوكالة حسب الموديل، منفصل عن ثمن الكراء — لا يُخصم في هذه التجربة.',foot:'كراء السيارات في الدار البيضاء ومطار محمد الخامس والنواحي.'}};
+en:{n1:'Categories',n2:'Our cars',n3:'Booking',eyebrow:'Car rental · Casablanca',h1:'Morocco\'s roads, <em>no waiting.</em>',lead:'Economy, city, SUV or comfort: 12 recent models, booking in minutes, delivery in Casablanca or Mohammed V Airport.',cta1:'Book now',cta2:'See the 12 cars',s1:'models',s2:'categories',s3:'assistance',perday:'/ day',d3hint:'3D · Drag to rotate',ce:'Categories',ct:'Choose your category',cs:'Four clear categories, three models each — from tight budget to premium comfort.',fe:'Our fleet',ft:'12 rental cars in Casablanca',fs:'Morocco\'s most requested models: Dacia, Renault, Hyundai, Citroën, Peugeot, Volkswagen and Toyota.',dnote:'Demo prices, to confirm by dates and availability.',be:'Booking',bt:'Calculate your rental',bs:'Pick car, dates and delivery place. Total shows instantly, no commitment.',st1t:'Choose',st1:'Model, dates and delivery in Casablanca or at the airport.',st2t:'Confirm',st2:'Availability, documents and deposit confirmed before departure.',st3t:'Drive',st3:'Car delivered clean and ready, assistance throughout your trip.',bl1:'Car',bl2:'Pick-up date',bl3:'Return date',bl4:'Delivery',bd0:'Casablanca agency — free',bd1:'Mohammed V Airport — 100 MAD',bd2:'Home / hotel in Casablanca — 50 MAD',bb:'Calculate total',bnote:'Booking simulation: no real payment, final confirmation by the agency.',svt:'Everything planned for your trip',sv1t:'Mohammed V Airport',sv1:'Delivery and return at Casablanca airport, arranged around your flight.',sv2t:'Home & hotel',sv2:'Car delivered to your home, hotel or office, anywhere in Casablanca.',sv3t:'Driver (option)',sv3:'Professional driver on request for trips and events.',sv4t:'Insurance & assistance',sv4:'Insurance and assistance terms explained clearly before signing — no surprises.',sv5t:'Maintained cars',sv5:'Every car cleaned, checked and delivered ready to drive.',sv6t:'Fast support',sv6:'Fast replies in French, English and Arabic during your rental.',le:'Delivery areas',lt:'Car rental in Casablanca and around',ls:'Fast delivery across Casablanca districts and Mohammed V Airport.',we:'Why Atlas Drive',wt:'Simple, clear, no surprises',ws:'Daily prices shown, clear categories, flexible delivery and terms explained before signing. You know exactly what you pay.',cot:'Terms & documents',co1:'• Valid driving licence<br>• ID card or passport<br>• Deposit and minimum age confirmed by model<br>• Fuel: return at same level as pick-up',co2:'Demo terms, to confirm with the agency before booking.',faqt:'Frequently asked questions',q1:'What documents do I need to rent a car in Casablanca?',a1:'Valid driving licence and ID or passport. Terms and deposit confirmed before booking.',q2:'Do you deliver to Mohammed V Airport?',a2:'Yes, delivery and return at Mohammed V Airport arranged in advance around your flight.',q3:'Which car for a small budget?',a3:'The Economy category — Dacia Logan, Sandero Stepway and Hyundai Accent — best price/space for Morocco.',q4:'Can I rent an SUV for a family trip?',a4:'Yes: Dacia Duster, Hyundai Tucson and Volkswagen T-Roc offer space, comfort and ground clearance.',ctat:'Ready to hit the road?',ctas:'Choose your car and calculate your rental in under a minute.',from:'From',from2:'/ day · airport delivery available',tr1:'Mohammed V Airport delivery',tr2:'Fast confirmation',tr3:'Transparent daily prices',tr4:'Support FR · EN · Arabic',pg1:'1 · Car',pg2:'2 · Dates',pg3:'3 · Total',pg4:'4 · Payment',payt:'Payment',pay1t:'Pay at delivery',pay1:'Cash or card at the agency, when you get the keys. No prepayment.',pay2t:'Online deposit (20%)',pay2:'20% deposit to confirm, balance at delivery.',paywarn:'Demo — no real payment, do not enter a real card',paynote:'Deposit (caution): guarantee amount confirmed by the agency by model, separate from the rental price — it is not charged in this demo.',foot:'Car rental in Casablanca, Mohammed V Airport and around. Economy, city, SUV and comfort.'},
+ar:{n1:'الفئات',n2:'سياراتنا',n3:'الحجز',eyebrow:'كراء السيارات · الدار البيضاء',h1:'طرق المغرب، <em>بدون انتظار.</em>',lead:'اقتصادية، مدينة، دفع رباعي أو راحة: 12 موديلاً حديثاً، حجز في دقائق، توصيل في الدار البيضاء أو مطار محمد الخامس.',cta1:'احجز الآن',cta2:'شاهد 12 سيارة',s1:'موديلات',s2:'فئات',s3:'مساعدة',perday:'/ يوم',d3hint:'ثلاثي الأبعاد · اسحب للتدوير',ce:'الفئات',ct:'اختر فئتك',cs:'أربع فئات واضحة، ثلاثة موديلات لكل فئة — من الميزانية الصغيرة إلى الراحة الفاخرة.',fe:'أسطولنا',ft:'12 سيارة للكراء في الدار البيضاء',fs:'الموديلات الأكثر طلباً في المغرب: داسيا، رونو، هيونداي، سيتروين، بيجو، فولكسفاغن وتويوتا.',dnote:'أثمنة تجريبية، تُؤكَّد حسب التواريخ والتوفر.',be:'الحجز',bt:'احسب كراءك',bs:'اختر السيارة والتواريخ ومكان التوصيل. يظهر المجموع فوراً، بدون التزام.',st1t:'اختر',st1:'الموديل والتواريخ والتوصيل في الدار البيضاء أو المطار.',st2t:'أكّد',st2:'التوفر والوثائق والضمان تُؤكَّد قبل الانطلاق.',st3t:'سُق',st3:'سيارة نظيفة جاهزة، ومساعدة طوال رحلتك.',bl1:'السيارة',bl2:'تاريخ الانطلاق',bl3:'تاريخ العودة',bl4:'التوصيل',bd0:'وكالة الدار البيضاء — مجاناً',bd1:'مطار محمد الخامس — 100 درهم',bd2:'المنزل / الفندق في الدار البيضاء — 50 درهم',bb:'احسب المجموع',bnote:'محاكاة حجز: بدون دفع حقيقي، التأكيد النهائي من الوكالة.',svt:'كل شيء مُعدّ لرحلتك',sv1t:'مطار محمد الخامس',sv1:'توصيل واستلام في مطار الدار البيضاء حسب رحلتك.',sv2t:'المنزل والفندق',sv2:'سيارتك تصل إلى منزلك أو فندقك أو مكتبك في الدار البيضاء.',sv3t:'سائق (اختياري)',sv3:'سائق محترف عند الطلب لتنقلاتك ومناسباتك.',sv4t:'التأمين والمساعدة',sv4:'شروط التأمين والمساعدة تُشرح بوضوح قبل التوقيع — بدون مفاجآت.',sv5t:'سيارات مُصانة',sv5:'كل سيارة منظفة ومفحوصة وجاهزة للقيادة.',sv6t:'دعم سريع',sv6:'ردود سريعة بالفرنسية والإنجليزية والعربية طوال الكراء.',le:'مناطق التوصيل',lt:'كراء السيارات في الدار البيضاء والنواحي',ls:'توصيل سريع في أحياء الدار البيضاء ومطار محمد الخامس.',we:'لماذا Atlas Drive',wt:'بسيط وواضح، بدون مفاجآت',ws:'أثمنة يومية معروضة، فئات واضحة، توصيل مرن وشروط مشروحة قبل التوقيع.',cot:'الشروط والوثائق',co1:'• رخصة سياقة صالحة<br>• بطاقة هوية أو جواز سفر<br>• الضمان والسن الأدنى حسب الموديل<br>• الوقود: الإرجاع بنفس المستوى',co2:'شروط تجريبية، تُؤكَّد مع الوكالة قبل الحجز.',faqt:'أسئلة شائعة',q1:'ما الوثائق اللازمة لكراء سيارة في الدار البيضاء؟',a1:'رخصة سياقة صالحة وبطاقة هوية أو جواز سفر. الشروط والضمان تُؤكَّد قبل الحجز.',q2:'هل توصلون إلى مطار محمد الخامس؟',a2:'نعم، التوصيل والاستلام في مطار محمد الخامس يُنظَّم مسبقاً حسب رحلتك.',q3:'ما السيارة المناسبة لميزانية صغيرة؟',a3:'الفئة الاقتصادية — داسيا لوغان وسانديرو ستيبواي وهيونداي أكسنت — أفضل ثمن/مساحة في المغرب.',q4:'هل يمكن كراء SUV لرحلة عائلية؟',a4:'نعم: داسيا داستر وهيونداي توسان وفولكسفاغن T-Roc توفر المساحة والراحة.',ctat:'جاهز للطريق؟',ctas:'اختر سيارتك واحسب كراءك في أقل من دقيقة.',from:'ابتداءً من',from2:'/ يوم · توصيل المطار متوفر',tr1:'توصيل مطار محمد الخامس',tr2:'تأكيد سريع',tr3:'أثمنة يومية شفافة',tr4:'دعم FR · EN · عربي',pg1:'1 · السيارة',pg2:'2 · التواريخ',pg3:'3 · المجموع',pg4:'4 · الدفع',payt:'الدفع',pay1t:'الدفع عند التسليم',pay1:'نقداً أو بالبطاقة في الوكالة عند استلام المفاتيح. بدون دفع مسبق.',pay2t:'عربون عبر الإنترنت (20٪)',pay2:'عربون 20٪ للتأكيد، والباقي عند التسليم.',paywarn:'تجربة — بدون دفع حقيقي، لا تُدخل بطاقة حقيقية',paynote:'الضمان: مبلغ تأمين تؤكده الوكالة حسب الموديل، منفصل عن ثمن الكراء — لا يُخصم في هذه التجربة.',foot:'كراء السيارات في الدار البيضاء ومطار محمد الخامس والنواحي.'}};
 let lang='fr',cur=6,filter='all';
 const $=s=>document.querySelector(s);
 function src(c,w){return 'assets/'+c.img+(w?'-800':'')+'.webp'}
@@ -500,7 +516,7 @@ function preloadNeighbors(i){const run=()=>{preloadCar(CARS[(i+1)%12]);preloadCa
  if('requestIdleCallback'in window)requestIdleCallback(run,{timeout:1200});else setTimeout(run,350);}
 function applyHero(i,swapImage){const c=CARS[i],im=$('#heroImg'),card=$('#heroCard'),wm=$('#heroWatermark');
  /* Atomic visual commit: image, watermark, name, spec, chips, exact price. */
- card.dataset.cat=c.cat;
+ card.dataset.cat=c.cat;document.dispatchEvent(new CustomEvent('atlas:car',{detail:{i:i,cat:c.cat}}));
  if(swapImage!==false){setImg(im,c);im.alt=c.alt;}
  wm.textContent=shortName(c.name);wm.classList.remove('swap');
  const name=$('#heroName'),spec=$('#heroSpec');
@@ -732,4 +748,302 @@ document.querySelectorAll('details').forEach(d=>{d.addEventListener('toggle',()=
  mm.add('(max-width:640px)',()=>{gsap.set('.hero-top,.stage,.card,.card .ph img',{clearProps:'transform,clipPath,willChange'});});
  addEventListener('load',()=>ScrollTrigger.refresh());
 })();
+</script>
+<script type="module">
+/* ===== TRUE 3D hero (Three.js r160) — GLTF car, orbit drag, studio light =====
+   Model: three.js examples ferrari.glb via jsDelivr GitHub mirror
+   (CORS access-control-allow-origin:* verified). unpkg three@0.160.0 has no
+   examples/models (404), so jsDelivr gh mirror is the primary source.
+   Any failure (WebGL, CDN, GLTF) leaves the photo gallery as fallback;
+   a procedural low-poly car is used if the GLTF itself fails to load. */
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const wrap = document.getElementById('hero3d');
+const frame = wrap && wrap.closest('.hero-frame');
+const reduced3d = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isMobile3d = () => matchMedia('(max-width:640px)').matches;
+/* Paint tint per selected model (category family + per-model variation) */
+const PAINT = [0x2e7d5b,0xb07d2b,0x3d6e8f, 0x315f8f,0x8f3d54,0x274156,
+               0xa16207,0x4a5d23,0x37474f, 0x5b3a8e,0x1c2b4a,0x6d1f2c];
+const CAT_PAINT = {eco:0x2e7d5b, city:0x315f8f, suv:0xa16207, comfort:0x5b3a8e};
+
+if (wrap && frame) init3d();
+
+function init3d(){
+  let renderer;
+  try{
+    renderer = new THREE.WebGLRenderer({antialias:true, alpha:true, powerPreference:'high-performance'});
+  }catch(e){ return; } /* WebGL unavailable: photo fallback stays */
+  if(!renderer || !renderer.getContext()) return;
+
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1, isMobile3d()?1.5:2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.domElement.className = 'hero-3d-canvas';
+  renderer.domElement.setAttribute('aria-hidden','true');
+  wrap.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(34, 16/9.4, .1, 100);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), .04).texture;
+
+  /* Studio lights */
+  scene.add(new THREE.HemisphereLight(0xfff6e5, 0xd8cdb4, .55));
+  const key = new THREE.DirectionalLight(0xffffff, 2.4);
+  key.position.set(4.5, 7, 3.5);
+  key.castShadow = true;
+  key.shadow.mapSize.set(isMobile3d()?1024:2048, isMobile3d()?1024:2048);
+  key.shadow.camera.left=-5; key.shadow.camera.right=5;
+  key.shadow.camera.top=5; key.shadow.camera.bottom=-5;
+  key.shadow.bias = -0.0004; key.shadow.radius = 4;
+  scene.add(key);
+  const rim = new THREE.DirectionalLight(0xc9a24b, 1.5);
+  rim.position.set(-6, 3.2, -4.5); scene.add(rim);
+  const fill = new THREE.DirectionalLight(0xdfeaf5, .7);
+  fill.position.set(-4, 2, 6); scene.add(fill);
+
+  /* Ground shadow catcher + gold studio ring */
+  const ground = new THREE.Mesh(
+    new THREE.CircleGeometry(4.4, 48),
+    new THREE.ShadowMaterial({opacity:.24}));
+  ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; scene.add(ground);
+  const ring = new THREE.Mesh(
+    new THREE.RingGeometry(3.05, 3.12, 96),
+    new THREE.MeshBasicMaterial({color:0xa16207, transparent:true, opacity:.55, side:THREE.DoubleSide}));
+  ring.rotation.x = -Math.PI/2; ring.position.y = .005; scene.add(ring);
+  const disc = new THREE.Mesh(
+    new THREE.CircleGeometry(3.05, 64),
+    new THREE.MeshStandardMaterial({color:0xf3ede1, roughness:.95, metalness:0}));
+  disc.rotation.x = -Math.PI/2; disc.position.y = -.002; disc.receiveShadow = true; scene.add(disc);
+
+  const carGroup = new THREE.Group(); scene.add(carGroup);
+  let paintMats = [];
+  const targetPaint = new THREE.Color(CAT_PAINT.suv);
+
+  function registerPaint(mats){
+    paintMats = mats;
+    paintMats.forEach(m=>{ m.color.copy(targetPaint); });
+  }
+  function showCar(obj){
+    /* Normalize: center on origin, wheels on ground, length ~4.7 units */
+    const box = new THREE.Box3().setFromObject(obj);
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+    const s = 4.7 / Math.max(size.x, size.z, .001);
+    obj.scale.setScalar(s);
+    obj.position.set(-center.x*s, -box.min.y*s, -center.z*s);
+    const holder = new THREE.Group(); holder.add(obj);
+    /* Long axis across frame, nose toward viewer-left at start angle */
+    if (size.z > size.x) holder.rotation.y = Math.PI/2;
+    carGroup.add(holder);
+    frame.classList.add('webgl-on');
+    wrap.classList.add('ready');
+    const load = document.getElementById('hero3dLoad');
+    if (load) load.remove();
+  }
+
+  /* Procedural low-poly fallback car (used only if GLTF load fails) */
+  function proceduralCar(){
+    const paint = new THREE.MeshPhysicalMaterial({color:targetPaint.clone(),
+      metalness:.65, roughness:.32, clearcoat:.8, clearcoatRoughness:.25});
+    const dark = new THREE.MeshStandardMaterial({color:0x1c1917, roughness:.6, metalness:.3});
+    const glass = new THREE.MeshPhysicalMaterial({color:0x22303c, metalness:.9, roughness:.12});
+    const chrome = new THREE.MeshStandardMaterial({color:0xd9d9d9, metalness:1, roughness:.25});
+    const g = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.BoxGeometry(4.6,.62,1.86), paint);
+    body.position.y = .58; g.add(body);
+    const nose = new THREE.Mesh(new THREE.BoxGeometry(1.1,.34,1.78), paint);
+    nose.position.set(2.15,.46,0); nose.rotation.z = -.1; g.add(nose);
+    const cabin = new THREE.Mesh(new THREE.BoxGeometry(2.2,.58,1.66), glass);
+    cabin.position.set(-.25,1.12,0); g.add(cabin);
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(2.0,.08,1.7), paint);
+    roof.position.set(-.25,1.44,0); g.add(roof);
+    const grille = new THREE.Mesh(new THREE.BoxGeometry(.08,.26,1.3), dark);
+    grille.position.set(2.68,.48,0); g.add(grille);
+    [-.62,.62].forEach(z=>{
+      const hl = new THREE.Mesh(new THREE.SphereGeometry(.11,16,12),
+        new THREE.MeshStandardMaterial({color:0xfff2cc, emissive:0xffdf8a, emissiveIntensity:.7}));
+      hl.position.set(2.62,.62,z); hl.scale.x = .5; g.add(hl);
+      const tl = new THREE.Mesh(new THREE.BoxGeometry(.06,.1,.42),
+        new THREE.MeshStandardMaterial({color:0x8f1d1d, emissive:0x5c0f0f, emissiveIntensity:.6}));
+      tl.position.set(-2.32,.66,z); g.add(tl);
+    });
+    const wheelGeo = new THREE.CylinderGeometry(.37,.37,.3,28);
+    const hubGeo = new THREE.CylinderGeometry(.19,.19,.32,20);
+    [[1.55,.86],[1.55,-.86],[-1.55,.86],[-1.55,-.86]].forEach(p=>{
+      const w = new THREE.Mesh(wheelGeo, dark);
+      w.rotation.x = Math.PI/2; w.position.set(p[0],.37,p[1]); g.add(w);
+      const h = new THREE.Mesh(hubGeo, chrome);
+      h.rotation.x = Math.PI/2; h.position.set(p[0],.37,p[1]); g.add(h);
+    });
+    g.traverse(o=>{ if(o.isMesh){ o.castShadow = true; o.receiveShadow = false; }});
+    registerPaint([paint]);
+    showCar(g);
+  }
+
+  const loader = new GLTFLoader();
+  let settled = false;
+  const failTimer = setTimeout(()=>{ if(!settled){ settled = true; proceduralCar(); } }, 14000);
+  loader.load(
+    'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/models/gltf/ferrari.glb',
+    gltf=>{
+      if (settled) return; settled = true; clearTimeout(failTimer);
+      const model = gltf.scene;
+      const paint = [], meshes = [];
+      model.traverse(o=>{
+        if (!o.isMesh) return;
+        o.castShadow = true; o.receiveShadow = false;
+        meshes.push(o);
+        const mats = Array.isArray(o.material) ? o.material : [o.material];
+        o.material = Array.isArray(o.material) ? mats.map(m=>m.clone()) : mats[0].clone();
+        (Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{
+          const name = ((o.name||'')+' '+(m.name||'')).toLowerCase();
+          const c = m.color;
+          const reddish = c && c.r>.45 && c.g<.32 && c.b<.32 && !/light|glass|led|leather|trim|signal/.test(name);
+          if (/body|paint/.test(name) || reddish){
+            if ('metalness' in m){ m.metalness = Math.max(m.metalness,.55); m.roughness = Math.min(m.roughness,.38); }
+            if (!paint.includes(m)) paint.push(m);
+          }
+        });
+      });
+      if (!paint.length && meshes.length){
+        /* Fallback: tint the largest mesh's material */
+        let best = meshes[0], bestVol = 0;
+        meshes.forEach(o=>{
+          const b = new THREE.Box3().setFromObject(o);
+          const s = b.getSize(new THREE.Vector3());
+          const v = s.x*s.y*s.z;
+          if (v > bestVol){ bestVol = v; best = o; }
+        });
+        const m = Array.isArray(best.material) ? best.material[0] : best.material;
+        if (m && m.color) paint.push(m);
+      }
+      registerPaint(paint);
+      showCar(model);
+    },
+    undefined,
+    ()=>{ if(!settled){ settled = true; clearTimeout(failTimer); proceduralCar(); } }
+  );
+
+  /* Tint follows selected model/category (dispatched by applyHero) */
+  function setPaint(i, cat){
+    const hex = (typeof i === 'number' && PAINT[i] !== undefined) ? PAINT[i] : (CAT_PAINT[cat] || CAT_PAINT.suv);
+    targetPaint.setHex(hex);
+  }
+  document.addEventListener('atlas:car', e=>{
+    if (e.detail) setPaint(e.detail.i, e.detail.cat);
+  });
+  const cardEl = document.getElementById('heroCard');
+  const numEl = document.getElementById('heroNum');
+  setPaint(numEl ? parseInt(numEl.textContent,10)-1 : 6, cardEl ? cardEl.dataset.cat : 'suv');
+
+  /* Orbit: auto-rotate + drag + hover parallax + wheel/pinch zoom, all lerped */
+  const orbit = {theta:.75, phi:1.18, radius:8.6, tTheta:.75, tPhi:1.18, tRadius:8.6,
+                 hoverTheta:0, hoverPhi:0, dragging:false, lastInteract:0};
+  const pointers = new Map();
+  let pinchDist = 0;
+  wrap.addEventListener('pointerdown', e=>{
+    e.stopPropagation();
+    pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    orbit.dragging = true; orbit.lastInteract = performance.now();
+    wrap.classList.add('dragging');
+    try{ wrap.setPointerCapture(e.pointerId); }catch(_){}
+    if (pointers.size === 2){
+      const p = [...pointers.values()];
+      pinchDist = Math.hypot(p[0].x-p[1].x, p[0].y-p[1].y);
+    }
+  });
+  wrap.addEventListener('pointermove', e=>{
+    const r = wrap.getBoundingClientRect();
+    if (!pointers.has(e.pointerId)){
+      /* Hover (mouse, no drag): visible parallax rotation */
+      if (e.pointerType === 'mouse' && !reduced3d){
+        orbit.hoverTheta = ((e.clientX-r.left)/r.width - .5) * .7;
+        orbit.hoverPhi = ((e.clientY-r.top)/r.height - .5) * .22;
+      }
+      return;
+    }
+    e.stopPropagation();
+    const prev = pointers.get(e.pointerId);
+    const dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+    pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    orbit.lastInteract = performance.now();
+    if (pointers.size === 2){
+      const p = [...pointers.values()];
+      const d = Math.hypot(p[0].x-p[1].x, p[0].y-p[1].y);
+      if (pinchDist > 0) orbit.tRadius = THREE.MathUtils.clamp(orbit.tRadius * pinchDist / Math.max(d,1), 5.6, 11);
+      pinchDist = d;
+    } else {
+      orbit.tTheta -= dx * .011;
+      orbit.tPhi = THREE.MathUtils.clamp(orbit.tPhi - dy * .006, .82, 1.42);
+    }
+  });
+  const endPointer = e=>{
+    pointers.delete(e.pointerId);
+    if (!pointers.size){ orbit.dragging = false; wrap.classList.remove('dragging'); }
+    orbit.lastInteract = performance.now();
+  };
+  wrap.addEventListener('pointerup', endPointer);
+  wrap.addEventListener('pointercancel', endPointer);
+  wrap.addEventListener('pointerleave', ()=>{ orbit.hoverTheta = 0; orbit.hoverPhi = 0; });
+  wrap.addEventListener('wheel', e=>{
+    e.preventDefault(); e.stopPropagation();
+    orbit.tRadius = THREE.MathUtils.clamp(orbit.tRadius + Math.sign(e.deltaY) * .7, 5.6, 11);
+    orbit.lastInteract = performance.now();
+  }, {passive:false});
+
+  /* Sizing (mobile DPR cap 1.5 for smooth no-stutter) */
+  function resize(){
+    const w = wrap.clientWidth, h = wrap.clientHeight;
+    if (!w || !h) return;
+    renderer.setPixelRatio(Math.min(devicePixelRatio||1, isMobile3d()?1.5:2));
+    renderer.setSize(w, h, false);
+    camera.aspect = w/h;
+    /* Narrow frame: pull camera back so the whole car stays in view */
+    const base = camera.aspect < 1.15 ? 10.4 : 8.6;
+    if (Math.abs(orbit.tRadius - orbit._base||0) < .01 || orbit._base === undefined){
+      orbit.tRadius = base;
+    }
+    orbit._base = base;
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(wrap);
+  resize();
+
+  /* Pause offscreen / hidden tab */
+  let visible = true;
+  new IntersectionObserver(es=>{ visible = es[0].isIntersecting; }, {threshold:.05}).observe(wrap);
+
+  const target = new THREE.Vector3(0, .55, 0);
+  const clock = new THREE.Clock();
+  function tick(){
+    requestAnimationFrame(tick);
+    if (!visible || document.hidden) { clock.getDelta(); return; }
+    const dt = Math.min(clock.getDelta(), .05);
+    const now = performance.now();
+    if (!reduced3d && !orbit.dragging && now - orbit.lastInteract > 2600){
+      orbit.tTheta += dt * .32; /* slow auto-rotate */
+    }
+    const k = 1 - Math.pow(.0015, dt); /* frame-rate independent lerp */
+    orbit.theta += ((orbit.tTheta + orbit.hoverTheta) - orbit.theta) * k;
+    orbit.phi += (THREE.MathUtils.clamp(orbit.tPhi + orbit.hoverPhi, .8, 1.45) - orbit.phi) * k;
+    orbit.radius += (orbit.tRadius - orbit.radius) * k;
+    camera.position.set(
+      target.x + orbit.radius * Math.sin(orbit.phi) * Math.sin(orbit.theta),
+      target.y + orbit.radius * Math.cos(orbit.phi),
+      target.z + orbit.radius * Math.sin(orbit.phi) * Math.cos(orbit.theta));
+    camera.lookAt(target);
+    paintMats.forEach(m=>m.color.lerp(targetPaint, Math.min(1, dt*5)));
+    ring.rotation.z += dt * .05;
+    renderer.render(scene, camera);
+  }
+  tick();
+}
+
 </script></body></html>
