@@ -127,6 +127,12 @@ section[id],.hero[id]{scroll-margin-top:96px}
  footer{padding-bottom:110px}
 }
 @media(max-width:380px){.logo{font-size:.95rem}.lang button{padding:5px 6px;font-size:.78rem}.wrap{padding:0 14px}}
+/* Hero v4: info below image, car never covered */
+.hero-card{display:flex;flex-direction:column;aspect-ratio:auto}
+.hero-card img{flex:1 1 auto;min-height:300px;height:auto;object-fit:cover;object-position:center 68%}
+.hero-info{position:static;flex:0 0 auto;padding:16px 20px;background:linear-gradient(180deg,#0d1a12,#070b09);transform:none}
+@media(max-width:900px){.hero-card img{min-height:240px;object-position:center 70%}.hero-info{padding:14px 16px}}
+.reveal{transition-delay:0s}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 </style></head>
 <body>
@@ -344,7 +350,8 @@ document.querySelectorAll('#booking input,#booking select,#booking button').forE
  el.addEventListener('focus',()=>pauseAuto(20000));
  el.addEventListener('pointerdown',()=>pauseAuto(20000));});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAuto();else resetAuto();});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:0,rootMargin:'0px 0px 18% 0px'});
+window.addEventListener('hashchange',()=>{document.querySelectorAll('.reveal').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in')})});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 renderThumbs();renderCats();renderFilters();renderFleet();renderBooking();
 let restored=null;try{restored=JSON.parse(localStorage.getItem('atlasDrive')||'null')}catch(e){}
