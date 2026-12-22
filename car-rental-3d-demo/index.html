@@ -280,6 +280,38 @@ footer{background:#fff;border-top:1px solid var(--line);color:var(--mut)}
 .thumbs img{width:96px;max-width:100%}
 .hero-card .glare{background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.32),rgba(255,255,255,.08) 40%,transparent 68%)}
 @media(max-width:900px){.hero-card{max-width:calc(100% - 8px)}#heroImg{width:94%;max-width:94%;max-height:340px}}
+
+/* Phone QA final: light top, no header clip/shift */
+html,body{max-width:100vw!important;overflow-x:clip!important}
+body{background:#faf8f2!important;color:#14231a!important}
+header{max-width:100vw;overflow-x:clip;background:rgba(255,253,248,.96)!important;color:#14231a}
+.wrap{width:min(1220px,100%);max-width:100%;margin-inline:auto;padding-inline:clamp(14px,4vw,20px)}
+.nav{flex-wrap:nowrap!important;min-width:0;gap:8px}
+.logo{flex:0 1 auto;min-width:0;white-space:nowrap;color:#14231a!important;font-size:clamp(.95rem,4.2vw,1.3rem);letter-spacing:.2px}
+.lang{flex:0 0 auto;min-width:0;gap:4px}
+.lang button{white-space:nowrap;padding:5px 7px;font-size:.8rem}
+.hero,.hero-grid,.stage{background:linear-gradient(180deg,#fdfbf6,#f4f7f1)!important;color:#14231a}
+.hero h1,.hero .lead{color:#14231a!important}
+.hero .lead{color:#3f5547!important}
+.stage{overflow:hidden!important;max-width:100%}
+.hero-card{background:radial-gradient(900px 460px at 50% 0%,var(--catA,#dff3e4),#ffffff 74%)!important;color:#14231a}
+.hero-info{background:#ffffff!important;color:#14231a!important}
+.hero-info p{color:#52665a!important}
+.stats b{color:#10231a!important}
+.stats span{color:#43584c!important;font-weight:650}
+@media(max-width:560px){
+ .wrap{padding-inline:14px}
+ .nav{gap:6px;padding-block:10px}
+ .logo{font-size:.92rem;letter-spacing:0}
+ .lang{gap:3px}
+ .lang button{padding:4px 6px;font-size:.72rem}
+ .hero{padding-top:34px}
+}
+@media(max-width:380px){
+ .wrap{padding-inline:12px}
+ .logo{font-size:.86rem}
+ .lang button{padding:4px 5px;font-size:.68rem}
+}
 </style></head>
 <body>
 <header><div class="wrap nav">
@@ -424,15 +456,25 @@ ar:{n1:'الفئات',n2:'سياراتنا',n3:'الحجز',eyebrow:'كراء ا
 let lang='fr',cur=6,filter='all';
 const $=s=>document.querySelector(s);
 function src(c,w){return 'assets/'+c.img+(w?'-800':'')+'.webp'}
-let heroToken=0;
+let heroToken=0,heroTimer=null,priceRaf=null;
 function shortName(n){return n.replace(/^(Dacia|Renault|Hyundai|Citroën|Peugeot|Volkswagen|Toyota) /,'')}
-function animatePrice(to){const el=$('#heroPrice'),from=parseInt(el.textContent)||to,t0=performance.now();
- if(matchMedia('(prefers-reduced-motion: reduce)').matches||from===to){el.textContent=to+' MAD';return}
- (function tick(t){const p=Math.min(1,(t-t0)/520),e=1-Math.pow(1-p,3);
-  el.textContent=Math.round(from+(to-from)*e)+' MAD';if(p<1)requestAnimationFrame(tick)})(t0);}
+function cancelPrice(){if(priceRaf!==null)cancelAnimationFrame(priceRaf);priceRaf=null}
+/* Price is set exactly in the same commit as image+name: no count-up race. */
+function animatePrice(to){cancelPrice();$('#heroPrice').textContent=to+' MAD';}
+function preloadCar(c){return new Promise(resolve=>{
+ const im=new Image();let done=false;
+ const finish=()=>{if(!done){done=true;resolve()}};
+ im.onload=()=>{if(im.decode)im.decode().then(finish).catch(finish);else finish()};
+ im.onerror=finish;
+ im.sizes='(max-width:900px) 100vw,640px';
+ im.srcset=src(c,1)+' 800w, '+src(c)+' 1600w';
+ im.src=src(c);
+ setTimeout(finish,1400);
+});}
 function applyHero(i){const c=CARS[i],im=$('#heroImg'),card=$('#heroCard'),wm=$('#heroWatermark');
+ /* Atomic visual commit: image, watermark, name, spec, chips, exact price. */
  card.dataset.cat=c.cat;
- im.src=src(c);im.srcset=src(c,1)+' 800w, '+src(c)+' 1600w';im.alt=c.alt;
+ im.srcset=src(c,1)+' 800w, '+src(c)+' 1600w';im.src=src(c);im.alt=c.alt;
  wm.textContent=shortName(c.name);wm.classList.remove('swap');
  const name=$('#heroName'),spec=$('#heroSpec');
  name.textContent=c.name;spec.textContent=CATS[c.cat][lang]+' · '+c.spec;
@@ -440,13 +482,22 @@ function applyHero(i){const c=CARS[i],im=$('#heroImg'),card=$('#heroCard'),wm=$(
  $('#heroChips').innerHTML=[c.price+' MAD '+T[lang].perday,CATS[c.cat][lang],...c.spec.split(' · ')].map((s,si)=>'<span style="--d:'+(si*90)+'ms">'+s+'</span>').join('');
  animatePrice(c.price);
  document.querySelectorAll('#thumbs button').forEach((b,j)=>b.classList.toggle('on',j===i));}
-function setHero(i){const prev=cur;cur=i;const im=$('#heroImg'),wm=$('#heroWatermark'),tok=++heroToken;
+function setHero(i,onCommit){const prev=cur;cur=i;const im=$('#heroImg'),wm=$('#heroWatermark'),tok=++heroToken;
+ clearTimeout(heroTimer);cancelPrice();
+ const commit=()=>{if(tok!==heroToken)return;applyHero(i);if(onCommit)onCommit();};
  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(reducedMotion||prev===i||!im.src){applyHero(i);return}
- wm.classList.add('swap');im.classList.remove('car-enter');im.classList.add('car-exit');
- setTimeout(()=>{if(tok!==heroToken)return;applyHero(i);
-  im.classList.remove('car-exit');im.classList.add('car-enter');
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(tok===heroToken)im.classList.remove('car-enter')}));},260);}
+ if(prev===i||!im.getAttribute('src')){im.classList.remove('car-exit','car-enter');commit();return}
+ /* Keep old image+label together until the new image is decoded. */
+ preloadCar(CARS[i]).then(()=>{
+  if(tok!==heroToken)return;
+  if(reducedMotion){im.classList.remove('car-exit','car-enter');commit();return}
+  wm.classList.add('swap');im.classList.remove('car-enter');im.classList.add('car-exit');
+  heroTimer=setTimeout(()=>{if(tok!==heroToken)return;
+   commit();
+   im.classList.remove('car-exit');im.classList.add('car-enter');
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{if(tok===heroToken)im.classList.remove('car-enter')}));
+  },220);
+ });}
 function stepCar(d){selectCar((cur+d+12)%12);pauseAuto(15000);}
 let recent=[];
 function saveState(){try{localStorage.setItem('atlasDrive',JSON.stringify({car:cur,start:$('#bStart').value,end:$('#bEnd').value,del:$('#bDel').value,pay:(document.querySelector('input[name=pay]:checked')||{}).value||'delivery',recent}))}catch(e){}}
@@ -454,9 +505,11 @@ function renderRelated(){const c=CARS[cur],rel=CARS.map((x,i)=>({...x,i})).filte
  $('#related').classList.add('show');$('#relatedTitle').textContent=T[lang].related+' · '+CATS[c.cat][lang];
  $('#relatedGrid').innerHTML=rel.map((x,xi)=>'<article style="--d:'+(xi*90)+'ms" class="card" tabindex="0" onclick="selectCar('+x.i+')"><div class="ph"><img loading="lazy" width="800" height="533" src="'+src(x,1)+'" alt="'+x.alt+'"></div><div class="bd"><span class="badge">'+CATS[x.cat][lang]+'</span><h3>'+x.name+'</h3><p class="spec">'+x.spec+'</p><div class="row"><div class="p">'+x.price+' MAD <small>'+T[lang].perday+'</small></div><button class="res" onclick="event.stopPropagation();bookCar('+x.i+')">'+T[lang].reserve+'</button></div></div></article>').join('');
  $('#recent').innerHTML=recent.length?'<span class="spec">'+T[lang].recent+' :</span>'+recent.map(i=>'<button onclick="selectCar('+i+')">'+CARS[i].name+'</button>').join(''):'';}
-function selectCar(i){recent=[i,...recent.filter(x=>x!==i)].slice(0,4);setHero(i);$('#bCar').value=i;
+function selectCar(i){setHero(i,()=>{
+ recent=[i,...recent.filter(x=>x!==i)].slice(0,4);
+ $('#bCar').value=i;
  $('#stickyName').textContent=CARS[i].name;$('#stickyPrice').textContent=CARS[i].price+' MAD '+T[lang].perday;
- renderFleet();renderRelated();calc();saveState();}
+ renderFleet();renderRelated();calc();saveState();});}
 function renderThumbs(){$('#thumbs').innerHTML=CARS.map((c,i)=>'<button style="--d:'+(i*70)+'ms" aria-label="'+c.name+'" onclick="selectCar('+i+');pauseAuto(15000)"><img loading="lazy" width="104" height="64" src="'+src(c,1)+'" alt="'+c.alt+'"></button>').join('');}
 function renderCats(){$('#cats').innerHTML=Object.keys(CATS).map((k,ki)=>{const n=CARS.filter(c=>c.cat===k).length;
  return '<button style="--d:'+(ki*110)+'ms" class="cat'+(filter===k?' on':'')+'" onclick="setFilter(\''+k+'\')"><div class="ic">'+CATS[k].ic+'</div><h3>'+CATS[k][lang]+'</h3><p>'+CATS[k].d[lang]+'</p><b>'+n+' '+T[lang].models+'</b></button>'}).join('');}
