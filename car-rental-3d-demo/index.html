@@ -11,7 +11,6 @@
 <meta property="og:url" content="https://issamzedka.github.io/ai-sales-agent-whatsapp/car-rental-3d-demo/">
 <meta property="og:image" content="https://issamzedka.github.io/ai-sales-agent-whatsapp/car-rental-3d-demo/assets/dacia-duster-location-casablanca.webp">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" media="(max-width:640px)" href="assets/dacia-duster-location-casablanca-800.webp">
@@ -274,10 +273,6 @@ footer b{font-family:var(--serif);font-size:1.3rem;letter-spacing:.2em;color:var
 .stage{perspective:1100px}
 .watermark{will-change:transform}
 .brands-track{will-change:transform}
-html.gsap-on .brands-track{animation:none}
-html.gsap-on .reveal{opacity:1;transform:none;transition:none}
-html.gsap-on .hero-top>*{animation:none}
-html.gsap-on .hero-card,html.gsap-on .cat,html.gsap-on .card{animation:none}
 .card .ph img{will-change:transform,clip-path}
 .scroll-cue{display:flex;align-items:center;gap:12px;margin-top:38px;font-size:.7rem;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--mut)}
 .scroll-cue i{display:block;width:56px;height:1px;background:var(--gold);transform-origin:left;animation:cue 2.2s cubic-bezier(.7,0,.2,1) infinite}
@@ -332,6 +327,33 @@ input,select{padding:12px 2px}}
 @keyframes spin3d{to{transform:rotate(360deg)}}
 @media(max-width:640px){.hero-3d{display:none!important}.hero-card,.card,.panel,.stickybar,.hero-arrow,.thumbs button.on{box-shadow:0 6px 18px -10px rgba(60,45,15,.22)!important}header,.stickybar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.brands-track{animation-duration:46s}.hero-card{will-change:auto;transform:none}}
 @media(prefers-reduced-motion:reduce){.hero-3d,.hero-3d-hint{transition:none}.hero-3d-load{animation:none}}
+
+/* ===== Images star / light motion (Issam fix): photo first, CSS fade+marquee only ===== */
+.hero{min-height:auto}
+.hero-giant{display:none}
+.watermark{display:none}
+.hero-media{padding:0}
+.hero-frame{width:100%;aspect-ratio:16/10;border-radius:16px 16px 0 0}
+.hero-frame img{object-fit:cover;object-position:center}
+#heroImg{animation:none;translate:none}
+#heroImgTop{clip-path:none;transform:none;transition:opacity .5s ease}
+#heroImgTop.reveal-img{clip-path:none;transform:none;transition:opacity .5s ease}
+.hero-card{transform:none!important;will-change:auto;cursor:default;border-radius:16px}
+.card{transform:none!important;will-change:auto;border-radius:16px}
+.card .ph{aspect-ratio:16/10}
+.card .ph img{width:100%;height:100%;object-fit:cover;object-position:center;will-change:auto;transition:transform .5s ease}
+@media(hover:hover) and (min-width:641px){.card:hover .ph img{transform:scale(1.04)}}
+.thumbs img{object-fit:cover;object-position:center}
+.cats{gap:20px;border-top:0}
+.cat{display:block;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--paper);text-align:start}
+.cat:hover,.cat.on{padding:0;background:var(--paper);border-color:var(--gold2)}
+.cat>img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center}
+.cat .cat-bd{padding:20px;display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:baseline}
+.cat .cat-bd p{grid-column:1/-1}
+.btn-3d{position:absolute;right:16px;bottom:16px;z-index:31;background:rgba(255,253,248,.94);color:var(--ink);border:1px solid var(--gold2);border-radius:999px;padding:10px 18px;font:inherit;font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 28px rgba(60,45,15,.2)}
+.btn-3d:hover{background:var(--ink);color:var(--ivory)}
+.btn-3d[disabled]{opacity:.6;cursor:wait}
+@media(max-width:640px){.btn-3d{display:none!important}.hero-frame{aspect-ratio:16/10}.hero-media{padding:0}.card img{height:100%}.cats{gap:16px}.cat{padding:0}.cat:hover,.cat.on{padding:0}}
 </style></head>
 <body>
 <header><div class="wrap nav">
@@ -339,7 +361,7 @@ input,select{padding:12px 2px}}
 <nav class="links"><a href="#categories" data-i="n1">Catégories</a><a href="#fleet" data-i="n2">Nos voitures</a><a href="#booking" data-i="n3">Réservation</a><a href="#services">Services</a><a href="#faq">FAQ</a></nav>
 <div class="lang"><button data-lang="fr" class="on">🇫🇷 FR</button><button data-lang="en">🇬🇧 EN</button><button data-lang="ar">🇸🇦 عربي</button></div>
 </div></header>
-<div class="hero"><div class="hero-bg" aria-hidden="true"><img src="assets/dacia-duster-location-casablanca-800.webp" alt="" fetchpriority="low" decoding="async"></div><div class="hero-giant" aria-hidden="true">Atlas</div><div class="wrap hero-grid">
+<div class="hero"><div class="hero-giant" aria-hidden="true">Atlas</div><div class="wrap hero-grid">
 <div class="hero-top"><p class="eyebrow" data-i="eyebrow">Location de voitures · Casablanca</p>
 <h1 data-i="h1">La route du Maroc, <em>sans attendre.</em></h1>
 <p class="lead" data-i="lead">Économique, citadine, SUV ou confort : 12 modèles récents, réservation en quelques minutes, livraison à Casablanca ou à l'aéroport Mohammed V.</p>
@@ -353,11 +375,10 @@ input,select{padding:12px 2px}}
 <button type="button" class="hero-arrow prev" data-step="-1" aria-label="Voiture précédente">‹</button>
 <button type="button" class="hero-arrow next" data-step="1" aria-label="Voiture suivante">›</button>
 <div class="hero-media"><div class="hero-frame">
-<img id="heroImg" src="assets/dacia-duster-location-casablanca-800.webp" srcset="assets/dacia-duster-location-casablanca-800.webp 800w" sizes="100vw" width="1600" height="1095" alt="Dacia Duster en location à Casablanca — SUV Atlas Drive" fetchpriority="high" decoding="async">
+<img id="heroImg" src="assets/dacia-duster-location-casablanca-800.webp" srcset="assets/dacia-duster-location-casablanca-800.webp 800w, assets/dacia-duster-location-casablanca.webp 1600w" sizes="(max-width:640px) 100vw, 1100px" width="1600" height="1000" alt="Dacia Duster en location à Casablanca — SUV Atlas Drive" fetchpriority="high" decoding="async">
 <img id="heroImgTop" alt="" aria-hidden="true" decoding="async">
-<div class="hero-3d" id="hero3d" role="img" aria-label="Voiture en 3D interactive — glissez pour la tourner"><div class="hero-3d-load" id="hero3dLoad" aria-hidden="true"></div><div class="hero-3d-hint" data-i="d3hint">3D · Glissez pour tourner</div></div>
+<div class="hero-3d" id="hero3d" role="img" aria-label="Voiture en 3D interactive — glissez pour la tourner"><div class="hero-3d-load" id="hero3dLoad" aria-hidden="true"></div><div class="hero-3d-hint" data-i="d3hint">3D · Glissez pour tourner</div></div><button type="button" id="btn3d" class="btn-3d">Voir en 3D</button>
 </div></div>
-<div class="glare" aria-hidden="true"></div>
 <div class="hero-info"><div><h2 id="heroName">Dacia Duster</h2><p id="heroSpec">SUV · Diesel · Manuelle · 5 places</p></div>
 <div class="hero-chips" id="heroChips"></div>
 <div class="price"><span id="heroPrice">450 MAD</span><small data-i="perday">/ jour</small></div></div>
@@ -568,7 +589,7 @@ let recent=[];
 function saveState(){try{localStorage.setItem('atlasDrive',JSON.stringify({car:cur,start:$('#bStart').value,end:$('#bEnd').value,del:$('#bDel').value,pay:(document.querySelector('input[name=pay]:checked')||{}).value||'delivery',recent}))}catch(e){}}
 function renderRelated(){const c=CARS[cur],rel=CARS.map((x,i)=>({...x,i})).filter(x=>x.cat===c.cat&&x.i!==cur);
  $('#related').classList.add('show');$('#relatedTitle').textContent=T[lang].related+' · '+CATS[c.cat][lang];
- $('#relatedGrid').innerHTML=rel.map((x,xi)=>'<article style="--d:'+(xi*90)+'ms" class="card" tabindex="0" onclick="selectCar('+x.i+')"><div class="ph"><img loading="lazy" decoding="async" width="800" height="533" src="'+src(x,1)+'" alt="'+x.alt+'"></div><div class="bd"><span class="badge">'+CATS[x.cat][lang]+'</span><h3>'+x.name+'</h3><p class="spec">'+trSpec(x.spec)+'</p><div class="row"><div class="p">'+x.price+' MAD <small>'+T[lang].perday+'</small></div><button class="res" onclick="event.stopPropagation();bookCar('+x.i+')">'+T[lang].reserve+'</button></div></div></article>').join('');
+ $('#relatedGrid').innerHTML=rel.map((x,xi)=>'<article style="--d:'+(xi*90)+'ms" class="card" tabindex="0" onclick="selectCar('+x.i+')"><div class="ph"><img loading="lazy" decoding="async" width="800" height="500" src="'+src(x,1)+'" srcset="'+src(x,1)+' 800w" sizes="(max-width:640px) 100vw,400px" alt="'+x.alt+'"></div><div class="bd"><span class="badge">'+CATS[x.cat][lang]+'</span><h3>'+x.name+'</h3><p class="spec">'+trSpec(x.spec)+'</p><div class="row"><div class="p">'+x.price+' MAD <small>'+T[lang].perday+'</small></div><button class="res" onclick="event.stopPropagation();bookCar('+x.i+')">'+T[lang].reserve+'</button></div></div></article>').join('');
  $('#recent').innerHTML=recent.length?'<span class="spec">'+T[lang].recent+' :</span>'+recent.map(i=>'<button onclick="selectCar('+i+')">'+CARS[i].name+'</button>').join(''):'';}
 function selectCar(i){setHero(i,()=>{
  recent=[i,...recent.filter(x=>x!==i)].slice(0,4);
@@ -576,12 +597,12 @@ function selectCar(i){setHero(i,()=>{
  $('#stickyName').textContent=CARS[i].name;$('#stickyPrice').textContent=CARS[i].price+' MAD '+T[lang].perday;
  renderFleet();renderRelated();calc();saveState();});}
 function renderThumbs(){$('#thumbs').innerHTML=CARS.map((c,i)=>'<button style="--d:'+(i*70)+'ms" aria-label="'+c.name+'" onclick="selectCar('+i+');pauseAuto(15000)"><small>'+String(i+1).padStart(2,'0')+'</small><img loading="lazy" decoding="async" width="104" height="64" src="'+src(c,1)+'" alt="'+c.alt+'"></button>').join('');}
-function renderCats(){$('#cats').innerHTML=Object.keys(CATS).map((k,ki)=>{const n=CARS.filter(c=>c.cat===k).length;
- return '<button style="--d:'+(ki*110)+'ms" class="cat'+(filter===k?' on':'')+'" onclick="setFilter(\''+k+'\')"><div class="ic">0'+(ki+1)+'</div><h3>'+CATS[k][lang]+'</h3><p>'+CATS[k].d[lang]+'</p><b>'+n+' '+T[lang].models+'</b></button>'}).join('');}
+function renderCats(){$('#cats').innerHTML=Object.keys(CATS).map((k,ki)=>{const list=CARS.filter(c=>c.cat===k),rep=list[ki%list.length];
+ return '<button style="--d:'+(ki*110)+'ms" class="cat'+(filter===k?' on':'')+'" onclick="setFilter(\''+k+'\')"><img loading="lazy" decoding="async" width="800" height="500" src="'+src(rep,1)+'" srcset="'+src(rep,1)+' 800w" sizes="(max-width:640px) 100vw,600px" alt="'+rep.alt+'"><span class="cat-bd"><h3>0'+(ki+1)+' · '+CATS[k][lang]+'</h3><b>'+list.length+' '+T[lang].models+'</b><p>'+CATS[k].d[lang]+'</p></span></button>'}).join('');}
 function renderFilters(){const ks=['all',...Object.keys(CATS)];
  $('#filters').innerHTML=ks.map(k=>'<button class="'+(filter===k?'on':'')+'" onclick="setFilter(\''+k+'\')">'+(k==='all'?T[lang].all+' (12)':CATS[k][lang]+' ('+CARS.filter(c=>c.cat===k).length+')')+'</button>').join('');}
 function renderFleet(){const list=CARS.map((c,i)=>({...c,i})).filter(c=>filter==='all'||c.cat===filter);
- $('#fleetGrid').innerHTML=list.map((c,ci)=>'<article style="--d:'+(ci*80)+'ms" class="card'+(c.i===cur?' sel':'')+'" tabindex="0" onclick="selectCar('+c.i+')" onkeydown="if(event.key===\'Enter\')selectCar('+c.i+')"><div class="ph"><em>'+String(c.i+1).padStart(2,'0')+'</em><img loading="lazy" decoding="async" width="800" height="533" src="'+src(c,1)+'" srcset="'+(isPhone()?src(c,1)+' 800w':src(c,1)+' 800w, '+src(c)+' 1600w')+'" sizes="(max-width:640px) 100vw,400px" alt="'+c.alt+'"></div><div class="bd"><span class="badge">'+CATS[c.cat][lang]+'</span><h3>'+c.name+'</h3><p class="spec">'+trSpec(c.spec)+'</p><div class="row"><div class="p">'+c.price+' MAD <small>'+T[lang].perday+'</small></div><button class="res" onclick="bookCar('+c.i+')">'+T[lang].reserve+'</button></div></div></article>').join('');}
+ $('#fleetGrid').innerHTML=list.map((c,ci)=>'<article style="--d:'+(ci*80)+'ms" class="card'+(c.i===cur?' sel':'')+'" tabindex="0" onclick="selectCar('+c.i+')" onkeydown="if(event.key===\'Enter\')selectCar('+c.i+')"><div class="ph"><em>'+String(c.i+1).padStart(2,'0')+'</em><img loading="lazy" decoding="async" width="800" height="500" src="'+src(c,1)+'" srcset="'+src(c,1)+' 800w" sizes="(max-width:640px) 100vw,400px" alt="'+c.alt+'"></div><div class="bd"><span class="badge">'+CATS[c.cat][lang]+'</span><h3>'+c.name+'</h3><p class="spec">'+trSpec(c.spec)+'</p><div class="row"><div class="p">'+c.price+' MAD <small>'+T[lang].perday+'</small></div><button class="res" onclick="bookCar('+c.i+')">'+T[lang].reserve+'</button></div></div></article>').join('');}
 function setFilter(k){filter=k;renderCats();renderFilters();renderFleet();
  if(k!=='all')document.getElementById('fleet').scrollIntoView({behavior:'smooth'});}
 function bookCar(i){pauseAuto(20000);selectCar(i);document.getElementById('booking').scrollIntoView({behavior:reduced?'auto':'smooth'});}
@@ -633,10 +654,8 @@ function tiltLoop(){tilt.rx+=(tilt.trx-tilt.rx)*.12;tilt.ry+=(tilt.try_-tilt.ry)
  card.style.transform='rotateY('+tilt.ry.toFixed(2)+'deg) rotateX('+tilt.rx.toFixed(2)+'deg) scale(1.015)';
  if(Math.abs(tilt.trx-tilt.rx)>.05||Math.abs(tilt.try_-tilt.ry)>.05)tilt.raf=requestAnimationFrame(tiltLoop);
  else{tilt.raf=0;if(!tilt.trx&&!tilt.try_)card.style.transform='';}}
-function tiltTo(rx,ry){if(reduced)return;tilt.trx=rx;tilt.try_=ry;if(!tilt.raf)tilt.raf=requestAnimationFrame(tiltLoop);}
-function heroParallax(x,y){card.style.setProperty('--px',(-x*22)+'px');card.style.setProperty('--py',(-y*14)+'px');
- card.style.setProperty('--gx',((x+.5)*100)+'%');card.style.setProperty('--gy',((y+.5)*100)+'%');
- card.style.setProperty('--glare-o','.45');}
+function tiltTo(rx,ry){return;tilt.trx=rx;tilt.try_=ry;if(!tilt.raf)tilt.raf=requestAnimationFrame(tiltLoop);}
+function heroParallax(x,y){}
 card.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.hero-arrow,button,a'))return;dragX=e.clientX;dragY=e.clientY;dragMoved=false;pauseAuto(15000);try{card.setPointerCapture(e.pointerId)}catch(_){}});
 card.addEventListener('pointermove',e=>{if(e.target.closest&&e.target.closest('.hero-arrow'))return;const r=card.getBoundingClientRect();
  const x=Math.max(-.5,Math.min(.5,(e.clientX-r.left)/r.width-.5));
@@ -689,65 +708,7 @@ if(restored&&CARS[restored.car]){recent=Array.isArray(restored.recent)?restored.
 resetAuto();
 document.querySelectorAll('details').forEach(d=>{d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('details[open]').forEach(o=>{if(o!==d)o.open=false})})});
 
-/* V3 GSAP desktop only: phone <=640 never loads GSAP/ScrollTrigger (CSS fade only) */
-function initGsapDesktop(){
- const els=document.querySelectorAll('[data-count]');
- const setFinal=()=>els.forEach(el=>el.textContent=el.dataset.count+(el.dataset.suffix||''));
- if(reduced||!window.gsap||!window.ScrollTrigger){setFinal();return;}
- document.documentElement.classList.add('gsap-on');
- gsap.registerPlugin(ScrollTrigger);
- const mm=gsap.matchMedia();const mobile=isMobile();
- /* Hero intro: huge type + lines stagger */
- gsap.from('.hero-giant',{yPercent:24,opacity:0,duration:1.4,ease:'expo.out'});
- gsap.from('.hero-top > *',{y:mobile?24:56,opacity:0,duration:mobile?.8:1.05,stagger:.09,ease:'expo.out',delay:.1,clearProps:'opacity,transform'});
- gsap.from('.stage',{y:mobile?32:90,rotateX:mobile?0:7,opacity:0,duration:mobile?.9:1.25,ease:'expo.out',delay:.3,clearProps:'opacity,transform'});
- /* Layered parallax scrub: bg scales, giant+h1 move opposite, card drifts */
- if(!mobile){
- gsap.to('.hero-bg img',{scale:1.42,yPercent:10,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
- gsap.to('.hero-giant',{xPercent:-16,yPercent:34,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
- gsap.fromTo('.hero-top',{y:0},{y:-70,immediateRender:false,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
- gsap.fromTo('.stage',{y:0},{y:56,immediateRender:false,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
- gsap.to('.watermark',{xPercent:-7,ease:'none',scrollTrigger:{trigger:'.hero-card',start:'top bottom',end:'bottom top',scrub:1}});}
- /* Counters */
- els.forEach(el=>{const o={v:0},t=+el.dataset.count,suf=el.dataset.suffix||'';
-  gsap.to(o,{v:t,duration:1.6,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 92%',once:true},
-   onUpdate:()=>el.textContent=Math.round(o.v)+suf,onComplete:()=>el.textContent=t+suf});});
- /* Marquee infinite + scroll-velocity skew */
- const track=document.querySelector('.brands-track');
- if(track){const loop=gsap.to(track,{xPercent:-50,duration:26,ease:'none',repeat:-1});
-  track.parentElement.addEventListener('pointerenter',()=>loop.pause());
-  track.parentElement.addEventListener('pointerleave',()=>loop.play());
-  if(!mobile)ScrollTrigger.create({onUpdate:self=>{const sk=gsap.utils.clamp(-7,7,self.getVelocity()/-260);
-   gsap.to(track,{skewX:sk,duration:.35,overwrite:'auto'});}});}
- /* Section reveals stagger (headings, rows, panels, faq) */
- gsap.utils.toArray('section .wrap').forEach(w=>{
-  const kids=w.querySelectorAll('.sec-head,.cat,.step,.panel,details,.places span,.cta-panel,.filters');
-  if(!kids.length)return;
-  gsap.from(kids,{y:mobile?28:64,opacity:0,duration:mobile?.7:.95,stagger:mobile?.05:.09,ease:'expo.out',clearProps:'opacity,transform',
-   scrollTrigger:{trigger:w,start:'top 84%',once:true}});});
- /* Fleet: horizontal-feel entrance + image clip reveal, re-runs on filter re-render when visible */
- let fleetSeen=false;
- function animateFleet(){
-  const cards=document.querySelectorAll('#fleetGrid .card');if(!cards.length)return;
-  if(isMobile()){
-   gsap.set('#fleetGrid .card .ph img',{clearProps:'clipPath,transform,willChange'});
-   gsap.fromTo(cards,{y:24,opacity:0},
-    {y:0,opacity:1,duration:.65,stagger:.06,ease:'power2.out',overwrite:'auto',clearProps:'opacity,transform,willChange'});
-   return;}
-  gsap.fromTo(cards,{x:i=>i%2?150:-150,y:44,opacity:0,rotateY:i=>i%2?-13:13},
-   {x:0,y:0,opacity:1,rotateY:0,duration:1,stagger:.1,ease:'expo.out',overwrite:'auto',clearProps:'opacity,x,y,rotateY,willChange'});
-  gsap.fromTo('#fleetGrid .card .ph img',{clipPath:'inset(0 0 100% 0)',scale:1.28},
-   {clipPath:'inset(0 0 0% 0)',scale:1,duration:1.15,stagger:.1,ease:'expo.out',overwrite:'auto',clearProps:'clipPath,scale,willChange'});}
- const fg=document.getElementById('fleetGrid');
- if(fg){new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){fleetSeen=true;animateFleet();ob.disconnect();}},{threshold:.12}).observe(fg);
-  new MutationObserver(()=>{if(fleetSeen&&fg.getBoundingClientRect().top<innerHeight)animateFleet();}).observe(fg,{childList:true});}
- /* Booking panel 3D entrance */
- gsap.from('#booking .panel',{y:mobile?28:80,rotateX:mobile?0:6,opacity:0,duration:mobile?.7:1.1,ease:'expo.out',clearProps:'opacity,transform',
-  scrollTrigger:{trigger:'#booking',start:'top 78%',once:true}});
- mm.add('(max-width:640px)',()=>{gsap.set('.hero-top,.stage,.card,.card .ph img',{clearProps:'transform,clipPath,willChange'});});
- addEventListener('load',()=>ScrollTrigger.refresh());
-}
-if(matchMedia('(min-width:641px)').matches&&!reduced){const loadScript=src=>new Promise((res,rej)=>{const el=document.createElement('script');el.src=src;el.onload=res;el.onerror=rej;document.head.appendChild(el);});loadScript('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js').then(()=>loadScript('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js')).then(initGsapDesktop).catch(()=>{document.querySelectorAll('[data-count]').forEach(el=>el.textContent=el.dataset.count+(el.dataset.suffix||''));});}else{document.querySelectorAll('[data-count]').forEach(el=>el.textContent=el.dataset.count+(el.dataset.suffix||''));}
+document.querySelectorAll('[data-count]').forEach(el=>el.textContent=el.dataset.count+(el.dataset.suffix||''));
 </script>
 <script type="module">
 /* ===== TRUE 3D hero (Three.js r160) — GLTF car, orbit drag, studio light =====
@@ -770,7 +731,14 @@ const PAINT = [0x2e7d5b,0xb07d2b,0x3d6e8f, 0x315f8f,0x8f3d54,0x274156,
                0xa16207,0x4a5d23,0x37474f, 0x5b3a8e,0x1c2b4a,0x6d1f2c];
 const CAT_PAINT = {eco:0x2e7d5b, city:0x315f8f, suv:0xa16207, comfort:0x5b3a8e};
 
-if (wrap && frame && !isMobile3d()) boot3d(); else if(wrap) wrap.remove(); /* phone: no Three.js/GLB load, photo gallery only */
+/* 3D optional: loads ONLY on desktop button click. Phone: never. Photo is the star. */
+(function(){const btn=document.getElementById('btn3d');
+ if(!wrap||!frame||isMobile3d()){if(wrap)wrap.remove();if(btn)btn.remove();return;}
+ let booted=false;
+ btn.addEventListener('click',e=>{e.stopPropagation();if(booted)return;booted=true;
+  btn.disabled=true;btn.textContent='Chargement 3D…';
+  boot3d().then(()=>{btn.remove();}).catch(()=>{btn.disabled=false;btn.textContent='Voir en 3D';booted=false;});});
+})();
 
 async function boot3d(){
   const withTimeout=(pr,ms)=>Promise.race([pr,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
