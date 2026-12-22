@@ -21,11 +21,11 @@
 :root{--ivory:#faf7f0;--ivory2:#f3ede1;--paper:#fffdf8;--ink:#1c1917;--ink2:#44403c;--mut:#78716c;--gold:#a16207;--gold2:#c9a24b;--line:#e2d9c8;--line2:#d6d3d1;--acc:#a16207;--acc2:#1c1917;--card:#fffdf8;--serif:"Fraunces","Playfair Display",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-html,body{max-width:100vw;overflow-x:clip}
+html,body{width:100%;max-width:100vw;overflow-x:clip}
 body{font-family:var(--sans);background:var(--ivory);color:var(--ink);line-height:1.65;font-weight:400;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--gold);color:#fff}
 a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
-.wrap{width:min(1280px,100%);margin-inline:auto;padding-inline:clamp(18px,4.5vw,48px)}
+.wrap{width:min(1280px,100%);max-width:100%;box-sizing:border-box;margin-inline:auto;padding-inline:clamp(16px,4.5vw,48px)}
 section{padding:clamp(64px,9vw,120px) 0;scroll-margin-top:84px}
 .eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
 h2.title{font-family:var(--serif);font-weight:400;font-size:clamp(2.3rem,5.2vw,4.2rem);line-height:1.04;letter-spacing:-.015em;margin:14px 0 16px}
@@ -33,15 +33,15 @@ h2.title{font-family:var(--serif);font-weight:400;font-size:clamp(2.3rem,5.2vw,4
 .sec-head{margin-bottom:clamp(36px,5vw,64px);border-top:1px solid var(--ink);padding-top:22px;display:grid;grid-template-columns:1fr;gap:6px}
 .note{font-size:.84rem;color:var(--mut);margin-top:14px;font-style:italic;font-family:var(--serif)}
 /* Header */
-header{position:sticky;top:0;z-index:60;background:rgba(250,247,240,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;flex-wrap:nowrap;min-width:0}
-.logo{font-family:var(--serif);font-size:clamp(1.15rem,3.4vw,1.55rem);font-weight:500;letter-spacing:.22em;white-space:nowrap}
+header{position:sticky;top:0;z-index:60;width:100%;max-width:100vw;box-sizing:border-box;overflow-x:clip;background:rgba(250,247,240,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px;padding-inline:clamp(16px,4.5vw,48px);flex-wrap:nowrap;min-width:0;width:100%;max-width:1280px;box-sizing:border-box}
+.logo{font-family:var(--serif);font-size:clamp(1rem,3.4vw,1.55rem);font-weight:500;letter-spacing:.16em;white-space:nowrap;flex:0 1 auto;min-width:0}
 .logo span{font-style:italic;color:var(--gold);letter-spacing:.05em}
 .links{display:flex;gap:34px;font-size:.78rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2)}
 .links a{position:relative;padding:4px 0}
 .links a:after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.7,0,.2,1)}
 .links a:hover:after{transform:scaleX(1);transform-origin:left}
-.lang{display:flex;gap:2px;flex:0 0 auto;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--paper)}
+.lang{display:flex;gap:2px;flex:0 1 auto;min-width:0;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--paper)}
 .lang button{background:none;border:0;border-radius:999px;padding:5px 11px;cursor:pointer;font:inherit;font-size:.78rem;font-weight:600;color:var(--mut);white-space:nowrap;transition:.3s}
 .lang button.on{background:var(--ink);color:var(--ivory)}
 /* Hero editorial */
@@ -68,7 +68,7 @@ h1 em{font-style:italic;font-weight:400;color:var(--gold)}
 /* Gallery stage */
 .stage{perspective:1400px;min-width:0;max-width:100%}
 .hero-card{position:relative;width:min(100%,1180px);margin-inline:auto;background:linear-gradient(165deg,#fffdf8,#f6f0e2);border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:0 50px 100px -30px rgba(60,45,15,.35);transform-style:preserve-3d;will-change:transform;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;animation:heroIn 1.15s cubic-bezier(.2,.8,.25,1) both}
-.watermark{position:absolute;inset:auto 0 118px;z-index:2;text-align:center;font-family:var(--serif);font-style:italic;font-weight:500;line-height:.9;text-transform:uppercase;letter-spacing:.01em;font-size:clamp(3.4rem,13vw,11rem);color:var(--ink);opacity:.16;white-space:nowrap;overflow:hidden;pointer-events:none;transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.25,1)}
+.watermark{position:absolute;inset:auto 72px 118px;z-index:2;text-align:center;font-family:var(--serif);font-style:italic;font-weight:500;line-height:.9;text-transform:uppercase;letter-spacing:.01em;font-size:clamp(3.4rem,13vw,11rem);color:var(--ink);opacity:.16;white-space:nowrap;overflow:hidden;pointer-events:none;transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.25,1)}
 .watermark.swap{opacity:0;transform:translateY(26px)}
 .hero-media{position:relative;z-index:1;padding:clamp(34px,5vw,64px) clamp(14px,4vw,56px) 8px}
 .hero-frame{position:relative;width:min(92%,920px);margin-inline:auto;aspect-ratio:16/9.4;overflow:hidden;border-radius:4px;background:#efe8d8}
@@ -85,7 +85,7 @@ h1 em{font-style:italic;font-weight:400;color:var(--gold)}
 .glare{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:var(--glare-o,0);background:radial-gradient(480px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.4),transparent 65%);mix-blend-mode:screen;transition:opacity .4s}
 .hero-arrow{position:absolute;top:46%;z-index:7;width:56px;height:56px;border-radius:50%;border:1px solid var(--line2);background:rgba(255,253,248,.92);color:var(--ink);font-family:var(--serif);font-size:1.7rem;line-height:1;cursor:pointer;transition:.35s;box-shadow:0 16px 34px rgba(60,45,15,.16)}
 .hero-arrow:hover{background:var(--ink);color:var(--ivory);transform:scale(1.08)}
-.hero-arrow.prev{left:clamp(10px,2.5vw,28px)}.hero-arrow.next{right:clamp(10px,2.5vw,28px)}
+.hero-arrow.prev{left:8px}.hero-arrow.next{right:8px}
 .hero-info{position:relative;z-index:3;display:grid;grid-template-columns:1.2fr .8fr auto;gap:clamp(20px,4vw,56px);align-items:end;padding:clamp(22px,3.5vw,40px) clamp(20px,4vw,56px) clamp(28px,4vw,44px);border-top:1px solid var(--line);margin-top:clamp(18px,3vw,34px)}
 .hero-info h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.6vw,3.6rem);line-height:1.02;letter-spacing:-.015em}
 .hero-info p{color:var(--mut);font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;margin-top:10px}
@@ -219,10 +219,10 @@ footer b{font-family:var(--serif);font-size:1.3rem;letter-spacing:.2em;color:var
  .svc .panel:nth-child(3n+2){border-inline:0;padding-inline:4px}
  .grid2{grid-template-columns:1fr}
  body{padding-bottom:96px}
- .stickybar{display:flex;position:fixed;inset:auto 12px 12px 12px;z-index:70;align-items:center;justify-content:space-between;gap:14px;background:rgba(255,253,248,.96);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:10px 10px 10px 22px;box-shadow:0 24px 48px rgba(60,45,15,.28)}
- .stickybar b{font-family:var(--serif);font-weight:550;font-size:1.05rem;display:block;line-height:1.15}
- .stickybar small{color:var(--gold);font-weight:600}
- .stickybar .btn{padding:13px 24px}
+ .stickybar{display:flex;flex-wrap:nowrap;position:fixed;inset:auto 12px 12px 12px;max-width:calc(100vw - 24px);box-sizing:border-box;z-index:70;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,253,248,.96);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:10px 10px 10px 22px;box-shadow:0 24px 48px rgba(60,45,15,.28)}
+ .stickybar>div{min-width:0;flex:1 1 auto}.stickybar b{font-family:var(--serif);font-weight:550;font-size:.98rem;display:block;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .stickybar small{color:var(--gold);font-weight:600;white-space:nowrap;font-size:.82rem}
+ .stickybar .btn{padding:12px 16px;flex:0 0 auto;white-space:nowrap;font-size:.72rem;letter-spacing:.12em}
  footer{padding-bottom:110px}
 }
 @media(max-width:640px){
@@ -233,7 +233,14 @@ footer b{font-family:var(--serif);font-size:1.3rem;letter-spacing:.2em;color:var
  .hero-info{grid-template-columns:1fr;gap:16px}
  .price{text-align:start}
  .watermark{inset:auto 0 150px;font-size:clamp(3rem,17vw,5rem)}
- .hero-arrow{width:46px;height:46px;top:42%}
+ .hero-arrow{width:42px;height:42px;top:36%;font-size:1.4rem}
+ .hero-arrow.prev{left:6px}.hero-arrow.next{right:6px}
+ .watermark{inset-inline:54px}
+ .hero-media{padding-inline:52px}
+ .nav{gap:8px;padding-inline:14px}
+ .logo{font-size:.95rem;letter-spacing:.1em}
+ .stickybar{inset-inline:10px;padding:9px 9px 9px 16px}
+ .stickybar .btn{padding:11px 13px;font-size:.68rem}
  .hero-frame{width:100%;aspect-ratio:4/3.1}
  .lang button{padding:4px 7px;font-size:.72rem}
  .stats{gap:24px}
@@ -383,6 +390,8 @@ const CATS={eco:{fr:'Économique',en:'Economy',ar:'اقتصادية',ic:'💰',d
 city:{fr:'Citadine',en:'City',ar:'مدينة',ic:'🏙️',d:{fr:'Agile en ville, facile à garer',en:'Agile in town, easy parking',ar:'رشيقة في المدينة وسهلة الركن'}},
 suv:{fr:'SUV',en:'SUV',ar:'دفع رباعي',ic:'⛰️',d:{fr:'Espace et confort longue route',en:'Space and long-road comfort',ar:'مساحة وراحة للطرق الطويلة'}},
 comfort:{fr:'Confort / Premium',en:'Comfort / Premium',ar:'راحة / بريميوم',ic:'✨',d:{fr:'Finition et plaisir de conduite',en:'Finish and driving pleasure',ar:'تشطيب ومتعة قيادة'}}};
+const SPEC_T={en:{'Essence':'Petrol','Diesel':'Diesel','Hybride':'Hybrid','Manuelle':'Manual','Automatique':'Automatic','5 places':'5 seats'},ar:{'Essence':'بنزين','Diesel':'ديزل','Hybride':'هجين','Manuelle':'يدوية','Automatique':'أوتوماتيك','5 places':'5 مقاعد'}};
+function trSpec(spec){if(lang==='fr')return spec;return spec.split(' · ').map(v=>(SPEC_T[lang]&&SPEC_T[lang][v])||v).join(' · ')}
 const T={fr:{all:'Toutes',perday:'/ jour',reserve:'Réserver',models:'modèles',days:'jours',total:'Total estimé',deposit:'Caution estimée (20%)',err:'Choisissez des dates valides (retour après départ).',related:'Dans la même catégorie',recent:'Vus récemment',cont:'Continuez votre réservation',contBtn:'Reprendre',dueNow:'À payer maintenant',dueDelivery:'À payer à la livraison',depositDue:'Acompte en ligne (20%)',rest:'Reste à la livraison',payDelivery:'Paiement à la livraison (espèces/carte à l\'agence)',payOnline:'Acompte en ligne + reste à la livraison'},
 en:{all:'All',perday:'/ day',reserve:'Book',models:'models',days:'days',total:'Estimated total',deposit:'Estimated deposit (20%)',err:'Choose valid dates (return after pick-up).',related:'In the same category',recent:'Recently viewed',cont:'Continue your booking',contBtn:'Resume',dueNow:'Due now',dueDelivery:'Due at delivery',depositDue:'Online deposit (20%)',rest:'Balance at delivery',payDelivery:'Pay at delivery (cash/card at agency)',payOnline:'Online deposit + balance at delivery'},
 ar:{all:'الكل',perday:'/ يوم',reserve:'احجز',models:'موديلات',days:'أيام',total:'المجموع التقديري',deposit:'الضمان التقديري (20٪)',err:'اختر تواريخ صحيحة (العودة بعد الانطلاق).',related:'في نفس الفئة',recent:'شوهدت مؤخراً',cont:'تابع حجزك',contBtn:'استئناف',dueNow:'يُدفع الآن',dueDelivery:'يُدفع عند التسليم',depositDue:'عربون عبر الإنترنت (20٪)',rest:'الباقي عند التسليم',payDelivery:'الدفع عند التسليم (نقداً/بطاقة في الوكالة)',payOnline:'عربون عبر الإنترنت + الباقي عند التسليم'}};
@@ -413,9 +422,9 @@ function applyHero(i){const c=CARS[i],im=$('#heroImg'),card=$('#heroCard'),wm=$(
  im.srcset=src(c,1)+' 800w, '+src(c)+' 1600w';im.src=src(c);im.alt=c.alt;
  wm.textContent=shortName(c.name);wm.classList.remove('swap');
  const name=$('#heroName'),spec=$('#heroSpec');
- name.textContent=c.name;spec.textContent=CATS[c.cat][lang]+' · '+c.spec;
+ name.textContent=c.name;spec.textContent=CATS[c.cat][lang]+' · '+trSpec(c.spec);
  [name,spec].forEach(el=>{el.classList.remove('spec-anim');void el.offsetWidth;el.classList.add('spec-anim')});
- const sp=c.spec.split(' · '),LBL={fr:['Catégorie','Carburant','Boîte','Places'],en:['Category','Fuel','Gearbox','Seats'],ar:['الفئة','الوقود','علبة السرعة','المقاعد']}[lang];
+ const sp=trSpec(c.spec).split(' · '),LBL={fr:['Catégorie','Carburant','Boîte','Places'],en:['Category','Fuel','Gearbox','Seats'],ar:['الفئة','الوقود','علبة السرعة','المقاعد']}[lang];
  $('#heroChips').innerHTML=[CATS[c.cat][lang],sp[0],sp[1],sp[2]].map((v,si)=>'<span style="--d:'+(si*90)+'ms"><i>'+LBL[si]+'</i><b>'+v+'</b></span>').join('');
  $('#heroNum').textContent=String(i+1).padStart(2,'0');
  $('#heroCatTag').textContent=CATS[c.cat][lang];
@@ -447,7 +456,7 @@ let recent=[];
 function saveState(){try{localStorage.setItem('atlasDrive',JSON.stringify({car:cur,start:$('#bStart').value,end:$('#bEnd').value,del:$('#bDel').value,pay:(document.querySelector('input[name=pay]:checked')||{}).value||'delivery',recent}))}catch(e){}}
 function renderRelated(){const c=CARS[cur],rel=CARS.map((x,i)=>({...x,i})).filter(x=>x.cat===c.cat&&x.i!==cur);
  $('#related').classList.add('show');$('#relatedTitle').textContent=T[lang].related+' · '+CATS[c.cat][lang];
- $('#relatedGrid').innerHTML=rel.map((x,xi)=>'<article style="--d:'+(xi*90)+'ms" class="card" tabindex="0" onclick="selectCar('+x.i+')"><div class="ph"><img loading="lazy" width="800" height="533" src="'+src(x,1)+'" alt="'+x.alt+'"></div><div class="bd"><span class="badge">'+CATS[x.cat][lang]+'</span><h3>'+x.name+'</h3><p class="spec">'+x.spec+'</p><div class="row"><div class="p">'+x.price+' MAD <small>'+T[lang].perday+'</small></div><button class="res" onclick="event.stopPropagation();bookCar('+x.i+')">'+T[lang].reserve+'</button></div></div></article>').join('');
+ $('#relatedGrid').innerHTML=rel.map((x,xi)=>'<article style="--d:'+(xi*90)+'ms" class="card" tabindex="0" onclick="selectCar('+x.i+')"><div class="ph"><img loading="lazy" width="800" height="533" src="'+src(x,1)+'" alt="'+x.alt+'"></div><div class="bd"><span class="badge">'+CATS[x.cat][lang]+'</span><h3>'+x.name+'</h3><p class="spec">'+trSpec(x.spec)+'</p><div class="row"><div class="p">'+x.price+' MAD <small>'+T[lang].perday+'</small></div><button class="res" onclick="event.stopPropagation();bookCar('+x.i+')">'+T[lang].reserve+'</button></div></div></article>').join('');
  $('#recent').innerHTML=recent.length?'<span class="spec">'+T[lang].recent+' :</span>'+recent.map(i=>'<button onclick="selectCar('+i+')">'+CARS[i].name+'</button>').join(''):'';}
 function selectCar(i){setHero(i,()=>{
  recent=[i,...recent.filter(x=>x!==i)].slice(0,4);
@@ -460,7 +469,7 @@ function renderCats(){$('#cats').innerHTML=Object.keys(CATS).map((k,ki)=>{const 
 function renderFilters(){const ks=['all',...Object.keys(CATS)];
  $('#filters').innerHTML=ks.map(k=>'<button class="'+(filter===k?'on':'')+'" onclick="setFilter(\''+k+'\')">'+(k==='all'?T[lang].all+' (12)':CATS[k][lang]+' ('+CARS.filter(c=>c.cat===k).length+')')+'</button>').join('');}
 function renderFleet(){const list=CARS.map((c,i)=>({...c,i})).filter(c=>filter==='all'||c.cat===filter);
- $('#fleetGrid').innerHTML=list.map((c,ci)=>'<article style="--d:'+(ci*80)+'ms" class="card'+(c.i===cur?' sel':'')+'" tabindex="0" onclick="selectCar('+c.i+')" onkeydown="if(event.key===\'Enter\')selectCar('+c.i+')"><div class="ph"><em>'+String(c.i+1).padStart(2,'0')+'</em><img loading="lazy" width="800" height="533" src="'+src(c,1)+'" srcset="'+src(c,1)+' 800w, '+src(c)+' 1600w" sizes="(max-width:560px) 100vw,400px" alt="'+c.alt+'"></div><div class="bd"><span class="badge">'+CATS[c.cat][lang]+'</span><h3>'+c.name+'</h3><p class="spec">'+c.spec+'</p><div class="row"><div class="p">'+c.price+' MAD <small>'+T[lang].perday+'</small></div><button class="res" onclick="bookCar('+c.i+')">'+T[lang].reserve+'</button></div></div></article>').join('');}
+ $('#fleetGrid').innerHTML=list.map((c,ci)=>'<article style="--d:'+(ci*80)+'ms" class="card'+(c.i===cur?' sel':'')+'" tabindex="0" onclick="selectCar('+c.i+')" onkeydown="if(event.key===\'Enter\')selectCar('+c.i+')"><div class="ph"><em>'+String(c.i+1).padStart(2,'0')+'</em><img loading="lazy" width="800" height="533" src="'+src(c,1)+'" srcset="'+src(c,1)+' 800w, '+src(c)+' 1600w" sizes="(max-width:560px) 100vw,400px" alt="'+c.alt+'"></div><div class="bd"><span class="badge">'+CATS[c.cat][lang]+'</span><h3>'+c.name+'</h3><p class="spec">'+trSpec(c.spec)+'</p><div class="row"><div class="p">'+c.price+' MAD <small>'+T[lang].perday+'</small></div><button class="res" onclick="bookCar('+c.i+')">'+T[lang].reserve+'</button></div></div></article>').join('');}
 function setFilter(k){filter=k;renderCats();renderFilters();renderFleet();
  if(k!=='all')document.getElementById('fleet').scrollIntoView({behavior:'smooth'});}
 function bookCar(i){pauseAuto(20000);selectCar(i);document.getElementById('booking').scrollIntoView({behavior:reduced?'auto':'smooth'});}
