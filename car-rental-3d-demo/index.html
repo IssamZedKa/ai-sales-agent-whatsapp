@@ -70,20 +70,20 @@ h1 em{font-style:italic;font-weight:400;color:var(--gold)}
 .hero-card{position:relative;width:min(100%,1180px);margin-inline:auto;background:linear-gradient(165deg,#fffdf8,#f6f0e2);border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:0 50px 100px -30px rgba(60,45,15,.35);transform-style:preserve-3d;will-change:transform;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;animation:heroIn 1.15s cubic-bezier(.2,.8,.25,1) both}
 .watermark{position:absolute;inset:auto 72px 118px;z-index:2;text-align:center;font-family:var(--serif);font-style:italic;font-weight:500;line-height:.9;text-transform:uppercase;letter-spacing:.01em;font-size:clamp(3.4rem,13vw,11rem);color:var(--ink);opacity:.16;white-space:nowrap;overflow:hidden;pointer-events:none;transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.25,1)}
 .watermark.swap{opacity:0;transform:translateY(26px)}
-.hero-media{position:relative;z-index:1;padding:clamp(34px,5vw,64px) clamp(14px,4vw,56px) 8px}
+.hero-media{pointer-events:none;position:relative;z-index:1;padding:clamp(34px,5vw,64px) clamp(14px,4vw,56px) 8px}
 .hero-frame{position:relative;width:min(92%,920px);margin-inline:auto;aspect-ratio:16/9.4;overflow:hidden;border-radius:4px;background:#efe8d8}
 .hero-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;pointer-events:none}
 #heroImg{animation:slowZoom 9s ease-in-out infinite alternate}
 #heroImgTop{opacity:0;clip-path:inset(0 0 0 100%);transform:scale(1.14)}
 #heroImgTop.reveal-img{opacity:1;clip-path:inset(0 0 0 0);transform:scale(1);transition:clip-path 1.05s cubic-bezier(.7,0,.2,1),transform 1.4s cubic-bezier(.2,.8,.25,1),opacity .3s}
 @keyframes slowZoom{from{transform:scale(1.01)}to{transform:scale(1.09) translate(-.8%,-.6%)}}
-.hero-count{position:absolute;top:22px;inset-inline-start:clamp(18px,3.5vw,40px);z-index:5;font-family:var(--serif);font-size:1rem;letter-spacing:.14em;color:var(--ink2)}
+.hero-count{pointer-events:none;position:absolute;top:22px;inset-inline-start:clamp(18px,3.5vw,40px);z-index:5;font-family:var(--serif);font-size:1rem;letter-spacing:.14em;color:var(--ink2)}
 .hero-count b{font-size:1.7rem;font-weight:500;color:var(--ink)}
-.hero-cat-tag{position:absolute;top:26px;inset-inline-end:clamp(18px,3.5vw,40px);z-index:5;font-size:.7rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
-.hero-progress{position:absolute;left:0;bottom:0;height:3px;width:100%;background:rgba(28,25,23,.1);z-index:6}
+.hero-cat-tag{pointer-events:none;position:absolute;top:26px;inset-inline-end:clamp(18px,3.5vw,40px);z-index:5;font-size:.7rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.hero-progress{pointer-events:none;position:absolute;left:0;bottom:0;height:3px;width:100%;background:rgba(28,25,23,.1);z-index:6}
 .hero-progress i{display:block;height:100%;width:8.33%;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width 1s cubic-bezier(.7,0,.2,1)}
 .glare{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:var(--glare-o,0);background:radial-gradient(480px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.4),transparent 65%);mix-blend-mode:screen;transition:opacity .4s}
-.hero-arrow{position:absolute;top:46%;z-index:7;width:56px;height:56px;border-radius:50%;border:1px solid var(--line2);background:rgba(255,253,248,.92);color:var(--ink);font-family:var(--serif);font-size:1.7rem;line-height:1;cursor:pointer;transition:.35s;box-shadow:0 16px 34px rgba(60,45,15,.16)}
+.hero-arrow{position:absolute;top:46%;z-index:30;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;width:56px;height:56px;border-radius:50%;border:1px solid var(--line2);background:rgba(255,253,248,.92);color:var(--ink);font-family:var(--serif);font-size:1.7rem;line-height:1;cursor:pointer;transition:.35s;box-shadow:0 16px 34px rgba(60,45,15,.16)}
 .hero-arrow:hover{background:var(--ink);color:var(--ivory);transform:scale(1.08)}
 .hero-arrow.prev{left:8px}.hero-arrow.next{right:8px}
 .hero-info{position:relative;z-index:3;display:grid;grid-template-columns:1.2fr .8fr auto;gap:clamp(20px,4vw,56px);align-items:end;padding:clamp(22px,3.5vw,40px) clamp(20px,4vw,56px) clamp(28px,4vw,44px);border-top:1px solid var(--line);margin-top:clamp(18px,3vw,34px)}
@@ -265,8 +265,8 @@ footer b{font-family:var(--serif);font-size:1.3rem;letter-spacing:.2em;color:var
 <div class="hero-count"><b id="heroNum">07</b> / 12</div>
 <div class="hero-cat-tag" id="heroCatTag">SUV</div>
 <div class="watermark" id="heroWatermark" aria-hidden="true">DUSTER</div>
-<button class="hero-arrow prev" aria-label="Voiture précédente" onclick="stepCar(-1)">‹</button>
-<button class="hero-arrow next" aria-label="Voiture suivante" onclick="stepCar(1)">›</button>
+<button type="button" class="hero-arrow prev" data-step="-1" aria-label="Voiture précédente">‹</button>
+<button type="button" class="hero-arrow next" data-step="1" aria-label="Voiture suivante">›</button>
 <div class="hero-media"><div class="hero-frame">
 <img id="heroImg" src="assets/dacia-duster-location-casablanca.webp" srcset="assets/dacia-duster-location-casablanca-800.webp 800w, assets/dacia-duster-location-casablanca.webp 1600w" sizes="(max-width:900px) 100vw,920px" width="1600" height="1095" alt="Dacia Duster en location à Casablanca — SUV Atlas Drive" fetchpriority="high">
 <img id="heroImgTop" alt="" aria-hidden="true">
@@ -452,6 +452,17 @@ function setHero(i,onCommit){const prev=cur;cur=i;const im=$('#heroImg'),top=$('
   }));
  });}
 function stepCar(d){selectCar((cur+d+12)%12);pauseAuto(15000);}
+/* Arrows: direct binding + document delegation fallback, de-duped per event.
+   Root cause of dead arrows: hero-card pointerdown called setPointerCapture()
+   for clicks starting on the arrow, retargeting pointerup/click to the card,
+   so the button onclick never fired. Card handlers now ignore arrows. */
+function onArrow(e){if(e._stepHandled)return;const b=e.target.closest&&e.target.closest('.hero-arrow');if(!b)return;
+ e._stepHandled=true;e.preventDefault();e.stopPropagation();stepCar(+b.dataset.step||1);}
+document.querySelectorAll('.hero-arrow').forEach(b=>{
+ b.addEventListener('click',onArrow);
+ b.addEventListener('pointerdown',e=>e.stopPropagation());
+ b.addEventListener('pointerup',e=>e.stopPropagation());});
+document.addEventListener('click',onArrow);
 let recent=[];
 function saveState(){try{localStorage.setItem('atlasDrive',JSON.stringify({car:cur,start:$('#bStart').value,end:$('#bEnd').value,del:$('#bDel').value,pay:(document.querySelector('input[name=pay]:checked')||{}).value||'delivery',recent}))}catch(e){}}
 function renderRelated(){const c=CARS[cur],rel=CARS.map((x,i)=>({...x,i})).filter(x=>x.cat===c.cat&&x.i!==cur);
@@ -502,7 +513,10 @@ function setLang(l){lang=l;document.documentElement.lang=l;document.documentElem
  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
  if(l!=='fr'&&I18N[l])document.querySelectorAll('[data-i]').forEach(el=>{if(I18N[l][el.dataset.i])el.innerHTML=I18N[l][el.dataset.i]});
  if(l==='fr')location.hash='fr';
- renderCats();renderFilters();renderBooking();selectCar(cur);}
+ const AL={fr:['Voiture précédente','Voiture suivante'],en:['Previous car','Next car'],ar:['السيارة السابقة','السيارة التالية']}[l];
+ document.querySelector('.hero-arrow.prev').setAttribute('aria-label',AL[0]);
+ document.querySelector('.hero-arrow.next').setAttribute('aria-label',AL[1]);
+ renderCats();renderFilters();renderBooking();renderContinue();selectCar(cur);}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{if(b.dataset.lang==='fr'&&lang!=='fr')location.reload();else setLang(b.dataset.lang)});
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let timer=null,autoPaused=false;
@@ -521,8 +535,8 @@ function tiltTo(rx,ry){if(reduced)return;tilt.trx=rx;tilt.try_=ry;if(!tilt.raf)t
 function heroParallax(x,y){card.style.setProperty('--px',(-x*10)+'px');card.style.setProperty('--py',(-y*7)+'px');
  card.style.setProperty('--gx',((x+.5)*100)+'%');card.style.setProperty('--gy',((y+.5)*100)+'%');
  card.style.setProperty('--glare-o','.45');}
-card.addEventListener('pointerdown',e=>{dragX=e.clientX;dragY=e.clientY;dragMoved=false;pauseAuto(15000);try{card.setPointerCapture(e.pointerId)}catch(_){}});
-card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();
+card.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.hero-arrow,button,a'))return;dragX=e.clientX;dragY=e.clientY;dragMoved=false;pauseAuto(15000);try{card.setPointerCapture(e.pointerId)}catch(_){}});
+card.addEventListener('pointermove',e=>{if(e.target.closest&&e.target.closest('.hero-arrow'))return;const r=card.getBoundingClientRect();
  const x=Math.max(-.5,Math.min(.5,(e.clientX-r.left)/r.width-.5));
  const y=Math.max(-.5,Math.min(.5,(e.clientY-r.top)/r.height-.5));
  if(e.pointerType==='touch'&&dragX!==null){
@@ -558,13 +572,16 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.targe
 window.addEventListener('hashchange',()=>{document.querySelectorAll('.reveal').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in')})});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 renderThumbs();renderCats();renderFilters();renderFleet();renderBooking();
+let restoredCar=null;
+function renderContinue(){const cb=$('#continueBox');if(restoredCar===null||!CARS[restoredCar]){cb.classList.remove('show');cb.innerHTML='';return;}
+ cb.classList.add('show');
+ cb.innerHTML='<b>'+T[lang].cont+'</b> · '+CARS[restoredCar].name+' <button class="res" style="background:var(--gold);color:#fff;border:0;padding:8px 16px;border-radius:999px;cursor:pointer" onclick="bookCar('+restoredCar+')">'+T[lang].contBtn+'</button>';}
 let restored=null;try{restored=JSON.parse(localStorage.getItem('atlasDrive')||'null')}catch(e){}
 if(restored&&CARS[restored.car]){recent=Array.isArray(restored.recent)?restored.recent.filter(i=>CARS[i]):[];
  if(restored.start)$('#bStart').value=restored.start;if(restored.end)$('#bEnd').value=restored.end;
  if(restored.del!==undefined)$('#bDel').value=restored.del;
  if(restored.pay){const r=document.querySelector('input[name=pay][value="'+restored.pay+'"]');if(r)r.checked=true;}
- const cb=$('#continueBox');cb.classList.add('show');
- cb.innerHTML='<b>'+T[lang].cont+'</b> · '+CARS[restored.car].name+' <button class="res" style="background:var(--acc2);color:#fff;border:0;padding:8px 16px;border-radius:999px;cursor:pointer" onclick="bookCar('+restored.car+')">'+T[lang].contBtn+'</button>';
+ restoredCar=restored.car;renderContinue();
  selectCar(restored.car);}else selectCar(6);
 resetAuto();
 document.querySelectorAll('details').forEach(d=>{d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('details[open]').forEach(o=>{if(o!==d)o.open=false})})});
