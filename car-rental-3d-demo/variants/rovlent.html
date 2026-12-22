@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <title>Émeraude Drive Casablanca - Location de voiture à Casablanca, Aéroport Mohammed V</title>
+  <meta name="description" content="Location de voiture à Casablanca avec Émeraude Drive Casablanca. Réservez votre véhicule économique, compact, SUV, berline ou premium à l'aéroport Mohammed V, Casablanca Centre ou Marina. Service 24/7, kilométrage illimité, assurance tous risques.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            emerald: '#2ecc71',
+            gold: '#f1c40f',
+            darkbg: '#0a0a0a',
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .glass { background: rgba(20, 20, 20, 0.75); backdrop-filter: blur(12px); border: 1px solid rgba(46, 204, 113, 0.2); }
+    .marquee { overflow: hidden; white-space: nowrap; position: relative; }
+    .marquee-track { display: inline-block; animation: marquee 25s linear infinite; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .tilt-card { transform-style: preserve-3d; perspective: 1000px; transition: transform 0.1s ease, box-shadow 0.3s ease; }
+    .tilt-card:hover { box-shadow: 0 20px 30px -10px rgba(46, 204, 113, 0.3); }
+  </style>
+</head>
+<body class="bg-darkbg text-gray-100 font-sans">
+  
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 bg-darkbg/90 backdrop-blur-md border-b border-gray-800">
+    <div class="max-w-7xl mx-auto flex items-center justify-between p-4 px-6">
+      <a href="#hero" class="text-xl md:text-2xl font-serif text-emerald font-bold">Émeraude Drive</a>
+      <ul class="hidden md:flex space-x-6 text-sm font-medium">
+        <li><a href="#hero" class="hover:text-emerald transition">Accueil</a></li>
+        <li><a href="#fleet" class="hover:text-emerald transition">Flotte</a></li>
+        <li><a href="#services" class="hover:text-emerald transition">Services</a></li>
+        <li><a href="#steps" class="hover:text-emerald transition">Comment ça marche</a></li>
+        <li><a href="#faq" class="hover:text-emerald transition">FAQ</a></li>
+        <li><a href="#booking" class="hover:text-emerald transition">Réservation</a></li>
+      </ul>
+      <a href="#booking" class="bg-emerald text-darkbg px-4 py-2 rounded-lg font-semibold text-sm hover:bg-emerald/80 transition">Réserver</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center bg-gradient-to-b from-darkbg via-gray-900 to-darkbg px-4 py-20">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(46,204,113,0.1)_0,transparent_70%)]"></div>
+    <div class="relative z-10 max-w-4xl w-full text-center glass p-6 md:p-10 rounded-2xl shadow-2xl">
+      <h1 class="text-3xl md:text-5xl font-serif text-emerald mb-4">Location de voiture à Casablanca</h1>
+      <p class="text-base md:text-lg text-gray-300 mb-8">Votre agence de référence à l'Aéroport Mohammed V, Casablanca Centre et Marina. Véhicules récents, sans caution et paiement à la livraison.</p>
+
+      <!-- Booking Quick Search Bar -->
+      <form id="quickSearchForm" class="grid grid-cols-1 md:grid-cols-4 gap-3 bg-darkbg/80 p-4 rounded-xl border border-gray-800">
+        <select id="quickLocation" class="p-3 rounded-lg bg-gray-900 text-gray-200 border border-gray-700 text-sm focus:border-emerald outline-none" required>
+          <option value="" disabled selected>Lieu de prise en charge</option>
+          <option value="Aéroport Mohammed V">Aéroport Mohammed V</option>
+          <option value="Casablanca Centre">Casablanca Centre</option>
+          <option value="Marina">Marina</option>
+        </select>
+        <input type="date" id="quickStart" class="p-3 rounded-lg bg-gray-900 text-gray-200 border border-gray-700 text-sm focus:border-emerald outline-none" required>
+        <input type="date" id="quickEnd" class="p-3 rounded-lg bg-gray-900 text-gray-200 border border-gray-700 text-sm focus:border-emerald outline-none" required>
+        <select id="quickCategory" class="p-3 rounded-lg bg-gray-900 text-gray-200 border border-gray-700 text-sm focus:border-emerald outline-none" required>
+          <option value="" disabled selected>Catégorie</option>
+          <option value="Toutes">Toutes catégories</option>
+          <option value="Économique">Économique</option>
+          <option value="Compacte">Compacte</option>
+          <option value="SUV">SUV</option>
+          <option value="Berline">Berline</option>
+          <option value="Premium">Premium</option>
+        </select>
+        <button type="submit" class="col-span-1 md:col-span-4 bg-emerald hover:bg-emerald/90 text-darkbg font-bold py-3 rounded-lg transition text-base">Trouver un véhicule</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Marquee Strip -->
+  <div class="marquee bg-emerald text-darkbg py-3 font-semibold text-sm tracking-wider uppercase border-y border-gold/30">
+    <div class="marquee-track">
+      <span>Livraison Aéroport Mohammed V 24/7 ✦ Kilométrage illimité ✦ Assurance tous risques ✦ Sans caution ✦ Paiement à la livraison ✦ Assistance 24/7 ✦</span>
+      <span>Livraison Aéroport Mohammed V 24/7 ✦ Kilométrage illimité ✦ Assurance tous risques ✦ Sans caution ✦ Paiement à la livraison ✦ Assistance 24/7 ✦</span>
+    </div>
+  </div>
+
+  <!-- Trust Stats -->
+  <section class="py-12 bg-gray-950 text-center border-b border-gray-900">
+    <div class="max-w-6xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="p-4 glass rounded-xl">
+        <div class="text-3xl md:text-4xl font-bold text-emerald font-serif">10+</div>
+        <div class="mt-2 text-sm text-gray-400">Années d'expérience</div>
+      </div>
+      <div class="p-4 glass rounded-xl">
+        <div class="text-3xl md:text-4xl font-bold text-emerald font-serif">12+</div>
+        <div class="mt-2 text-sm text-gray-400">Modèles récents</div>
+      </div>
+      <div class="p-4 glass rounded-xl">
+        <div class="text-3xl md:text-4xl font-bold text-emerald font-serif">24/7</div>
+        <div class="mt-2 text-sm text-gray-400">Disponibilité aéroport</div>
+      </div>
+      <div class="p-4 glass rounded-xl">
+        <div class="text-3xl md:text-4xl font-bold text-emerald font-serif">100%</div>
+        <div class="mt-2 text-sm text-gray-400">Clients satisfaits</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fleet Section -->
+  <section id="fleet" class="py-20 bg-darkbg px-4">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-serif text-emerald mb-3">Notre Flotte Automobile</h2>
+        <p class="text-gray-400 max-w-xl mx-auto text-sm">Découvrez nos véhicules parfaitement entretenus pour vos déplacements à Casablanca et partout au Maroc.</p>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div id="filterContainer" class="flex flex-wrap justify-center gap-2 mb-10">
+        <button data-filter="Toutes" class="filter-btn bg-emerald text-darkbg font-semibold py-2 px-4 rounded-lg text-sm transition shadow">Toutes</button>
+        <button data-filter="Économique" class="filter-btn bg-gray-900 text-gray-300 hover:bg-emerald/20 font-semibold py-2 px-4 rounded-lg text-sm transition">Économique</button>
+        <button data-filter="Compacte" class="filter-btn bg-gray-900 text-gray-300 hover:bg-emerald/20 font-semibold py-2 px-4 rounded-lg text-sm transition">Compacte</button>
+        <button data-filter="SUV" class="filter-btn bg-gray-900 text-gray-300 hover:bg-emerald/20 font-semibold py-2 px-4 rounded-lg text-sm transition">SUV</button>
+        <button data-filter="Berline" class="filter-btn bg-gray-900 text-gray-300 hover:bg-emerald/20 font-semibold py-2 px-4 rounded-lg text-sm transition">Berline</button>
+        <button data-filter="Premium" class="filter-btn bg-gray-900 text-gray-300 hover:bg-emerald/20 font-semibold py-2 px-4 rounded-lg text-sm transition">Premium</button>
+      </div>
+
+      <!-- Fleet Grid -->
+      <div id="fleetGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="py-20 bg-gray-950 px-4 border-t border-gray-900">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-serif text-emerald mb-3">Nos Services Premium</h2>
+        <p class="text-gray-400 text-sm">Un accompagnement sur-mesure pour un séjour en toute sérénité.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="tilt-card glass p-6 rounded-xl">
+          <div class="text-emerald text-3xl mb-4">✈️</div>
+          <h3 class="text-lg font-semibold text-gray-100 mb-2">Livraison Aéroport Mohammed V 24/7</h3>
+          <p class="text-gray-400 text-sm">Votre véhicule vous attend dès votre arrivée, de jour comme de nuit, sans attente.</p>
+        </div>
+        <div class="tilt-card glass p-6 rounded-xl">
+          <div class="text-emerald text-3xl mb-4">🛣️</div>
+          <h3 class="text-lg font-semibold text-gray-100 mb-2">Kilométrage Illimité</h3>
+          <p class="text-gray-400 text-sm">Parcourez le Maroc en toute liberté sans vous soucier du nombre de kilomètres.</p>
+        </div>
+        <div class="tilt-card glass p-6 rounded-xl">
+          <div class="text-emerald text-3xl mb-4">🛡️</div>
+          <h3 class="text-lg font-semibold text-gray-100 mb-2">Assurance Tous Risques</h3>
+          <p class="text-gray-400 text-sm">Roulez l'esprit tranquille grâce à notre couverture complète incluse.</p>
+        </div>
+        <div class="tilt-card glass p-6 rounded-xl">
+          <div class="text-emerald text-3xl mb-4">📞</div>
+          <h3 class="text-lg font-semibold text-gray-100 mb-2">Assistance 24/7</h3>
+          <p class="text-gray-400 text-sm">Une équipe dédiée à votre écoute à tout moment pour toute assistance routière.</p>
+        </div>
+        <div class="tilt-card glass p-6 rounded-xl">
+          <div class="text-emerald text-3xl mb-4">🤝</div>
+          <h3 class="text-lg font-semibold text-gray-100 mb-2">Options Sans Caution</h3>
+          <p class="text-gray-400 text-sm">Formules flexibles adaptées pour simplifier au maximum votre location.</p>
+        </div>
+        <div class="tilt-card glass p-6 rounded-xl">
+          <div class="text-emerald text-3xl mb-4">💶</div>
+          <h3 class="text-lg font-semibold text-gray-100 mb-2">Paiement à la Livraison</h3>
+          <p class="text-gray-400 text-sm">Réglez directement sur place lors de la remise des clés (Espèces ou Carte).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it Works -->
+  <section id="steps" class="py-20 bg-darkbg px-4">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-serif text-emerald mb-3">Comment ça marche en 3 étapes</h2>
+        <p class="text-gray-400 text-sm">Louer une voiture à Casablanca n'a jamais été aussi simple.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="text-center p-6 glass rounded-xl">
+          <div class="w-12 h-12 bg-emerald/20 text-emerald rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-4">1</div>
+          <h3 class="font-semibold text-lg mb-2">Choisissez votre véhicule</h3>
+          <p class="text-gray-400 text-sm">Sélectionnez le modèle et la catégorie adaptés à vos besoins parmi notre flotte.</p>
+        </div>
+        <div class="text-center p-6 glass rounded-xl">
+          <div class="w-12 h-12 bg-emerald/20 text-emerald rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-4">2</div>
+          <h3 class="font-semibold text-lg mb-2">Réservez en ligne</h3>
+          <p class="text-gray-400 text-sm">Indiquez vos dates, votre lieu de prise en charge (Aéroport, Centre ou Marina) et vos options.</p>
+        </div>
+        <div class="text-center p-6 glass rounded-xl">
+          <div class="w-12 h-12 bg-emerald/20 text-emerald rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-4">3</div>
+          <h3 class="font-semibold text-lg mb-2">Profitez de la route</h3>
+          <p class="text-gray-400 text-sm">Récupérez les clés avec paiement à la livraison et partez en toute tranquillité.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-20 bg-gray-950 px-4 border-t border-gray-900">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-serif text-emerald mb-3">Avis Clients</h2>
+        <p class="text-gray-400 text-sm">Ce que disent nos clients de leur expérience avec Émeraude Drive.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass p-6 rounded-xl">
+          <div class="text-gold mb-2">★★★★★</div>
+          <p class="text-gray-300 text-sm mb-4">"Service impeccable à l'Aéroport Mohammed V. La voiture était propre, récente et conforme à la réservation. Je recommande vivement !"</p>
+          <div class="text-emerald font-semibold text-sm">Karim B. — Paris</div>
+        </div>
+        <div class="glass p-6 rounded-xl">
+          <div class="text-gold mb-2">★★★★★</div>
+          <p class="text-gray-300 text-sm mb-4">"Très professionnels. Livraison rapide à la Marina de Casablanca et restitution très fluide. Prix transparents sans mauvaise surprise."</p>
+          <div class="text-emerald font-semibold text-sm">Sophia M. — Casablanca</div>
+        </div>
+        <div class="glass p-6 rounded-xl">
+          <div class="text-gold mb-2">★★★★★</div>
+          <p class="text-gray-300 text-sm mb-4">"J'ai loué un Duster pour un road trip à travers le Maroc. Kilométrage illimité et assistance au top. Merci Émeraude Drive !"</p>
+          <div class="text-emerald font-semibold text-sm">Mehdi L. — Lyon</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SEO Section -->
+  <section id="faq" class="py-20 bg-darkbg px-4">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-serif text-emerald mb-3">Foire Aux Questions</h2>
+        <p class="text-gray-400 text-sm">Tout ce que vous devez savoir sur la location de voiture à Casablanca.</p>
+      </div>
+      <div class="space-y-4">
+        <div class="glass p-5 rounded-xl">
+          <h3 class="font-semibold text-base text-gray-200 mb-2">Quels documents sont nécessaires pour louer une voiture ?</h3>
+          <p class="text-gray-400 text-sm">Un permis de conduire valide (national ou international) et une pièce d'identité (carte nationale ou passeport).</p>
+        </div>
+        <div class="glass p-5 rounded-xl">
+          <h3 class="font-semibold text-base text-gray-200 mb-2">Puis-je récupérer ma voiture directement à l'Aéroport Mohammed V ?</h3>
+          <p class="text-gray-400 text-sm">Oui, notre service de livraison à l'aéroport Mohammed V est disponible 24h/24 et 7j/7 sur simple réservation.</p>
+        </div>
+        <div class="glass p-5 rounded-xl">
+          <h3 class="font-semibold text-base text-gray-200 mb-2">Comment fonctionne le paiement ?</h3>
+          <p class="text-gray-400 text-sm">Chez Émeraude Drive, le paiement s'effectue directement à la livraison du véhicule (en espèces ou par carte bancaire).</p>
+        </div>
+        <div class="glass p-5 rounded-xl">
+          <h3 class="font-semibold text-base text-gray-200 mb-2">Le kilométrage est-il vraiment illimité ?</h3>
+          <p class="text-gray-400 text-sm">Oui, tous nos véhicules bénéficient du kilométrage illimité pour vous permettre de voyager sans contrainte à travers le Maroc.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Form Section -->
+  <section id="booking" class="py-20 bg-gray-950 px-4 border-t border-gray-900">
+    <div class="max-w-3xl mx-auto glass p-8 rounded-2xl shadow-2xl">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-serif text-emerald mb-2">Réservation en Ligne</h2>
+        <p class="text-gray-400 text-sm">Remplissez le formulaire ci-dessous pour réserver votre véhicule.</p>
+      </div>
+
+      <form id="bookingForm" class="space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm text-gray-300 mb-1">Nom complet *</label>
+            <input type="text" id="bookName" class="w-full p-3 rounded-lg bg-gray-900 border border-gray-700 text-gray-100 text-sm focus:border-emerald outline-none" required placeholder="Votre nom">
+          </div>
+          <div>
+            <label class="block text-sm text-gray-300 mb-1">Téléphone / WhatsApp *</label>
+            <input type="tel" id="bookPhone" class="w-full p-3 rounded-lg bg-gray-900 border border-gray-700 text-gray-100 text-sm focus:border-emerald outline-none" required placeholder="+212 6 XX XX XX XX">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm text-gray-300 mb-1">Email *</label>
+            <input type="email" id="bookEmail" class="w-full p-3 rounded-lg bg-gray-900 border border-gray-700 text-gray-100 text-sm focus:border-emerald outline-none" required placeholder="votre@email.com">
+          </div>
+          <div>
+            <label class="block text-sm text-gray-300 mb-1">Modèle de véhicule *</label>
+            <select id="bookModel" class="w-full p-3 rounded-lg bg-gray-900 border border-gray-700 text-gray-100 text-sm focus:border-emerald outline-none" required>
+              <option value="" disabled selected>Sélectionnez un modèle</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-sm text-gray-300 mb-1">Lieu de prise en charge *</label>
+            <select id="bookLocation" class="w-full p-3 rounded-lg bg-gray-900 border border-gray-700 text-gray-100 text-sm focus:border-emerald outline-none" required>
+              <option value="Aéroport Mohammed V">Aéroport Mohammed V</option>
+              <option value="Casablanca Centre">Casablanca Centre</option>
+              <option value="Marina">Marina</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-300 mb-1">Date de départ *</label>
+            <input type="date" id="bookStart" class="w-full p-3 rounded-lg bg-gray-900 border border-gray-700 text-gray-100 text-sm focus:border-emerald outline-none" required>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-300 mb-1">Date de retour *</label>
+            <input type="date" id="bookEnd" class="w-full p-3 rounded-lg bg-gray-900 border border-gray-700 text-gray-100 text-sm focus:border-emerald outline-none" required>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm text-gray-300 mb-2">Options supplémentaires</label>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <label class="flex items-center space-x-2 text-sm text-gray-300 bg-gray-900 p-3 rounded-lg border border-gray-800">
+              <input type="checkbox" name="option" value="GPS" class="accent-emerald">
+              <span>GPS Intégré (+50 MAD)</span>
+            </label>
+            <label class="flex items-center space-x-2 text-sm text-gray-300 bg-gray-900 p-3 rounded-lg border border-gray-800">
+              <input type="checkbox" name="option" value="Siege bebe" class="accent-emerald">
+              <span>Siège bébé (+40 MAD)</span>
+            </label>
+            <label class="flex items-center space-x-2 text-sm text-gray-300 bg-gray-900 p-3 rounded-lg border border-gray-800">
+              <input type="checkbox" name="option" value="Conducteur supp" class="accent-emerald">
+              <span>Conducteur supp. (Gratuit)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Estimated Total -->
+        <div class="bg-emerald/10 border border-emerald/30 p-4 rounded-xl flex items-center justify-between">
+          <span class="text-sm font-medium text-gray-200">Estimation du total :</span>
+          <span id="estimatedTotal" class="text-2xl font-bold text-emerald">0 MAD</span>
+        </div>
+
+        <button type="submit" class="w-full bg-emerald hover:bg-emerald/90 text-darkbg font-bold py-3.5 rounded-lg transition text-base">Confirmer la réservation</button>
+      </form>
+
+      <!-- Confirmation Summary Box -->
+      <div id="confirmationBox" class="hidden mt-6 p-6 bg-emerald/20 border border-emerald rounded-xl text-center">
+        <h3 class="text-xl font-serif text-emerald mb-2">Réservation enregistrée avec succès !</h3>
+        <p id="confirmationText" class="text-sm text-gray-200 mb-4"></p>
+        <p class="text-xs text-gray-400">Un conseiller vous contactera rapidement par téléphone/WhatsApp pour valider les détails. Paiement sur place à la livraison.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-darkbg text-gray-400 py-12 px-4 border-t border-gray-900 text-sm">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+      <div>
+        <div class="text-lg font-serif text-emerald font-bold mb-3">Émeraude Drive</div>
+        <p class="text-xs text-gray-400 leading-relaxed">Votre partenaire de confiance pour la location de voitures à Casablanca et à l'Aéroport Mohammed V. Service professionnel 24/7.</p>
+      </div>
+      <div>
+        <h4 class="text-gray-200 font-semibold mb-3">Liens rapides</h4>
+        <ul class="space-y-2 text-xs">
+          <li><a href="#hero" class="hover:text-emerald transition">Accueil</a></li>
+          <li><a href="#fleet" class="hover:text-emerald transition">Notre flotte</a></li>
+          <li><a href="#services" class="hover:text-emerald transition">Services</a></li>
+          <li><a href="#booking" class="hover:text-emerald transition">Réservation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-gray-200 font-semibold mb-3">Agences</h4>
+        <ul class="space-y-2 text-xs">
+          <li>Aéroport Mohammed V, Casablanca</li>
+          <li>Casablanca Centre Ville</li>
+          <li>Marina de Casablanca</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-gray-200 font-semibold mb-3">Contact & WhatsApp</h4>
+        <p class="text-xs mb-2">Téléphone : +212 5 22 00 00 00</p>
+        <p class="text-xs mb-4">WhatsApp : +212 6 00 00 00 00</p>
+        <a href="https://wa.me/212600000000" target="_blank" class="inline-block bg-emerald text-darkbg font-semibold px-4 py-2 rounded-lg text-xs hover:bg-emerald/80 transition">Discuter sur WhatsApp</a>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto border-t border-gray-900 pt-6 text-center text-xs text-gray-500">
+      &copy; 2025 Émeraude Drive Casablanca. Tous droits réservés.
+    </div>
+  </footer>
+
+  <!-- JavaScript for Fleet, Filters, Tilt & Booking Logic -->
+  <script>
+    const fleetData = [
+      { name: "Dacia Logan", category: "Économique", price: 249, seats: "4 places", luggage: "2 bagages", trans: "Manuelle", fuel: "Essence" },
+      { name: "Kia Picanto", category: "Économique", price: 229, seats: "4 places", luggage: "2 bagages", trans: "Manuelle", fuel: "Essence" },
+      { name: "Hyundai i10", category: "Économique", price: 239, seats: "4 places", luggage: "2 bagages", trans: "Manuelle", fuel: "Essence" },
+      { name: "Dacia Sandero Stepway", category: "Compacte", price: 299, seats: "5 places", luggage: "3 bagages", trans: "Manuelle", fuel: "Essence" },
+      { name: "Renault Clio 5", category: "Compacte", price: 349, seats: "5 places", luggage: "3 bagages", trans: "Manuelle", fuel: "Essence" },
+      { name: "Peugeot 208", category: "Compacte", price: 379, seats: "5 places", luggage: "3 bagages", trans: "Manuelle", fuel: "Essence" },
+      { name: "Dacia Duster", category: "SUV", price: 449, seats: "5 places", luggage: "4 bagages", trans: "Manuelle", fuel: "Diesel" },
+      { name: "Renault Captur", category: "SUV", price: 499, seats: "5 places", luggage: "3 bagages", trans: "Automatique", fuel: "Diesel" },
+      { name: "Hyundai Tucson", category: "SUV", price: 649, seats: "5 places", luggage: "4 bagages", trans: "Automatique", fuel: "Diesel" },
+      { name: "Toyota Corolla", category: "Berline", price: 549, seats: "5 places", luggage: "4 bagages", trans: "Automatique", fuel: "Hybride" },
+      { name: "Volkswagen Golf 8", category: "Berline", price: 599, seats: "5 places", luggage: "3 bagages", trans: "Automatique", fuel: "Diesel" },
+      { name: "Mercedes Classe C", category: "Premium", price: 1199, seats: "5 places", luggage: "4 bagages", trans: "Automatique", fuel: "Diesel" }
+    ];
+
+    const fleetGrid = document.getElementById('fleetGrid');
+    const bookModelSelect = document.getElementById('bookModel');
+
+    function renderFleet(filter = 'Toutes') {
+      fleetGrid.innerHTML = '';
+      const filtered = filter === 'Toutes' ? fleetData : fleetData.filter(car => car.category === filter);
+      
+      filtered.forEach(car => {
+        const card = document.createElement('div');
+        card.className = 'tilt-card glass p-6 rounded-xl flex flex-col justify-between';
+        card.innerHTML = `
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-xs bg-emerald/20 text-emerald px-2.5 py-1 rounded-full font-medium">${car.category}</span>
+              <span class="text-lg font-bold text-emerald">${car.price} MAD<span class="text-xs text-gray-400 font-normal">/jour</span></span>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-100 mb-3">${car.name}</h3>
+            <ul class="text-xs text-gray-300 space-y-1.5 mb-6">
+              <li>👤 ${car.seats}</li>
+              <li>🧳 ${car.luggage}</li>
+              <li>⚙️ ${car.trans}</li>
+              <li>⛽ ${car.fuel}</li>
+            </ul>
+          </div>
+          <button onclick="selectCar('${car.name}')" class="w-full bg-emerald hover:bg-emerald/90 text-darkbg font-semibold py-2.5 rounded-lg text-sm transition">Réserver</button>
+        `;
+        fleetGrid.appendChild(card);
+      });
+    }
+
+    function populateModelSelect() {
+      fleetData.forEach(car => {
+        const opt = document.createElement('option');
+        opt.value = car.name;
+        opt.textContent = `${car.name} (${car.price} MAD/jour)`;
+        bookModelSelect.appendChild(opt);
+      });
+    }
+
+    window.selectCar = function(modelName) {
+      bookModelSelect.value = modelName;
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      calculateTotal();
+    };
+
+    // Filter Buttons logic
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.className = 'filter-btn bg-gray-900 text-gray-300 hover:bg-emerald/20 font-semibold py-2 px-4 rounded-lg text-sm transition');
+        e.target.className = 'filter-btn bg-emerald text-darkbg font-semibold py-2 px-4 rounded-lg text-sm transition shadow';
+        renderFleet(e.target.getAttribute('data-filter'));
+      });
+    });
+
+    // Quick Search Form
+    document.getElementById('quickSearchForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const cat = document.getElementById('quickCategory').value;
+      if(cat && cat !== 'Toutes') {
+        renderFleet(cat);
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          if(b.getAttribute('data-filter') === cat) {
+            b.click();
+          }
+        });
+      } else {
+        renderFleet('Toutes');
+      }
+      document.getElementById('fleet').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Pricing Calculation Logic
+    const startInput = document.getElementById('bookStart');
+    const endInput = document.getElementById('bookEnd');
+    const totalDisplay = document.getElementById('estimatedTotal');
+
+    function calculateTotal() {
+      const modelName = bookModelSelect.value;
+      const start = new Date(startInput.value);
+      const end = new Date(endInput.value);
+      
+      if(!modelName || isNaN(start) || isNaN(end) || end <= start) {
+        totalDisplay.textContent = '0 MAD';
+        return;
+      }
+
+      const car = fleetData.find(c => c.name === modelName);
+      if(!car) return;
+
+      const diffTime = Math.abs(end - start);
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) || 1;
+      
+      let baseTotal = diffDays * car.price;
+
+      // Add options
+      document.querySelectorAll('input[name="option"]:checked').forEach(opt => {
+        if(opt.value === 'GPS') baseTotal += 50 * diffDays;
+        if(opt.value === 'Siege bebe') baseTotal += 40 * diffDays;
+      });
+
+      totalDisplay.textContent = baseTotal.toLocaleString() + ' MAD';
+    }
+
+    bookModelSelect.addEventListener('change', calculateTotal);
+    startInput.addEventListener('change', calculateTotal);
+    endInput.addEventListener('change', calculateTotal);
+    document.querySelectorAll('input[name="option"]').forEach(ch => ch.addEventListener('change', calculateTotal));
+
+    // Booking Submission
+    document.getElementById('bookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('bookName').value;
+      const model = bookModelSelect.value;
+      const location = document.getElementById('bookLocation').value;
+      const start = startInput.value;
+      const end = endInput.value;
+      const total = totalDisplay.textContent;
+
+      document.getElementById('confirmationText').textContent = `Merci ${name} ! Votre réservation pour la ${model} à ${location} du ${start} au ${end} (Total estimé : ${total}) a bien été prise en compte.`;
+      document.getElementById('confirmationBox').classList.remove('hidden');
+      document.getElementById('confirmationBox').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // 3D Tilt Effect on mousemove for tilt-cards
+    const isTouch = window.matchMedia('(pointer: coarse)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!isTouch && !prefersReducedMotion) {
+      document.addEventListener('mousemove', (e) => {
+        document.querySelectorAll('.tilt-card').forEach(card => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          
+          if (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -6;
+            const rotateY = ((x - centerX) / centerX) * 6;
+            card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+          } else {
+            card.style.transform = `rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+          }
+        });
+      });
+    }
+
+    // Initialize
+    renderFleet('Toutes');
+    populateModelSelect();
+  </script>
+</body>
+</html>
