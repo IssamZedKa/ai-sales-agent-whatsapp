@@ -240,6 +240,31 @@ footer{background:#fff;border-top:1px solid var(--line);color:var(--mut)}
 .card .ph,.card .bd{transform:translateZ(22px)}
 .card:hover{transform:none}
 @media(prefers-reduced-motion:reduce){.hero-card,.card{transform:none!important}.hero-card .glare{display:none}}
+
+/* Reel-style hero stage — original: giant watermark, sliding car, arrows */
+.hero-grid{grid-template-columns:1fr;gap:26px}
+.hero-grid>div:first-child{max-width:760px}
+.stage{width:100%}
+.hero-card{--catA:#dff3e4;--catB:#0e7a45;background:radial-gradient(900px 460px at 50% 0%,var(--catA),#fff 72%);transition:background .6s}
+.hero-card[data-cat="city"]{--catA:#dbeafe;--catB:#2563eb}
+.hero-card[data-cat="suv"]{--catA:#fdeeda;--catB:#d97706}
+.hero-card[data-cat="comfort"]{--catA:#ede9fe;--catB:#7c3aed}
+.hero-card[data-cat="eco"]{--catA:#dff3e4;--catB:#0e7a45}
+.watermark{position:absolute;inset:18px 0 auto;z-index:0;text-align:center;font-weight:900;letter-spacing:.02em;line-height:.95;text-transform:uppercase;font-size:clamp(2.6rem,9vw,7.5rem);color:var(--catB);opacity:.14;white-space:nowrap;overflow:hidden;pointer-events:none;transition:opacity .35s,transform .5s}
+.watermark.swap{opacity:0;transform:translateY(14px)}
+#heroImg{animation:none;position:relative;z-index:1;width:min(94%,980px);margin:54px auto 6px;border-radius:20px;box-shadow:0 30px 60px rgba(20,50,35,.28);transition:transform .55s cubic-bezier(.2,.8,.25,1),opacity .3s}
+#heroImg.car-exit{transform:translateX(-70px) rotate(-2deg) scale(.96);opacity:0}
+#heroImg.car-enter{transform:translateX(110px) rotate(2.5deg) scale(.94);opacity:0;transition:none}
+.hero-info{position:relative;z-index:2}
+.hero-arrow{position:absolute;top:44%;z-index:5;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.92);color:#123524;font-size:1.5rem;font-weight:900;cursor:pointer;box-shadow:0 12px 28px rgba(20,50,35,.2);transition:transform .25s,background .25s}
+.hero-arrow:hover{transform:scale(1.1);background:#fff}
+.hero-arrow.prev{left:14px}.hero-arrow.next{right:14px}
+.hero-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.hero-chips span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:700;color:#23402f;animation:fadeUp .55s cubic-bezier(.2,.8,.25,1) both;animation-delay:var(--d,0ms)}
+.hero-chips span:first-child{background:var(--catB);color:#fff;border-color:var(--catB)}
+.hero-info .price{background:var(--catB);color:#fff;font-size:1.25rem}
+.spec-anim{animation:fadeUp .55s cubic-bezier(.2,.8,.25,1) both}
+@media(max-width:900px){.watermark{font-size:clamp(2.1rem,13vw,4rem);inset:12px 0 auto}#heroImg{width:96%;margin-top:44px;min-height:0}.hero-arrow{width:42px;height:42px;top:40%}.hero-arrow.prev{left:8px}.hero-arrow.next{right:8px}}
 </style></head>
 <body>
 <header><div class="wrap nav">
@@ -254,10 +279,13 @@ footer{background:#fff;border-top:1px solid var(--line);color:var(--mut)}
 <div class="from"><span data-i="from">À partir de</span> <b>250 MAD</b><span data-i="from2">/ jour · livraison aéroport disponible</span></div>
 <div class="cta"><a class="btn" href="#booking" data-i="cta1">Réserver maintenant</a><a class="btn ghost" href="#fleet" data-i="cta2">Voir les 12 voitures</a></div>
 <div class="stats"><div><b data-count="12">0</b><span data-i="s1">modèles</span></div><div><b data-count="4">0</b><span data-i="s2">catégories</span></div><div><b data-count="24" data-suffix="/7">0/7</b><span data-i="s3">assistance</span></div></div></div>
-<div class="stage"><div class="hero-card" id="heroCard">
+<div class="stage"><div class="hero-card" id="heroCard" data-cat="suv">
+<div class="watermark" id="heroWatermark" aria-hidden="true">DUSTER</div>
+<button class="hero-arrow prev" aria-label="Voiture précédente" onclick="stepCar(-1)">‹</button>
+<button class="hero-arrow next" aria-label="Voiture suivante" onclick="stepCar(1)">›</button>
 <img id="heroImg" src="assets/dacia-duster-location-casablanca.webp" srcset="assets/dacia-duster-location-casablanca-800.webp 800w, assets/dacia-duster-location-casablanca.webp 1600w" sizes="(max-width:900px) 100vw,640px" width="1600" height="1095" alt="Dacia Duster en location à Casablanca — SUV Atlas Drive" fetchpriority="high">
 <div class="glare" aria-hidden="true"></div>
-<div class="hero-info"><div><h2 id="heroName">Dacia Duster</h2><p id="heroSpec">SUV · Diesel · Manuelle · 5 places</p></div>
+<div class="hero-info"><div><h2 id="heroName">Dacia Duster</h2><p id="heroSpec">SUV · Diesel · Manuelle · 5 places</p><div class="hero-chips" id="heroChips"></div></div>
 <div class="price"><span id="heroPrice">450 MAD</span><small data-i="perday">/ jour</small></div></div></div>
 <div class="thumbs" id="thumbs"></div></div>
 </div></div>
@@ -381,11 +409,30 @@ ar:{n1:'الفئات',n2:'سياراتنا',n3:'الحجز',eyebrow:'كراء ا
 let lang='fr',cur=6,filter='all';
 const $=s=>document.querySelector(s);
 function src(c,w){return 'assets/'+c.img+(w?'-800':'')+'.webp'}
-function setHero(i){cur=i;const c=CARS[i];const im=$('#heroImg');
+let heroToken=0;
+function shortName(n){return n.replace(/^(Dacia|Renault|Hyundai|Citroën|Peugeot|Volkswagen|Toyota) /,'')}
+function animatePrice(to){const el=$('#heroPrice'),from=parseInt(el.textContent)||to,t0=performance.now();
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||from===to){el.textContent=to+' MAD';return}
+ (function tick(t){const p=Math.min(1,(t-t0)/520),e=1-Math.pow(1-p,3);
+  el.textContent=Math.round(from+(to-from)*e)+' MAD';if(p<1)requestAnimationFrame(tick)})(t0);}
+function applyHero(i){const c=CARS[i],im=$('#heroImg'),card=$('#heroCard'),wm=$('#heroWatermark');
+ card.dataset.cat=c.cat;
  im.src=src(c);im.srcset=src(c,1)+' 800w, '+src(c)+' 1600w';im.alt=c.alt;
- $('#heroName').textContent=c.name;$('#heroSpec').textContent=CATS[c.cat][lang]+' · '+c.spec;
- $('#heroPrice').textContent=c.price+' MAD';
+ wm.textContent=shortName(c.name);wm.classList.remove('swap');
+ const name=$('#heroName'),spec=$('#heroSpec');
+ name.textContent=c.name;spec.textContent=CATS[c.cat][lang]+' · '+c.spec;
+ [name,spec].forEach(el=>{el.classList.remove('spec-anim');void el.offsetWidth;el.classList.add('spec-anim')});
+ $('#heroChips').innerHTML=[c.price+' MAD '+T[lang].perday,CATS[c.cat][lang],...c.spec.split(' · ')].map((s,si)=>'<span style="--d:'+(si*90)+'ms">'+s+'</span>').join('');
+ animatePrice(c.price);
  document.querySelectorAll('#thumbs button').forEach((b,j)=>b.classList.toggle('on',j===i));}
+function setHero(i){const prev=cur;cur=i;const im=$('#heroImg'),wm=$('#heroWatermark'),tok=++heroToken;
+ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reducedMotion||prev===i||!im.src){applyHero(i);return}
+ wm.classList.add('swap');im.classList.remove('car-enter');im.classList.add('car-exit');
+ setTimeout(()=>{if(tok!==heroToken)return;applyHero(i);
+  im.classList.remove('car-exit');im.classList.add('car-enter');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(tok===heroToken)im.classList.remove('car-enter')}));},260);}
+function stepCar(d){selectCar((cur+d+12)%12);pauseAuto(15000);}
 let recent=[];
 function saveState(){try{localStorage.setItem('atlasDrive',JSON.stringify({car:cur,start:$('#bStart').value,end:$('#bEnd').value,del:$('#bDel').value,pay:(document.querySelector('input[name=pay]:checked')||{}).value||'delivery',recent}))}catch(e){}}
 function renderRelated(){const c=CARS[cur],rel=CARS.map((x,i)=>({...x,i})).filter(x=>x.cat===c.cat&&x.i!==cur);
