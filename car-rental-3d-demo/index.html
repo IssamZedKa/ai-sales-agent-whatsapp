@@ -12,7 +12,8 @@
 <meta property="og:image" content="https://issamzedka.github.io/ai-sales-agent-whatsapp/car-rental-3d-demo/assets/dacia-duster-location-casablanca.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/dacia-duster-location-casablanca.webp">
+<link rel="preload" as="image" media="(max-width:640px)" href="assets/dacia-duster-location-casablanca-800.webp">
+<link rel="preload" as="image" media="(min-width:641px)" href="assets/dacia-duster-location-casablanca.webp">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoRental","name":"Atlas Drive — Location de voitures Casablanca","url":"https://issamzedka.github.io/ai-sales-agent-whatsapp/car-rental-3d-demo/","areaServed":["Casablanca","Aéroport Mohammed V","Aïn Sebaâ","Maârif","Mohammedia"],"priceRange":"250-700 MAD"}
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quels documents faut-il pour louer une voiture à Casablanca ?","acceptedAnswer":{"@type":"Answer","text":"Permis de conduire valide et pièce d'identité ou passeport. Conditions et caution confirmées avant réservation."}},{"@type":"Question","name":"Livrez-vous à l'aéroport Mohammed V ?","acceptedAnswer":{"@type":"Answer","text":"Oui, livraison et reprise à l'aéroport Mohammed V de Casablanca organisées à l'avance."}},{"@type":"Question","name":"Quels modèles proposez-vous ?","acceptedAnswer":{"@type":"Answer","text":"Dacia Logan, Sandero Stepway, Renault Clio 5, Hyundai Accent, Citroën C3, Peugeot 208, Dacia Duster, Hyundai Tucson, Volkswagen Golf 7, Golf 8, T-Roc et Toyota Corolla."}}]}</script>
@@ -246,6 +247,18 @@ footer b{font-family:var(--serif);font-size:1.3rem;letter-spacing:.2em;color:var
  .stats{gap:24px}
 }
 @media(max-width:380px){.lang button{padding:4px 5px;font-size:.66rem}.logo{font-size:1rem}}
+
+/* Phone image smoothness: opacity crossfade only, no clip/zoom/Ken Burns/tilt on images */
+@media(max-width:640px){
+.hero-frame img,#heroImg,#heroImgTop{animation:none!important;translate:none!important;clip-path:none!important;transform:translateZ(0)!important;-webkit-backface-visibility:hidden;backface-visibility:hidden;will-change:opacity}
+#heroImg{transition:none!important}
+#heroImgTop{opacity:0;transition:opacity .45s ease!important}
+#heroImgTop.reveal-img{opacity:1;clip-path:none!important;transform:translateZ(0)!important;transition:opacity .45s ease!important}
+.hero-bg img{transform:none!important;will-change:auto}
+.glare{display:none}
+.card .ph img,.thumbs img{clip-path:none!important;transform:translateZ(0)!important;transition:none!important;will-change:auto;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.card:hover .ph img,.thumbs button:hover img{transform:translateZ(0)!important}
+}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}#heroImgTop{display:none}.brands-track{transform:none}}
 
 /* ===== V3 Crazy-3D (UI UX Pro Max: Parallax Storytelling, Playfair+Inter, ink/gold/ivory) ===== */
@@ -311,7 +324,7 @@ input,select{padding:12px 2px}}
 <nav class="links"><a href="#categories" data-i="n1">Catégories</a><a href="#fleet" data-i="n2">Nos voitures</a><a href="#booking" data-i="n3">Réservation</a><a href="#services">Services</a><a href="#faq">FAQ</a></nav>
 <div class="lang"><button data-lang="fr" class="on">🇫🇷 FR</button><button data-lang="en">🇬🇧 EN</button><button data-lang="ar">🇸🇦 عربي</button></div>
 </div></header>
-<div class="hero"><div class="hero-bg" aria-hidden="true"><img src="assets/dacia-duster-location-casablanca.webp" alt="" fetchpriority="low"></div><div class="hero-giant" aria-hidden="true">Atlas</div><div class="wrap hero-grid">
+<div class="hero"><div class="hero-bg" aria-hidden="true"><img src="assets/dacia-duster-location-casablanca-800.webp" alt="" fetchpriority="low" decoding="async"></div><div class="hero-giant" aria-hidden="true">Atlas</div><div class="wrap hero-grid">
 <div class="hero-top"><p class="eyebrow" data-i="eyebrow">Location de voitures · Casablanca</p>
 <h1 data-i="h1">La route du Maroc, <em>sans attendre.</em></h1>
 <p class="lead" data-i="lead">Économique, citadine, SUV ou confort : 12 modèles récents, réservation en quelques minutes, livraison à Casablanca ou à l'aéroport Mohammed V.</p>
@@ -325,8 +338,8 @@ input,select{padding:12px 2px}}
 <button type="button" class="hero-arrow prev" data-step="-1" aria-label="Voiture précédente">‹</button>
 <button type="button" class="hero-arrow next" data-step="1" aria-label="Voiture suivante">›</button>
 <div class="hero-media"><div class="hero-frame">
-<img id="heroImg" src="assets/dacia-duster-location-casablanca.webp" srcset="assets/dacia-duster-location-casablanca-800.webp 800w, assets/dacia-duster-location-casablanca.webp 1600w" sizes="(max-width:900px) 100vw,920px" width="1600" height="1095" alt="Dacia Duster en location à Casablanca — SUV Atlas Drive" fetchpriority="high">
-<img id="heroImgTop" alt="" aria-hidden="true">
+<img id="heroImg" src="assets/dacia-duster-location-casablanca-800.webp" srcset="assets/dacia-duster-location-casablanca-800.webp 800w" sizes="100vw" width="1600" height="1095" alt="Dacia Duster en location à Casablanca — SUV Atlas Drive" fetchpriority="high" decoding="async">
+<img id="heroImgTop" alt="" aria-hidden="true" decoding="async">
 </div></div>
 <div class="glare" aria-hidden="true"></div>
 <div class="hero-info"><div><h2 id="heroName">Dacia Duster</h2><p id="heroSpec">SUV · Diesel · Manuelle · 5 places</p></div>
@@ -460,25 +473,35 @@ ar:{n1:'الفئات',n2:'سياراتنا',n3:'الحجز',eyebrow:'كراء ا
 let lang='fr',cur=6,filter='all';
 const $=s=>document.querySelector(s);
 function src(c,w){return 'assets/'+c.img+(w?'-800':'')+'.webp'}
+const isPhone=()=>matchMedia('(max-width:640px)').matches;
+/* Phone: 800w only (no 1600w decode jank). Desktop: 800w+1600w srcset as before. */
+function setImg(im,c){im.decoding='async';
+ if(isPhone()){im.sizes='100vw';im.srcset=src(c,1)+' 800w';im.src=src(c,1);}
+ else{im.sizes='(max-width:900px) 100vw,920px';im.srcset=src(c,1)+' 800w, '+src(c)+' 1600w';im.src=src(c);}}
 let heroToken=0,heroTimer=null,priceRaf=null;
 function shortName(n){return n.replace(/^(Dacia|Renault|Hyundai|Citroën|Peugeot|Volkswagen|Toyota) /,'')}
 function cancelPrice(){if(priceRaf!==null)cancelAnimationFrame(priceRaf);priceRaf=null}
 /* Price is set exactly in the same commit as image+name: no count-up race. */
 function animatePrice(to){cancelPrice();$('#heroPrice').textContent=to+' MAD';}
-function preloadCar(c){return new Promise(resolve=>{
+const preloadCache=new Map();
+function preloadCar(c){const key=c.img+(isPhone()?'|800':'|1600');
+ if(preloadCache.has(key))return preloadCache.get(key);
+ const pr=new Promise(resolve=>{
  const im=new Image();let done=false;
  const finish=()=>{if(!done){done=true;resolve()}};
+ im.decoding='async';
  im.onload=()=>{if(im.decode)im.decode().then(finish).catch(finish);else finish()};
  im.onerror=finish;
- im.sizes='(max-width:900px) 100vw,640px';
- im.srcset=src(c,1)+' 800w, '+src(c)+' 1600w';
- im.src=src(c);
+ setImg(im,c);
  setTimeout(finish,1400);
-});}
-function applyHero(i){const c=CARS[i],im=$('#heroImg'),card=$('#heroCard'),wm=$('#heroWatermark');
+ });preloadCache.set(key,pr);return pr;}
+/* Warm next/prev so arrow/auto changes never wait on decode. */
+function preloadNeighbors(i){const run=()=>{preloadCar(CARS[(i+1)%12]);preloadCar(CARS[(i+11)%12]);};
+ if('requestIdleCallback'in window)requestIdleCallback(run,{timeout:1200});else setTimeout(run,350);}
+function applyHero(i,swapImage){const c=CARS[i],im=$('#heroImg'),card=$('#heroCard'),wm=$('#heroWatermark');
  /* Atomic visual commit: image, watermark, name, spec, chips, exact price. */
  card.dataset.cat=c.cat;
- im.srcset=src(c,1)+' 800w, '+src(c)+' 1600w';im.src=src(c);im.alt=c.alt;
+ if(swapImage!==false){setImg(im,c);im.alt=c.alt;}
  wm.textContent=shortName(c.name);wm.classList.remove('swap');
  const name=$('#heroName'),spec=$('#heroSpec');
  name.textContent=c.name;spec.textContent=CATS[c.cat][lang]+' · '+trSpec(c.spec);
@@ -492,22 +515,27 @@ function applyHero(i){const c=CARS[i],im=$('#heroImg'),card=$('#heroCard'),wm=$(
  document.querySelectorAll('#thumbs button').forEach((b,j)=>b.classList.toggle('on',j===i));}
 function setHero(i,onCommit){const prev=cur;cur=i;const im=$('#heroImg'),top=$('#heroImgTop'),wm=$('#heroWatermark'),tok=++heroToken;
  clearTimeout(heroTimer);cancelPrice();
- const commit=()=>{if(tok!==heroToken)return;applyHero(i);if(onCommit)onCommit();};
+ const phone=isPhone();
+ /* Phone: label/price commit at fade start, base image swaps after the 0.45s
+    opacity crossfade so the old image stays under the fading-in new one. */
+ const commit=()=>{if(tok!==heroToken)return;applyHero(i,!phone);if(onCommit)onCommit();preloadNeighbors(i);};
  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(prev===i||!im.getAttribute('src')||reducedMotion){top.classList.remove('reveal-img');commit();return}
+ if(prev===i||!im.getAttribute('src')||reducedMotion){top.classList.remove('reveal-img');
+  if(tok===heroToken){applyHero(i,true);if(onCommit)onCommit();preloadNeighbors(i);}return}
  /* Old image+label stay together until new image decoded, then atomic reveal+commit. */
  preloadCar(CARS[i]).then(()=>{
   if(tok!==heroToken)return;
   const c=CARS[i];
-  top.srcset=src(c,1)+' 800w, '+src(c)+' 1600w';top.src=src(c);
+  setImg(top,c);
   wm.classList.add('swap');
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
    if(tok!==heroToken)return;
    top.classList.add('reveal-img');commit();
    heroTimer=setTimeout(()=>{if(tok!==heroToken)return;
-    im.srcset=top.srcset;im.src=top.src;im.alt=c.alt;
-    top.classList.remove('reveal-img');
-   },1150);
+    setImg(im,c);im.alt=c.alt;
+    if(phone){top.style.transition='none';top.classList.remove('reveal-img');void top.offsetWidth;top.style.transition='';}
+    else top.classList.remove('reveal-img');
+   },phone?480:1150);
   }));
  });}
 function stepCar(d){selectCar((cur+d+12)%12);pauseAuto(15000);}
@@ -526,20 +554,20 @@ let recent=[];
 function saveState(){try{localStorage.setItem('atlasDrive',JSON.stringify({car:cur,start:$('#bStart').value,end:$('#bEnd').value,del:$('#bDel').value,pay:(document.querySelector('input[name=pay]:checked')||{}).value||'delivery',recent}))}catch(e){}}
 function renderRelated(){const c=CARS[cur],rel=CARS.map((x,i)=>({...x,i})).filter(x=>x.cat===c.cat&&x.i!==cur);
  $('#related').classList.add('show');$('#relatedTitle').textContent=T[lang].related+' · '+CATS[c.cat][lang];
- $('#relatedGrid').innerHTML=rel.map((x,xi)=>'<article style="--d:'+(xi*90)+'ms" class="card" tabindex="0" onclick="selectCar('+x.i+')"><div class="ph"><img loading="lazy" width="800" height="533" src="'+src(x,1)+'" alt="'+x.alt+'"></div><div class="bd"><span class="badge">'+CATS[x.cat][lang]+'</span><h3>'+x.name+'</h3><p class="spec">'+trSpec(x.spec)+'</p><div class="row"><div class="p">'+x.price+' MAD <small>'+T[lang].perday+'</small></div><button class="res" onclick="event.stopPropagation();bookCar('+x.i+')">'+T[lang].reserve+'</button></div></div></article>').join('');
+ $('#relatedGrid').innerHTML=rel.map((x,xi)=>'<article style="--d:'+(xi*90)+'ms" class="card" tabindex="0" onclick="selectCar('+x.i+')"><div class="ph"><img loading="lazy" decoding="async" width="800" height="533" src="'+src(x,1)+'" alt="'+x.alt+'"></div><div class="bd"><span class="badge">'+CATS[x.cat][lang]+'</span><h3>'+x.name+'</h3><p class="spec">'+trSpec(x.spec)+'</p><div class="row"><div class="p">'+x.price+' MAD <small>'+T[lang].perday+'</small></div><button class="res" onclick="event.stopPropagation();bookCar('+x.i+')">'+T[lang].reserve+'</button></div></div></article>').join('');
  $('#recent').innerHTML=recent.length?'<span class="spec">'+T[lang].recent+' :</span>'+recent.map(i=>'<button onclick="selectCar('+i+')">'+CARS[i].name+'</button>').join(''):'';}
 function selectCar(i){setHero(i,()=>{
  recent=[i,...recent.filter(x=>x!==i)].slice(0,4);
  $('#bCar').value=i;
  $('#stickyName').textContent=CARS[i].name;$('#stickyPrice').textContent=CARS[i].price+' MAD '+T[lang].perday;
  renderFleet();renderRelated();calc();saveState();});}
-function renderThumbs(){$('#thumbs').innerHTML=CARS.map((c,i)=>'<button style="--d:'+(i*70)+'ms" aria-label="'+c.name+'" onclick="selectCar('+i+');pauseAuto(15000)"><small>'+String(i+1).padStart(2,'0')+'</small><img loading="lazy" width="104" height="64" src="'+src(c,1)+'" alt="'+c.alt+'"></button>').join('');}
+function renderThumbs(){$('#thumbs').innerHTML=CARS.map((c,i)=>'<button style="--d:'+(i*70)+'ms" aria-label="'+c.name+'" onclick="selectCar('+i+');pauseAuto(15000)"><small>'+String(i+1).padStart(2,'0')+'</small><img loading="lazy" decoding="async" width="104" height="64" src="'+src(c,1)+'" alt="'+c.alt+'"></button>').join('');}
 function renderCats(){$('#cats').innerHTML=Object.keys(CATS).map((k,ki)=>{const n=CARS.filter(c=>c.cat===k).length;
  return '<button style="--d:'+(ki*110)+'ms" class="cat'+(filter===k?' on':'')+'" onclick="setFilter(\''+k+'\')"><div class="ic">0'+(ki+1)+'</div><h3>'+CATS[k][lang]+'</h3><p>'+CATS[k].d[lang]+'</p><b>'+n+' '+T[lang].models+'</b></button>'}).join('');}
 function renderFilters(){const ks=['all',...Object.keys(CATS)];
  $('#filters').innerHTML=ks.map(k=>'<button class="'+(filter===k?'on':'')+'" onclick="setFilter(\''+k+'\')">'+(k==='all'?T[lang].all+' (12)':CATS[k][lang]+' ('+CARS.filter(c=>c.cat===k).length+')')+'</button>').join('');}
 function renderFleet(){const list=CARS.map((c,i)=>({...c,i})).filter(c=>filter==='all'||c.cat===filter);
- $('#fleetGrid').innerHTML=list.map((c,ci)=>'<article style="--d:'+(ci*80)+'ms" class="card'+(c.i===cur?' sel':'')+'" tabindex="0" onclick="selectCar('+c.i+')" onkeydown="if(event.key===\'Enter\')selectCar('+c.i+')"><div class="ph"><em>'+String(c.i+1).padStart(2,'0')+'</em><img loading="lazy" width="800" height="533" src="'+src(c,1)+'" srcset="'+src(c,1)+' 800w, '+src(c)+' 1600w" sizes="(max-width:560px) 100vw,400px" alt="'+c.alt+'"></div><div class="bd"><span class="badge">'+CATS[c.cat][lang]+'</span><h3>'+c.name+'</h3><p class="spec">'+trSpec(c.spec)+'</p><div class="row"><div class="p">'+c.price+' MAD <small>'+T[lang].perday+'</small></div><button class="res" onclick="bookCar('+c.i+')">'+T[lang].reserve+'</button></div></div></article>').join('');}
+ $('#fleetGrid').innerHTML=list.map((c,ci)=>'<article style="--d:'+(ci*80)+'ms" class="card'+(c.i===cur?' sel':'')+'" tabindex="0" onclick="selectCar('+c.i+')" onkeydown="if(event.key===\'Enter\')selectCar('+c.i+')"><div class="ph"><em>'+String(c.i+1).padStart(2,'0')+'</em><img loading="lazy" decoding="async" width="800" height="533" src="'+src(c,1)+'" srcset="'+(isPhone()?src(c,1)+' 800w':src(c,1)+' 800w, '+src(c)+' 1600w')+'" sizes="(max-width:640px) 100vw,400px" alt="'+c.alt+'"></div><div class="bd"><span class="badge">'+CATS[c.cat][lang]+'</span><h3>'+c.name+'</h3><p class="spec">'+trSpec(c.spec)+'</p><div class="row"><div class="p">'+c.price+' MAD <small>'+T[lang].perday+'</small></div><button class="res" onclick="bookCar('+c.i+')">'+T[lang].reserve+'</button></div></div></article>').join('');}
 function setFilter(k){filter=k;renderCats();renderFilters();renderFleet();
  if(k!=='all')document.getElementById('fleet').scrollIntoView({behavior:'smooth'});}
 function bookCar(i){pauseAuto(20000);selectCar(i);document.getElementById('booking').scrollIntoView({behavior:reduced?'auto':'smooth'});}
@@ -601,10 +629,10 @@ card.addEventListener('pointermove',e=>{if(e.target.closest&&e.target.closest('.
  const y=Math.max(-.5,Math.min(.5,(e.clientY-r.top)/r.height-.5));
  if(e.pointerType==='touch'&&dragX!==null){
   const dx=e.clientX-dragX,dy=e.clientY-dragY;
-  tiltTo(Math.max(isMobile()?-4:-8,Math.min(isMobile()?4:8,-dy*.07)),Math.max(isMobile()?-6:-13,Math.min(isMobile()?6:13,dx*.11)));
-  heroParallax(x,y);
+  if(!isMobile()){tiltTo(Math.max(-8,Math.min(8,-dy*.07)),Math.max(-13,Math.min(13,dx*.11)));heroParallax(x,y);}
   if(Math.abs(dx)>70){dragMoved=true;selectCar((cur+(dx<0?1:11))%12);dragX=e.clientX;dragY=e.clientY;}
- }else if(isMobile()){tiltTo(-y*6,x*8);heroParallax(x,y);}else{tiltTo(-y*11,x*17);heroParallax(x,y);}});
+ }else if(isMobile()){/* phone: no tilt/parallax transform on card or image */}
+ else{tiltTo(-y*11,x*17);heroParallax(x,y);}});
 function endDrag(){dragX=null;dragY=null;tiltTo(0,0);card.style.setProperty('--glare-o','0');
  card.style.setProperty('--px','0px');card.style.setProperty('--py','0px');}
 card.addEventListener('pointerup',endDrag);
