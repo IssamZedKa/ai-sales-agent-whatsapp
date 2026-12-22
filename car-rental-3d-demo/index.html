@@ -330,7 +330,7 @@ input,select{padding:12px 2px}}
 .hero-3d.ready .hero-3d-hint{opacity:1}
 .hero-3d-load{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid var(--line2);border-top-color:var(--gold);animation:spin3d .9s linear infinite;pointer-events:none}
 @keyframes spin3d{to{transform:rotate(360deg)}}
-@media(max-width:640px){.hero-3d-hint{bottom:10px;font-size:.62rem;padding:5px 11px}}
+@media(max-width:640px){.hero-3d{display:none!important}.hero-card,.card,.panel,.stickybar,.hero-arrow,.thumbs button.on{box-shadow:0 6px 18px -10px rgba(60,45,15,.22)!important}header,.stickybar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.brands-track{animation-duration:46s}.hero-card{will-change:auto;transform:none}}
 @media(prefers-reduced-motion:reduce){.hero-3d,.hero-3d-hint{transition:none}.hero-3d-load{animation:none}}
 </style></head>
 <body>
@@ -458,8 +458,6 @@ input,select{padding:12px 2px}}
 <div class="stickybar" id="stickyBar"><div><b id="stickyName">Dacia Duster</b><small id="stickyPrice">450 MAD / jour</small></div><a class="btn" href="#booking" data-i="cta1">Réserver maintenant</a></div>
 <footer><div class="wrap"><b>ATLAS <span style="font-style:italic;color:var(--gold)">Drive</span></b><span>— <span data-i="foot">Location de voitures à Casablanca, aéroport Mohammed V et environs. Économique, citadine, SUV et confort.</span></span></div></footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 const CARS=[
 {id:'logan',name:'Dacia Logan',cat:'eco',price:250,img:'dacia-logan-location-casablanca',spec:'Essence · Manuelle · 5 places',alt:'Dacia Logan en location économique à Casablanca'},
@@ -625,7 +623,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isMobile=()=>matchMedia('(max-width:640px)').matches;
 let timer=null,autoPaused=false;
 function stopAuto(){clearInterval(timer);timer=null;}
-function resetAuto(){stopAuto();if(!reduced&&!autoPaused)timer=setInterval(()=>selectCar((cur+1)%12),5600);}
+function resetAuto(){stopAuto();if(!reduced&&!autoPaused)timer=setInterval(()=>selectCar((cur+1)%12),isMobile()?9000:5600);}
 function pauseAuto(ms){autoPaused=true;stopAuto();clearTimeout(pauseAuto._t);pauseAuto._t=setTimeout(()=>{autoPaused=false;resetAuto();},ms||12000);}
 const card=$('#heroCard');
 /* Rotation 3D forte + lerp doux (mouse hover / touch drag) */
@@ -655,6 +653,7 @@ card.addEventListener('pointerup',endDrag);
 card.addEventListener('pointercancel',endDrag);
 card.addEventListener('pointerleave',endDrag);
 card.addEventListener('pointerenter',()=>pauseAuto(8000));
+card.addEventListener('touchstart',()=>pauseAuto(20000),{passive:true});
 /* Fleet cards: tilt mouse + image scale, reset on leave (delegation, cartes re-rendues) */
 if(!reduced){
  document.addEventListener('pointermove',e=>{if(isMobile()||e.pointerType!=='mouse')return;const c=e.target.closest&&e.target.closest('.card');if(!c)return;
@@ -690,8 +689,8 @@ if(restored&&CARS[restored.car]){recent=Array.isArray(restored.recent)?restored.
 resetAuto();
 document.querySelectorAll('details').forEach(d=>{d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('details[open]').forEach(o=>{if(o!==d)o.open=false})})});
 
-/* V3 GSAP: layered parallax, scroll reveals, fleet entrance, marquee, counters */
-(function(){
+/* V3 GSAP desktop only: phone <=640 never loads GSAP/ScrollTrigger (CSS fade only) */
+function initGsapDesktop(){
  const els=document.querySelectorAll('[data-count]');
  const setFinal=()=>els.forEach(el=>el.textContent=el.dataset.count+(el.dataset.suffix||''));
  if(reduced||!window.gsap||!window.ScrollTrigger){setFinal();return;}
@@ -747,7 +746,8 @@ document.querySelectorAll('details').forEach(d=>{d.addEventListener('toggle',()=
   scrollTrigger:{trigger:'#booking',start:'top 78%',once:true}});
  mm.add('(max-width:640px)',()=>{gsap.set('.hero-top,.stage,.card,.card .ph img',{clearProps:'transform,clipPath,willChange'});});
  addEventListener('load',()=>ScrollTrigger.refresh());
-})();
+}
+if(matchMedia('(min-width:641px)').matches&&!reduced){const loadScript=src=>new Promise((res,rej)=>{const el=document.createElement('script');el.src=src;el.onload=res;el.onerror=rej;document.head.appendChild(el);});loadScript('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js').then(()=>loadScript('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js')).then(initGsapDesktop).catch(()=>{document.querySelectorAll('[data-count]').forEach(el=>el.textContent=el.dataset.count+(el.dataset.suffix||''));});}else{document.querySelectorAll('[data-count]').forEach(el=>el.textContent=el.dataset.count+(el.dataset.suffix||''));}
 </script>
 <script type="module">
 /* ===== TRUE 3D hero (Three.js r160) — GLTF car, orbit drag, studio light =====
@@ -770,7 +770,7 @@ const PAINT = [0x2e7d5b,0xb07d2b,0x3d6e8f, 0x315f8f,0x8f3d54,0x274156,
                0xa16207,0x4a5d23,0x37474f, 0x5b3a8e,0x1c2b4a,0x6d1f2c];
 const CAT_PAINT = {eco:0x2e7d5b, city:0x315f8f, suv:0xa16207, comfort:0x5b3a8e};
 
-if (wrap && frame) boot3d();
+if (wrap && frame && !isMobile3d()) boot3d(); else if(wrap) wrap.remove(); /* phone: no Three.js/GLB load, photo gallery only */
 
 async function boot3d(){
   const withTimeout=(pr,ms)=>Promise.race([pr,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
