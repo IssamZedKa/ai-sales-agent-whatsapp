@@ -756,9 +756,10 @@ document.querySelectorAll('details').forEach(d=>{d.addEventListener('toggle',()=
    examples/models (404), so jsDelivr gh mirror is the primary source.
    Any failure (WebGL, CDN, GLTF) leaves the photo gallery as fallback;
    a procedural low-poly car is used if the GLTF itself fails to load. */
-import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+/* Dynamic imports: a static import failure (CDN/importmap/webview) would kill
+   the whole module before any fallback could run. THREE alone is essential
+   (procedural car); GLTF/DRACO/RoomEnvironment are optional enhancements. */
+let THREE=null, GLTFLoader=null, DRACOLoader=null, RoomEnvironment=null;
 
 const wrap = document.getElementById('hero3d');
 const frame = wrap && wrap.closest('.hero-frame');
@@ -769,7 +770,55 @@ const PAINT = [0x2e7d5b,0xb07d2b,0x3d6e8f, 0x315f8f,0x8f3d54,0x274156,
                0xa16207,0x4a5d23,0x37474f, 0x5b3a8e,0x1c2b4a,0x6d1f2c];
 const CAT_PAINT = {eco:0x2e7d5b, city:0x315f8f, suv:0xa16207, comfort:0x5b3a8e};
 
-if (wrap && frame) init3d();
+if (wrap && frame) boot3d();
+
+async function boot3d(){
+  const withTimeout=(pr,ms)=>Promise.race([pr,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
+  try{
+    THREE = await withTimeout(import('three'), 9000);
+  }catch(e){ show2dFallback(); return; }
+  /* Optional: model loaders + studio environment. Failure = procedural car. */
+  try{ ({GLTFLoader} = await withTimeout(import('three/addons/loaders/GLTFLoader.js'), 9000)); }catch(e){}
+  try{ ({DRACOLoader} = await withTimeout(import('three/addons/loaders/DRACOLoader.js'), 9000)); }catch(e){}
+  try{ ({RoomEnvironment} = await withTimeout(import('three/addons/environments/RoomEnvironment.js'), 9000)); }catch(e){}
+  try{ init3d(); }catch(e){ show2dFallback(); }
+}
+
+/* Visible fallback if even THREE/WebGL fails: animated 2D canvas car,
+   so a canvas always appears instead of a silent photo. */
+function show2dFallback(){
+  if (!wrap || wrap.querySelector('canvas')) return;
+  const load=document.getElementById('hero3dLoad'); if(load) load.remove();
+  const cv=document.createElement('canvas'); cv.className='hero-3d-canvas'; cv.setAttribute('aria-hidden','true');
+  wrap.appendChild(cv); wrap.classList.add('ready'); frame.classList.add('webgl-on');
+  const ctx=cv.getContext('2d'); if(!ctx) return;
+  let dragX=0, dragging=false, lastX=0;
+  wrap.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;});
+  addEventListener('pointermove',e=>{ if(dragging){ dragX+=(e.clientX-lastX)*.01; lastX=e.clientX; }});
+  addEventListener('pointerup',()=>dragging=false);
+  (function draw(t){
+    requestAnimationFrame(draw);
+    const w=wrap.clientWidth,h=wrap.clientHeight; if(!w||!h) return;
+    const dpr=Math.min(devicePixelRatio||1,2);
+    if(cv.width!==w*dpr){cv.width=w*dpr;cv.height=h*dpr;}
+    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,h);
+    const bob=reduced3d?0:Math.sin(t*.0016)*4, flip=Math.cos(dragX+(reduced3d?0:t*.00025));
+    ctx.save(); ctx.translate(w/2,h*.62+bob); ctx.scale(Math.max(.25,Math.abs(flip))*(flip<0?-1:1),1);
+    const L=Math.min(w*.72,520), H=L*.30;
+    ctx.fillStyle='rgba(60,45,15,.18)'; ctx.beginPath(); ctx.ellipse(0,H*.62,L*.52,H*.16,0,0,7); ctx.fill();
+    const grad=ctx.createLinearGradient(0,-H,0,H); grad.addColorStop(0,'#c9a24b'); grad.addColorStop(1,'#8a5a08');
+    ctx.fillStyle=grad; ctx.beginPath();
+    ctx.moveTo(-L/2,H*.35); ctx.quadraticCurveTo(-L/2,-H*.15,-L*.28,-H*.22);
+    ctx.quadraticCurveTo(-L*.12,-H*.95,L*.12,-H*.92); ctx.quadraticCurveTo(L*.34,-H*.88,L*.42,-H*.25);
+    ctx.quadraticCurveTo(L/2,-H*.1,L/2,H*.35); ctx.closePath(); ctx.fill();
+    ctx.fillStyle='#22303c'; ctx.beginPath();
+    ctx.moveTo(-L*.22,-H*.28); ctx.quadraticCurveTo(-L*.08,-H*.82,L*.1,-H*.8);
+    ctx.quadraticCurveTo(L*.26,-H*.78,L*.32,-H*.28); ctx.closePath(); ctx.fill();
+    [-L*.32,L*.32].forEach(x=>{ ctx.fillStyle='#1c1917'; ctx.beginPath(); ctx.arc(x,H*.42,H*.34,0,7); ctx.fill();
+      ctx.fillStyle='#d9d9d9'; ctx.beginPath(); ctx.arc(x,H*.42,H*.16,0,7); ctx.fill(); });
+    ctx.restore();
+  })(0);
+}
 
 function init3d(){
   let renderer;
@@ -787,11 +836,12 @@ function init3d(){
   renderer.domElement.className = 'hero-3d-canvas';
   renderer.domElement.setAttribute('aria-hidden','true');
   wrap.appendChild(renderer.domElement);
+  wrap.classList.add('ready'); /* canvas visible immediately, even if model hangs/fails */
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(34, 16/9.4, .1, 100);
   const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), .04).texture;
+  if (RoomEnvironment){ try{ scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), .04).texture; }catch(e){} }
 
   /* Studio lights */
   scene.add(new THREE.HemisphereLight(0xfff6e5, 0xd8cdb4, .55));
@@ -887,9 +937,18 @@ function init3d(){
     showCar(g);
   }
 
-  const loader = new GLTFLoader();
   let settled = false;
-  const failTimer = setTimeout(()=>{ if(!settled){ settled = true; proceduralCar(); } }, 14000);
+  const failTimer = setTimeout(()=>{ if(!settled){ settled = true; proceduralCar(); } }, 7000);
+  if (!GLTFLoader || !DRACOLoader){
+    /* ferrari.glb requires KHR_draco_mesh_compression: without a decoder it
+       can never parse, so go straight to the procedural car. */
+    settled = true; clearTimeout(failTimer); proceduralCar();
+  } else try{
+  const dracoLoader = new DRACOLoader();
+  dracoLoader.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/');
+  dracoLoader.preload();
+  const loader = new GLTFLoader();
+  loader.setDRACOLoader(dracoLoader);
   loader.load(
     'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/models/gltf/ferrari.glb',
     gltf=>{
@@ -930,6 +989,7 @@ function init3d(){
     undefined,
     ()=>{ if(!settled){ settled = true; clearTimeout(failTimer); proceduralCar(); } }
   );
+  }catch(e){ if(!settled){ settled = true; clearTimeout(failTimer); proceduralCar(); } }
 
   /* Tint follows selected model/category (dispatched by applyHero) */
   function setPaint(i, cat){
