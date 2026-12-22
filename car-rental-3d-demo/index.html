@@ -226,6 +226,20 @@ footer{background:#fff;border-top:1px solid var(--line);color:var(--mut)}
 .brands span{font-weight:900;letter-spacing:2.5px;text-transform:uppercase;color:#7d9484;font-size:1rem;white-space:nowrap}
 .brands span b{color:var(--acc)}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}.brands-track{transform:none}}
+
+/* 3D rotation forte — mouse/touch, façon reel */
+.stage{perspective:1100px;animation:heroIn .95s cubic-bezier(.2,.8,.25,1) both}
+.hero-card{animation:floatShadow 5s ease-in-out 1s infinite;transform-style:preserve-3d;transition:none;will-change:transform}
+.hero-card .glare{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;opacity:var(--glare-o,0);background:radial-gradient(520px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.5),rgba(255,255,255,.14) 38%,transparent 68%);mix-blend-mode:screen;transition:opacity .35s}
+#heroImg{animation:kenburns2 14s ease-in-out infinite}
+@keyframes kenburns2{0%{transform:scale(1.06) translate(var(--px,0px),var(--py,0px))}50%{transform:scale(1.16) translate(calc(var(--px,0px) - 1.6%),calc(var(--py,0px) - 1.2%))}100%{transform:scale(1.06) translate(var(--px,0px),var(--py,0px))}}
+.hero-info{transform:translateZ(38px)}
+.hero-info .price{transform:translateZ(24px)}
+.fleet{perspective:1000px}
+.card{transform-style:preserve-3d;will-change:transform}
+.card .ph,.card .bd{transform:translateZ(22px)}
+.card:hover{transform:none}
+@media(prefers-reduced-motion:reduce){.hero-card,.card{transform:none!important}.hero-card .glare{display:none}}
 </style></head>
 <body>
 <header><div class="wrap nav">
@@ -242,6 +256,7 @@ footer{background:#fff;border-top:1px solid var(--line);color:var(--mut)}
 <div class="stats"><div><b data-count="12">0</b><span data-i="s1">modèles</span></div><div><b data-count="4">0</b><span data-i="s2">catégories</span></div><div><b data-count="24" data-suffix="/7">0/7</b><span data-i="s3">assistance</span></div></div></div>
 <div class="stage"><div class="hero-card" id="heroCard">
 <img id="heroImg" src="assets/dacia-duster-location-casablanca.webp" srcset="assets/dacia-duster-location-casablanca-800.webp 800w, assets/dacia-duster-location-casablanca.webp 1600w" sizes="(max-width:900px) 100vw,640px" width="1600" height="1095" alt="Dacia Duster en location à Casablanca — SUV Atlas Drive" fetchpriority="high">
+<div class="glare" aria-hidden="true"></div>
 <div class="hero-info"><div><h2 id="heroName">Dacia Duster</h2><p id="heroSpec">SUV · Diesel · Manuelle · 5 places</p></div>
 <div class="price"><span id="heroPrice">450 MAD</span><small data-i="perday">/ jour</small></div></div></div>
 <div class="thumbs" id="thumbs"></div></div>
@@ -427,18 +442,46 @@ function stopAuto(){clearInterval(timer);timer=null;}
 function resetAuto(){stopAuto();if(!reduced&&!autoPaused)timer=setInterval(()=>selectCar((cur+1)%12),4200);}
 function pauseAuto(ms){autoPaused=true;stopAuto();clearTimeout(pauseAuto._t);pauseAuto._t=setTimeout(()=>{autoPaused=false;resetAuto();},ms||12000);}
 const card=$('#heroCard');
-let dragX=null,dragMoved=false;
-card.addEventListener('pointerdown',e=>{dragX=e.clientX;dragMoved=false;pauseAuto(15000);try{card.setPointerCapture(e.pointerId)}catch(_){}});
+/* Rotation 3D forte + lerp doux (mouse hover / touch drag) */
+let dragX=null,dragY=null,dragMoved=false;
+const tilt={rx:0,ry:0,trx:0,try_:0,raf:0};
+function tiltLoop(){tilt.rx+=(tilt.trx-tilt.rx)*.12;tilt.ry+=(tilt.try_-tilt.ry)*.12;
+ card.style.transform='rotateY('+tilt.ry.toFixed(2)+'deg) rotateX('+tilt.rx.toFixed(2)+'deg) scale(1.03)';
+ if(Math.abs(tilt.trx-tilt.rx)>.05||Math.abs(tilt.try_-tilt.ry)>.05)tilt.raf=requestAnimationFrame(tiltLoop);
+ else{tilt.raf=0;if(!tilt.trx&&!tilt.try_)card.style.transform='';}}
+function tiltTo(rx,ry){if(reduced)return;tilt.trx=rx;tilt.try_=ry;if(!tilt.raf)tilt.raf=requestAnimationFrame(tiltLoop);}
+function heroParallax(x,y){card.style.setProperty('--px',(-x*20)+'px');card.style.setProperty('--py',(-y*13)+'px');
+ card.style.setProperty('--gx',((x+.5)*100)+'%');card.style.setProperty('--gy',((y+.5)*100)+'%');
+ card.style.setProperty('--glare-o','.9');}
+card.addEventListener('pointerdown',e=>{dragX=e.clientX;dragY=e.clientY;dragMoved=false;pauseAuto(15000);try{card.setPointerCapture(e.pointerId)}catch(_){}});
 card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();
- const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
- if(!reduced)card.style.transform='rotateY('+(x*16)+'deg) rotateX('+(-y*11)+'deg) scale(1.02)';
- if(dragX!==null&&Math.abs(e.clientX-dragX)>48){dragMoved=true;
-  selectCar((cur+(e.clientX<dragX?1:11))%12);dragX=e.clientX;}});
-function endDrag(){dragX=null;card.style.transform='';}
+ const x=Math.max(-.5,Math.min(.5,(e.clientX-r.left)/r.width-.5));
+ const y=Math.max(-.5,Math.min(.5,(e.clientY-r.top)/r.height-.5));
+ if(e.pointerType==='touch'&&dragX!==null){
+  const dx=e.clientX-dragX,dy=e.clientY-dragY;
+  tiltTo(Math.max(-12,Math.min(12,-dy*.12)),Math.max(-22,Math.min(22,dx*.22)));
+  heroParallax(x,y);
+  if(Math.abs(dx)>70){dragMoved=true;selectCar((cur+(dx<0?1:11))%12);dragX=e.clientX;dragY=e.clientY;}
+ }else{tiltTo(-y*24,x*44);heroParallax(x,y);}});
+function endDrag(){dragX=null;dragY=null;tiltTo(0,0);card.style.setProperty('--glare-o','0');
+ card.style.setProperty('--px','0px');card.style.setProperty('--py','0px');}
 card.addEventListener('pointerup',endDrag);
 card.addEventListener('pointercancel',endDrag);
-card.addEventListener('pointerleave',()=>{card.style.transform='';});
+card.addEventListener('pointerleave',endDrag);
 card.addEventListener('pointerenter',()=>pauseAuto(8000));
+/* Fleet cards: tilt mouse + image scale, reset on leave (delegation, cartes re-rendues) */
+if(!reduced){
+ document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(!c)return;
+  c.style.animation='none';const r=c.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  c.style.transition='transform .12s ease-out,box-shadow .3s,border-color .3s';
+  c.style.transform='rotateY('+(x*20)+'deg) rotateX('+(-y*14)+'deg) translateY(-6px) scale(1.02)';
+  const im=c.querySelector('img');if(im)im.style.transform='scale(1.16) translate('+(-x*10)+'px,'+(-y*7)+'px)';},{passive:true});
+ document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.card');
+  if(!c||(e.relatedTarget&&c.contains(e.relatedTarget)))return;
+  c.style.transition='transform .45s cubic-bezier(.2,.8,.25,1),box-shadow .3s,border-color .3s';
+  c.style.transform='';const im=c.querySelector('img');if(im)im.style.transform='';},{passive:true});
+}
 document.querySelectorAll('#booking input,#booking select,#booking button').forEach(el=>{
  el.addEventListener('focus',()=>pauseAuto(20000));
  el.addEventListener('pointerdown',()=>pauseAuto(20000));});
