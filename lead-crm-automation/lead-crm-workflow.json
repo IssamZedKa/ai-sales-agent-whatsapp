@@ -1,0 +1,226 @@
+{
+  "name": "Lead CRM Automation - ZedKa",
+  "nodes": [
+    {
+      "id": "4aca92bf-625e-4d97-bd99-a89d39e52330",
+      "name": "New Lead",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "new-lead",
+        "options": {}
+      }
+    },
+    {
+      "id": "bc8fee7c-d16a-40c7-b249-ff96f24d1771",
+      "name": "Valid Lead?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "bf971fa5-277f-4e71-a7aa-c981c76d2e48",
+              "leftValue": "={{ $json.body.phone }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "dd981711-5684-4e3a-bb24-475d84160557",
+      "name": "Save to CRM (Sheets)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "4f00da36-c9f2-4ae0-b5d1-405ec2c70a79",
+      "name": "WhatsApp Welcome",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        780,
+        0
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "senderPhoneNumberId": "",
+        "recipientPhoneNumber": "={{ $json.body.phone }}",
+        "messageType": "text",
+        "textBody": "Hello {{ $json.body.name }}, thanks for your interest! How can we help you today?"
+      }
+    },
+    {
+      "id": "1b0934ed-8b20-4ed0-8dab-69470a6cbfd6",
+      "name": "Alert Sales Team",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1040,
+        -140
+      ],
+      "parameters": {
+        "sendTo": "",
+        "subject": "New lead: {{ $json.body.name }}",
+        "message": "New lead {{ $json.body.name }} ({{ $json.body.phone }}) from {{ $json.body.source }}. Follow up fast!",
+        "options": {}
+      }
+    },
+    {
+      "id": "90146064-94b3-4733-ba31-9cce3864766c",
+      "name": "Follow-up Reminder",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        1040,
+        140
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "senderPhoneNumberId": "",
+        "recipientPhoneNumber": "={{ $json.body.phone }}",
+        "messageType": "text",
+        "textBody": "Hi {{ $json.body.name }}, just checking in \u2014 do you still need help? Reply here and we will assist you."
+      }
+    },
+    {
+      "id": "f4de26c5-8fb4-43ba-bb4d-bfcf0022f96a",
+      "name": "Flag Invalid Lead",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        520,
+        260
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "New Lead": {
+      "main": [
+        [
+          {
+            "node": "Valid Lead?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid Lead?": {
+      "main": [
+        [
+          {
+            "node": "Save to CRM (Sheets)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Flag Invalid Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save to CRM (Sheets)": {
+      "main": [
+        [
+          {
+            "node": "WhatsApp Welcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Welcome": {
+      "main": [
+        [
+          {
+            "node": "Alert Sales Team",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Follow-up Reminder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
