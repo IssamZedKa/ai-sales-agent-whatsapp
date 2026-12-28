@@ -60,6 +60,7 @@ label{font-size:12px;font-weight:700;display:block;margin:12px 0 5px}input,selec
 .chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px}.chips button{background:#fff;border:1px solid var(--wa);color:#075E54;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:600;min-height:38px}
 .cin{display:flex;gap:8px;padding:10px;background:#F0F0F0}.cin input{border-radius:999px;border:0}.cin button{background:var(--wa);color:#fff;border:0;border-radius:50%;width:48px;font-size:18px}
 .modal{position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:16px}.modal.open{display:grid}.modal .box{position:relative;background:#fff;border-radius:22px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:26px}
+.livebadge{display:inline-block;background:#FEF3C7;color:#92400E;border:1px solid #F5D67B;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700}.delta{font-size:12px;font-weight:700}.up{color:var(--red)}.down{color:var(--green)}.rate .refresh{background:var(--ink);color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:700;font-size:13px}.ratestatus{width:100%;font-size:12px;color:var(--muted)}
 .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:13px 22px;border-radius:999px;z-index:90;transition:.3s;font-size:14px;font-weight:600}.toast.show{transform:translate(-50%,0)}
 [dir=rtl] .m.bot{align-self:flex-end}[dir=rtl] .m.me{align-self:flex-start}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;padding-top:26px}.trust,.steps,.kpis{grid-template-columns:repeat(2,1fr)}}
@@ -93,9 +94,11 @@ label{font-size:12px;font-weight:700;display:block;margin:12px 0 5px}input,selec
   <div class="heroimg"><img src="https://dubaigoldjewellery.com/feed-img/clover-station-bracelet-1-c6fb87db.jpg" alt="Clover Station Bracelet in 18K gold by Dubai Gold Jewellery"></div>
 </section>
 
-<div class="rate" aria-label="Gold rate today">
-  <div><b data-i18n="rate">Gold rate today</b> · 28 Dec 2026</div>
-  <div>24K <b>AED 425.65/g</b></div><div>22K <b>AED 389.90/g</b></div><div>21K <b>AED 372.45/g</b></div><div>18K <b>AED 319.24/g</b></div>
+<div class="rate" aria-label="Live gold rate">
+  <div><b id="rateTitle">Live gold rate</b> <span class="livebadge" id="liveBadge">● LIVE</span></div>
+  <div>24K <b id="r24">AED 425.65/g</b></div><div>22K <b id="r22">AED 389.90/g</b></div><div>21K <b id="r21">AED 372.45/g</b></div><div>18K <b id="r18">AED 319.24/g</b></div>
+  <button class="refresh" onclick="fetchGold(true)" id="refreshBtn">↻ Refresh rate</button>
+  <div class="ratestatus" id="rateStatus">Prices update with the live gold rate · connecting…</div>
 </div>
 
 <div class="trust">
@@ -189,6 +192,35 @@ const P=[
 {id:10,n:'Fancy Wide Link Bracelet',ar:'سوار عريض فاخر',c:'Bracelets',p:1845,img:'fancy-wide-link-bracelet-1-131eee99.jpg'},
 {id:11,n:'Mixed Link Bracelet',ar:'سوار حلقات مختلطة',c:'Bracelets',p:1599,img:'mixed-link-bracelet-1-d05c3a9d.jpg'},
 {id:12,n:'Diamond-Cut Paperclip Bracelet',ar:'سوار مشبك مقطوع بالألماس',c:'Bracelets',p:1476,img:'diamond-cut-paperclip-bracelet-1-33b05d41.jpg'}];
+/* Live gold pricing: price = grams x live 18K rate + fixed making charge (85/15 split at baseline) */
+const BASE18=319.24,BASE={24:425.65,22:389.90,21:372.45,18:319.24};
+let RATES={...BASE},rateLive=false,rateUpdated=null;
+P.forEach(p=>{p.p0=p.p;p.grams=Math.round((0.85*p.p0/BASE18)*100)/100;p.making=Math.round(0.15*p.p0)});
+function price(p){return Math.round(p.grams*RATES[18]+p.making)}
+function deltaHtml(p){const d=price(p)-p.p0;if(!d)return '';return ` <span class="delta ${d>0?'up':'down'}">${d>0?'▲':'▼'} AED ${Math.abs(d).toLocaleString('en-US')}</span>`}
+async function fetchGold(manual){
+  try{
+    const r=await fetch('https://api.gold-api.com/price/XAU',{cache:'no-store'});
+    if(!r.ok)throw new Error(r.status);
+    const j=await r.json();const usdOz=parseFloat(j.price);
+    if(!usdOz||usdOz<500||usdOz>20000)throw new Error('bad price');
+    const g24=usdOz/31.1034768*3.6725;
+    RATES={24:g24,22:g24*22/24,21:g24*21/24,18:g24*18/24};
+    rateLive=true;rateUpdated=new Date();
+  }catch(e){rateLive=false;RATES={...BASE};rateUpdated=new Date()}
+  renderRates();renderGrid();renderCart();
+  if(manual)toast(rateLive?(lang==='ar'?'تم تحديث سعر الذهب ✓':'Gold rate updated ✓'):(lang==='ar'?'تعذر الاتصال — أسعار اليوم المعروضة':'Live feed unreachable — showing today\'s rates'));
+}
+function renderRates(){
+  [24,22,21,18].forEach(k=>{const e=document.getElementById('r'+k);if(e)e.textContent='AED '+RATES[k].toFixed(2)+'/g'});
+  const ar=lang==='ar',t=rateUpdated?rateUpdated.toLocaleTimeString(ar?'ar-AE':'en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'';
+  document.getElementById('rateTitle').textContent=ar?'سعر الذهب المباشر':'Live gold rate';
+  document.getElementById('liveBadge').textContent=rateLive?'● LIVE':(ar?'أسعار اليوم':'TODAY\'S RATES');
+  document.getElementById('refreshBtn').textContent=ar?'↻ تحديث السعر':'↻ Refresh rate';
+  document.getElementById('rateStatus').textContent=rateLive
+    ?(ar?`الأسعار تتحدث مع سعر الذهب المباشر · آخر تحديث ${t} · يتجدد كل 60 ثانية`:`Prices update with the live gold rate · updated ${t} · auto-refresh every 60s`)
+    :(ar?`تعذر الاتصال بمصدر السعر المباشر — تُعرض أسعار اليوم (28 ديسمبر 2026) · آخر محاولة ${t}`:`Live feed unreachable — showing today's rates (28 Dec 2026) · last tried ${t}`);
+}
 const T={
 en:{top:'Designed in Dubai · 18K gold (750) · UAE delivery 2–3 days · COD · Card · Apple Pay · Tamara',shop:'Shop',how:'How it works',dash:'Dashboard',cart:'Cart',eye:'Gold, crafted in Dubai',h1:'Real 18K gold, ordered on WhatsApp in minutes.',hp:"Each piece is designed in Dubai and finished by hand in real 18K gold — hallmarked 750 and priced fairly by weight at the day's gold rate. Now with an AI assistant that confirms your order, sends your invoice and answers instantly — in English and Arabic.",tryai:'Try the AI assistant',browse:'Browse the collection',rate:'Gold rate today',t1:'Hallmarked 750',t1s:'Genuine 18K gold, checked by hand in Dubai.',t2:'Fair by weight',t2s:"Day's gold rate + making charge. No inflated prices.",t3:'UAE delivery 2–3 days',t3s:'In stock in Dubai. COD, card, Apple Pay, Tamara.',t4:'14-day returns',t4s:'Warranty & authenticity on every piece.',col:'The collection',cols:'42 pieces in store — a selection below with live AED prices from dubaigoldjewellery.com.',demoe:'Live automation demo',demoh:'From WhatsApp message to confirmed order — automatically',demos:'This is the system built for Dubai Gold Jewellery. Try it: add a piece to cart, check out, and watch the confirmation, invoice and dashboard update.',s1:'Customer asks on WhatsApp — AI replies instantly in EN/AR with price, weight and delivery.',s2:'Order confirmed automatically — name, phone, address and COD collected, no manual typing.',s3:'Fake-order guard scores every order before dispatch — risky orders go to a human.',s4:'Invoice generated and order logged to the dashboard — team alerted only when needed.',tryai2:'Chat with the AI now',sim:'Simulate a WhatsApp order',dashh:'Store dashboard',dashs:'Every confirmed order lands here automatically. Place a demo order and watch it appear.',k1:'Orders today',k2:'Revenue today',k3:'Auto-confirmed',k4:'Flagged by guard',th1:'Order',th2:'Customer',th3:'Item',th4:'Total',th5:'Payment',th6:'Guard',th7:'Status',foot:'Demo prepared for Dubai Gold Jewellery — real products, images and AED prices from dubaigoldjewellery.com. Orders on this page are simulated; no payment is taken.',yourcart:'Your cart',total:'Total',fname:'Full name',fphone:'WhatsApp number',fcity:'Emirate / City',fpay:'Payment',confirm:'Confirm order on WhatsApp',codnote:'Demo checkout — the AI confirms on WhatsApp, checks the order with the fake-order guard and sends your invoice.',ai:'AI Assistant',online:'AI assistant · online · replies instantly',add:'Add to cart',ask:'Ask AI',all:'All',empty:'Your cart is empty — add a piece from the collection.',added:'Added to cart',needcart:'Add a piece first',needinfo:'Please add your name and WhatsApp number',invoice:'Invoice'},
 ar:{top:'مصمم في دبي · ذهب 18 قيراط (750) · توصيل الإمارات 2–3 أيام · دفع عند الاستلام · بطاقة · Apple Pay · تمارا',shop:'المتجر',how:'كيف يعمل',dash:'لوحة التحكم',cart:'السلة',eye:'ذهب مصنوع في دبي',h1:'ذهب 18 قيراط حقيقي، يُطلب عبر واتساب في دقائق.',hp:'كل قطعة مصممة في دبي ومصنوعة يدوياً من ذهب 18 قيراط حقيقي — مختوم 750 ومسعّر بعدل حسب الوزن وسعر الذهب اليومي. الآن مع مساعد ذكاء اصطناعي يؤكد طلبك ويرسل فاتورتك ويجيب فوراً — بالعربية والإنجليزية.',tryai:'جرّب المساعد الذكي',browse:'تصفح المجموعة',rate:'سعر الذهب اليوم',t1:'ختم 750',t1s:'ذهب 18 قيراط أصلي، يُفحص يدوياً في دبي.',t2:'سعر عادل بالوزن',t2s:'سعر الذهب اليومي + أجرة الصنعة. بدون أسعار مبالغ فيها.',t3:'توصيل الإمارات 2–3 أيام',t3s:'متوفر في دبي. دفع عند الاستلام، بطاقة، Apple Pay، تمارا.',t4:'إرجاع 14 يوماً',t4s:'ضمان وأصالة على كل قطعة.',col:'المجموعة',cols:'42 قطعة في المتجر — مختارات بالأسفل بأسعار درهم حقيقية من dubaigoldjewellery.com.',demoe:'عرض أتمتة مباشر',demoh:'من رسالة واتساب إلى طلب مؤكد — تلقائياً',demos:'هذا هو النظام المبني لدبي جولد. جرّبه: أضف قطعة إلى السلة وأكمل الطلب وشاهد التأكيد والفاتورة ولوحة التحكم.',s1:'العميل يسأل على واتساب — الذكاء يجيب فوراً بالعربية/الإنجليزية بالسعر والوزن والتوصيل.',s2:'تأكيد الطلب تلقائياً — الاسم والهاتف والعنوان والدفع عند الاستلام بدون كتابة يدوية.',s3:'حارس الطلبات الوهمية يقيّم كل طلب قبل الشحن — الطلبات الخطرة تذهب لإنسان.',s4:'فاتورة تُنشأ وطلب يُسجل في اللوحة — تنبيه الفريق فقط عند الحاجة.',tryai2:'تحدث مع الذكاء الآن',sim:'محاكاة طلب واتساب',dashh:'لوحة تحكم المتجر',dashs:'كل طلب مؤكد يصل هنا تلقائياً. ضع طلباً تجريبياً وشاهده يظهر.',k1:'طلبات اليوم',k2:'إيرادات اليوم',k3:'مؤكدة تلقائياً',k4:'أوقفها الحارس',th1:'الطلب',th2:'العميل',th3:'القطعة',th4:'المجموع',th5:'الدفع',th6:'الحارس',th7:'الحالة',foot:'عرض مُعد لدبي جولد — منتجات وصور وأسعار درهم حقيقية من dubaigoldjewellery.com. الطلبات هنا تجريبية؛ لا يتم أخذ أي دفع.',yourcart:'سلة التسوق',total:'المجموع',fname:'الاسم الكامل',fphone:'رقم واتساب',fcity:'الإمارة / المدينة',fpay:'الدفع',confirm:'تأكيد الطلب على واتساب',codnote:'دفع تجريبي — الذكاء يؤكد على واتساب ويفحص الطلب بحارس الطلبات الوهمية ويرسل فاتورتك.',ai:'المساعد الذكي',online:'مساعد ذكي · متصل · يجيب فوراً',add:'أضف إلى السلة',ask:'اسأل الذكاء',all:'الكل',empty:'سلتك فارغة — أضف قطعة من المجموعة.',added:'أُضيف إلى السلة',needcart:'أضف قطعة أولاً',needinfo:'أضف اسمك ورقم واتساب',invoice:'فاتورة'}};
@@ -203,17 +235,19 @@ function toast(s){const t=$('toast');t.textContent=s;t.classList.add('show');set
 function renderFilters(){const cats=['All',...new Set(P.map(p=>p.c))];$('filters').innerHTML=cats.map(c=>`<button class="pill ${filter===c?'active':''}" onclick="filter='${c}';renderFilters();renderGrid()">${c==='All'?T[lang].all:c}</button>`).join('')}
 function renderGrid(){$('grid').innerHTML=P.filter(p=>filter==='All'||p.c===filter).map(p=>`
 <article class="card"><img loading="lazy" src="${IMG}${p.img}" alt="${p.n} — 18K gold">
-<div class="bd"><span class="cat">${p.c} · 18K · 750</span><h3>${lang==='ar'?p.ar:p.n}</h3>
-<div class="price">${fmt(p.p)} <span>${lang==='ar'?'شامل أجرة الصنعة':'incl. making charge'}</span></div>
+<div class="bd"><span class="cat">${p.c} · 18K · 750 · ${p.grams.toFixed(2)}g</span><h3>${lang==='ar'?p.ar:p.n}</h3>
+<div class="price">${fmt(price(p))}${deltaHtml(p)} <span>${lang==='ar'?'شامل أجرة الصنعة':'incl. making charge'}</span></div>
+<div><span class="livebadge">${lang==='ar'?'يتحدث مع سعر الذهب المباشر':'Price updates with live gold rate'}</span></div>
+<div style="font-size:12px;color:var(--muted)">${p.grams.toFixed(2)}g × AED ${RATES[18].toFixed(2)}/g + ${fmt(p.making)} ${lang==='ar'?'صنعة':'making'}</div>
 <div class="row"><button class="add" onclick="addCart(${p.id})">${T[lang].add}</button>
 <button class="ask" onclick="askAI(${p.id})">${T[lang].ask}</button></div></div></article>`).join('')}
 function cartList(){return Object.entries(cart).map(([id,q])=>({...P.find(p=>p.id==id),q}))}
 function renderCart(){const l=cartList();$('cartCount').textContent=l.reduce((a,i)=>a+i.q,0);
 $('cartItems').innerHTML=l.length?l.map(i=>`<div class="citem"><img src="${IMG}${i.img}" alt="${i.n}">
-<div style="flex:1"><b>${lang==='ar'?i.ar:i.n}</b><br>${fmt(i.p)}</div>
+<div style="flex:1"><b>${lang==='ar'?i.ar:i.n}</b><br>${fmt(price(i))}</div>
 <div class="qty"><button onclick="qty(${i.id},-1)" aria-label="Less">−</button><b>${i.q}</b><button onclick="qty(${i.id},1)" aria-label="More">+</button></div></div>`).join('')
 :`<p style="color:var(--muted);padding:16px 0">${T[lang].empty}</p>`;
-$('cartTotal').textContent=fmt(l.reduce((a,i)=>a+i.p*i.q,0))}
+$('cartTotal').textContent=fmt(l.reduce((a,i)=>a+price(i)*i.q,0))}
 function addCart(id){cart[id]=(cart[id]||0)+1;renderCart();toast(T[lang].added+' ✓')}
 function qty(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];renderCart()}
 function openCart(){$('drawer').classList.add('open')}function closeCart(){$('drawer').classList.remove('open')}
@@ -221,7 +255,7 @@ function guardScore(name,phone,total,pay){let s=70;if(name.trim().split(' ').len
 function checkout(){const l=cartList();if(!l.length)return toast(T[lang].needcart);
 const name=$('fName').value.trim(),phone=$('fPhone').value.trim();
 if(!name||phone.replace(/\D/g,'').length<9)return toast(T[lang].needinfo);
-const total=l.reduce((a,i)=>a+i.p*i.q,0),pay=$('fPay').value,city=$('fCity').value;
+const total=l.reduce((a,i)=>a+price(i)*i.q,0),pay=$('fPay').value,city=$('fCity').value;
 const g=guardScore(name,phone,total,pay),id='DG-'+(++seq);
 const st=g>=70?'Confirmed':'Human review';
 orders.unshift({id,name,item:l.map(i=>i.n+(i.q>1?' ×'+i.q:'')).join(', '),total,pay:pay==='Cash on delivery'?'COD':pay,guard:g,st});
@@ -235,7 +269,7 @@ $('modalBox').innerHTML=`<button class="x" onclick="closeModal()" aria-label="Cl
 <div class="eyebrow">Dubai Gold & Silver Jewellery</div><h2 class="serif" style="font-size:36px">${T[lang].invoice} ${id}</h2>
 <p style="color:var(--muted)">${name} · ${city} · ${new Date().toLocaleDateString('en-GB')}</p>
 <table style="margin:16px 0"><thead><tr><th>Item</th><th>Qty</th><th>Amount</th></tr></thead><tbody>
-${l.map(i=>`<tr><td>${i.n}<br><small>18K gold (750), hallmarked</small></td><td>${i.q}</td><td>${fmt(i.p*i.q)}</td></tr>`).join('')}
+${l.map(i=>`<tr><td>${i.n}<br><small>18K gold (750), hallmarked</small></td><td>${i.q}</td><td>${fmt(price(i)*i.q)}</td></tr>`).join('')}
 <tr><td><b>Delivery (UAE)</b></td><td></td><td>Free</td></tr>
 <tr><td><b>Total (${pay})</b></td><td></td><td><b>${fmt(total)}</b></td></tr></tbody></table>
 <p><span class="tag ${g>=70?'ok':'warn'}">Fake-order guard ${g}/100</span> <span class="tag ok">WhatsApp confirmation sent ✓</span></p>
@@ -253,7 +287,7 @@ $('kConfirmed').textContent=orders.filter(o=>o.st==='Confirmed').length;
 $('kGuard').textContent=orders.filter(o=>o.st!=='Confirmed').length}
 function simulateOrder(){openChat();
 me(lang==='ar'?'مرحباً، أريد سوار البرسيم. هل الدفع عند الاستلام متوفر؟':'Hi, I want the Clover Station Bracelet. Is COD available?');
-setTimeout(()=>bot(lang==='ar'?'أهلاً بك في دبي جولد ✨\nسوار البرسيم — ذهب 18 قيراط (750)\nالسعر: 1,353 درهم شامل أجرة الصنعة\nالدفع عند الاستلام متوفر ✓ التوصيل 2–3 أيام داخل الإمارات.\nهل أؤكد الطلب؟ أرسل اسمك ورقمك والمدينة.':'Welcome to Dubai Gold Jewellery ✨\nClover Station Bracelet — 18K gold (750)\nPrice: AED 1,353 incl. making charge\nCOD available ✓ Delivery 2–3 days across the UAE.\nShall I confirm? Send your name, number and city.'),600)}
+setTimeout(()=>bot(lang==='ar'?`أهلاً بك في دبي جولد ✨\nسوار البرسيم — ذهب 18 قيراط (750)\nالسعر: ${fmt(price(P[1]))} شامل أجرة الصنعة\nالدفع عند الاستلام متوفر ✓ التوصيل 2–3 أيام داخل الإمارات.\nهل أؤكد الطلب؟ أرسل اسمك ورقمك والمدينة.`:`Welcome to Dubai Gold Jewellery ✨\nClover Station Bracelet — 18K gold (750)\nPrice: ${fmt(price(P[1]))} incl. making charge\nCOD available ✓ Delivery 2–3 days across the UAE.\nShall I confirm? Send your name, number and city.`),600)}
 /* AI chat */
 let greeted=false;
 function openChat(){$('chat').classList.add('open');if(!greeted){greeted=true;
@@ -266,16 +300,16 @@ $('chips').innerHTML=c.map(x=>`<button onclick="chip(this)">${x}</button>`).join
 function chip(b){me(b.textContent);reply(b.textContent)}
 function askAI(id){const p=P.find(x=>x.id===id);openChat();
 me((lang==='ar'?'ما سعر ':'What is the price of ')+(lang==='ar'?p.ar:p.n)+'?');
-setTimeout(()=>bot(lang==='ar'?`${p.ar} — ذهب 18 قيراط (750) مختوم\nالسعر: ${fmt(p.p)} شامل أجرة الصنعة\nمتوفر في دبي، توصيل 2–3 أيام، دفع عند الاستلام ✓\nهل أضيفه إلى سلتك؟`:`${p.n} — 18K gold (750), hallmarked\nPrice: ${fmt(p.p)} incl. making charge\nIn stock in Dubai, delivery 2–3 days, COD ✓\nShall I add it to your cart?`),550)}
+setTimeout(()=>bot(lang==='ar'?`${p.ar} — ذهب 18 قيراط (750) مختوم\nالسعر: ${fmt(price(p))} شامل أجرة الصنعة\nمتوفر في دبي، توصيل 2–3 أيام، دفع عند الاستلام ✓\nهل أضيفه إلى سلتك؟`:`${p.n} — 18K gold (750), hallmarked, ${p.grams.toFixed(2)}g\nPrice: ${fmt(price(p))} incl. making charge\nIn stock in Dubai, delivery 2–3 days, COD ✓\nShall I add it to your cart?`),550)}
 function sendChat(){const v=$('cin').value.trim();if(!v)return;$('cin').value='';me(v);reply(v)}
 function reply(v){const s=v.toLowerCase();const ar=/[\u0600-\u06FF]/.test(v)||lang==='ar';let r;
 const hit=P.find(p=>s.includes(p.n.split(' ')[0].toLowerCase())&&s.length>3);
 if(/cod|دفع عند|cash/.test(s))r=ar?'نعم، الدفع عند الاستلام متوفر في كل الإمارات ✓ وأيضاً بطاقة وApple Pay وتمارا على 4 دفعات.':'Yes — cash on delivery across the UAE ✓ We also accept card, Apple Pay and Tamara instalments.';
 else if(/deliver|ship|توصيل|شحن/.test(s))r=ar?'القطع المتوفرة في دبي تصل خلال 2–3 أيام داخل الإمارات. القطع المصنوعة حسب الطلب 4–5 أسابيع.':'In-stock pieces arrive in 2–3 days anywhere in the UAE. Made-to-order pieces take 4–5 weeks.';
-else if(/rate|سعر الذهب|gram|غرام/.test(s))r=ar?'سعر الذهب اليوم: 24 قيراط 425.65 درهم/غرام، 18 قيراط 319.24 درهم/غرام. أسعارنا = الوزن × السعر + أجرة الصنعة.':'Today: 24K AED 425.65/g, 18K AED 319.24/g. Our prices = weight × rate + making charge — fair and transparent.';
+else if(/rate|سعر الذهب|gram|غرام/.test(s))r=ar?`سعر الذهب ${rateLive?'المباشر الآن':'اليوم'}: 24 قيراط ${RATES[24].toFixed(2)} درهم/غرام، 18 قيراط ${RATES[18].toFixed(2)} درهم/غرام. أسعارنا = الوزن × السعر المباشر + أجرة الصنعة، وتتحدث تلقائياً.`:`Gold ${rateLive?'live now':'today'}: 24K AED ${RATES[24].toFixed(2)}/g, 18K AED ${RATES[18].toFixed(2)}/g. Our prices = weight × live rate + making charge, updated automatically.`;
 else if(/return|إرجاع|ضمان|warranty/.test(s))r=ar?'إرجاع خلال 14 يوماً، وضمان وأصالة على كل قطعة مختومة 750.':'14-day returns, with warranty & authenticity on every hallmarked 750 piece.';
 else if(/order|buy|أطلب|شراء|confirm|تأكيد/.test(s))r=ar?'بكل سرور! أضف القطعة إلى السلة وأكمل بياناتك — سأؤكد طلبك هنا على واتساب وأرسل الفاتورة فوراً.':'With pleasure! Add the piece to your cart and complete your details — I\'ll confirm here on WhatsApp and send your invoice instantly.';
-else if(hit)r=ar?`${hit.ar}: ${fmt(hit.p)} — ذهب 18 قيراط (750). هل أضيفه إلى السلة؟`:`${hit.n}: ${fmt(hit.p)} — 18K gold (750). Shall I add it to your cart?`;
+else if(hit)r=ar?`${hit.ar}: ${fmt(price(hit))} — ذهب 18 قيراط (750). هل أضيفه إلى السلة؟`:`${hit.n}: ${fmt(price(hit))} — 18K gold (750). Shall I add it to your cart?`;
 else r=ar?'شكراً لرسالتك ✨ أستطيع مساعدتك في الأسعار والتوصيل والدفع والطلبات. جرّب: «ما سعر سوار البرسيم؟»':'Thank you ✨ I can help with prices, delivery, payment and orders. Try: “Price of Clover Bracelet?”';
 setTimeout(()=>bot(r),550)}
 function toggleLang(){lang=lang==='en'?'ar':'en';
@@ -283,8 +317,8 @@ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl
 $('langBtn').textContent=lang==='ar'?'English':'العربية';
 document.querySelectorAll('[data-i18n]').forEach(e=>{const k=e.dataset.i18n;if(T[lang][k])e.textContent=T[lang][k]});
 $('cin').placeholder=lang==='ar'?'اكتب رسالة…':'Type a message…';
-renderFilters();renderGrid();renderCart();renderOrders();if(greeted)renderChips()}
-renderFilters();renderGrid();renderCart();renderOrders();
+renderRates();renderFilters();renderGrid();renderCart();renderOrders();if(greeted)renderChips()}
+renderFilters();renderGrid();renderCart();renderOrders();renderRates();fetchGold(false);setInterval(()=>fetchGold(false),60000);
 </script>
 </body>
 </html>
