@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Machi — AI Assistant</title>
 <style>body{margin:0;background:#070510;color:#fff;font-family:system-ui;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}canvas{position:absolute;inset:0}h1{position:relative;letter-spacing:.4em;font-weight:300} #status{position:relative;color:#c4b5fd}button{position:relative;background:#7c3aed;color:#fff;border:0;padding:14px 28px;border-radius:99px;font-size:16px;margin-top:20px} #log{position:relative;max-width:600px;text-align:center;padding:20px;color:#ddd}</style></head>
-<body><canvas id=c></canvas><h1>MACHI</h1><div id=status>● Ready</div><div id=log>Tap talk, speak Darija / English / French</div><button id=b>🎙 Talk to Machi</button>
+<body><canvas id=c></canvas><h1>MACHI</h1><div id=status>● Ready</div><div id=log>Tap talk, speak Darija / English / French</div><div style="position:relative;display:flex;gap:8px"><input id=t placeholder="Kteb hna…" style="padding:14px;border-radius:99px;border:1px solid #7c3aed;background:#17102b;color:#fff;width:220px"><button id=s>Send</button></div><button id=b>🎙 Talk</button>
 <script>
 const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H,pts=[],level=0;
 function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}addEventListener('resize',rs);rs();
@@ -8,5 +8,13 @@ for(let i=0;i<900;i++){let a=Math.random()*6.28,r=80+Math.random()*180;pts.push(
 (function draw(t){x.fillStyle='rgba(7,5,16,.25)';x.fillRect(0,0,W,H);pts.forEach(p=>{p.a+=p.s*(1+level*4);let px=W/2+Math.cos(p.a)*p.r*(1+level*.3),py=H/2-40+Math.sin(p.a)*p.r*.72;x.fillStyle='rgba(167,139,250,.8)';x.beginPath();x.arc(px,py,1.6,0,7);x.fill()});requestAnimationFrame(draw)})();
 const log=document.getElementById('log'),st=document.getElementById('status');
 function speak(t){level=1;st.textContent='● Speaking';let u=new SpeechSynthesisUtterance(t);u.lang=/[\u0600-\u06FF]/.test(t)?'ar-MA':'en-US';u.onend=()=>{level=0;st.textContent='● Ready'};speechSynthesis.speak(u)}
-document.getElementById('b').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){log.textContent='Voice not supported here — try Chrome';return}let r=new SR();r.lang='ar-MA';st.textContent='● Listening…';r.onresult=e=>{let t=e.results[0][0].transcript;log.textContent='You: '+t;speak('Sme3tek. Golt: '+t)};r.onerror=()=>st.textContent='● Ready';r.start()};
+document.getElementById('b').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){log.textContent='Voice not supported here — try Chrome';return}let r=new SR();r.lang='ar-MA';st.textContent='● Listening…';r.onresult=e=>{let t=e.results[0][0].transcript;log.textContent='You: '+t;reply(t)};r.onerror=()=>st.textContent='● Ready';r.start()};
+
+function reply(t){let l=t.toLowerCase(),a='Sme3tek a Issam. Goliya ach bghiti ndiro daba?';
+if(l.includes('salam')||l.includes('hi'))a='Salam Issam, labas? Ach ghadi ndiro lyoum?';
+else if(l.includes('kidayr')||l.includes('labas'))a='Ana mzyana, w nta kidayr?';
+else if(l.includes('bghit')||l.includes('brit'))a='Safy, ghadi n3awnek. Bda b awal haja w ana m3ak.';
+else if(l.includes('choukran')||l.includes('merci'))a='Bla jmil, ana hna m3ak dima.';
+log.innerHTML+='<br>Machi: '+a;speak(a)}
+document.getElementById('s').onclick=()=>{let t=document.getElementById('t').value.trim();if(!t)return;log.innerHTML='You: '+t;reply(t)};
 </script></body></html>
